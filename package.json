@@ -1,0 +1,62 @@
+{
+  "name": "@seallar/design-system",
+  "version": "0.1.0",
+  "description": "Seallar Design System for contracted OnSeallar white-label customers. Private distribution.",
+  "license": "SEE LICENSE IN LICENSE",
+  "type": "module",
+  "keywords": [
+    "design-system",
+    "design-tokens",
+    "dtcg",
+    "a2ui",
+    "payments",
+    "css",
+    "seallar"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "types": "./kit/preview.d.mts",
+  "main": "./kit/preview.mjs",
+  "exports": {
+    ".": {
+      "types": "./kit/preview.d.mts",
+      "import": "./kit/preview.mjs"
+    },
+    "./manifest.json": "./manifest.json",
+    "./kit/*": "./kit/*",
+    "./themes/*": "./themes/*",
+    "./tokens/*": "./tokens/*",
+    "./a2ui/*": "./a2ui/*",
+    "./package.json": "./package.json",
+    "./LICENSE": "./LICENSE",
+    "./symbols/*": "./symbols/*",
+    "./NOTICES.txt": "./NOTICES.txt"
+  },
+  "files": [
+    "kit/",
+    "themes/",
+    "tokens/",
+    "a2ui/",
+    "manifest.json",
+    "LICENSE",
+    "README.ko.md",
+    "symbols/",
+    "NOTICES.txt"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/seallar-labs/design-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/seallar-labs/design-system/issues"
+  },
+  "homepage": "https://github.com/seallar-labs/design-system#readme",
+  "publishConfig": {
+    "access": "restricted",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

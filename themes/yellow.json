@@ -1,0 +1,28 @@
+{
+  "logo": {
+    "width": 32,
+    "height": 32
+  },
+  "light": {
+    "accent": "#ffdb32",
+    "background": "#f7f6f2",
+    "surface": "#fffffe",
+    "ink": "#242118",
+    "info": "#625436",
+    "pending": "#765200",
+    "warning": "#914717",
+    "success": "#24674d",
+    "danger": "#b3372b"
+  },
+  "dark": {
+    "accent": "#ffdb42",
+    "background": "#151410",
+    "surface": "#24221c",
+    "ink": "#f8f5ed",
+    "info": "#d4c397",
+    "pending": "#ffdf6b",
+    "warning": "#f7af6d",
+    "success": "#91d9a7",
+    "danger": "#ff9b8d"
+  }
+}

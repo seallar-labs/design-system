@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+ <metadata>Copyright (c) 2026 OhMyWallet. Seallar Design System. OnSeallar white-label distribution. See LICENSE and NOTICES.txt.</metadata>
+ <defs><linearGradient id="shell" x1="12%" x2="78%" y1="0%" y2="98%"><stop offset="0" stop-color="#bde0d4"/><stop offset="0.3333333333333333" stop-color="#7cac9d"/><stop offset="0.6666666666666666" stop-color="#5d9081"/><stop offset="1" stop-color="#437768"/></linearGradient><linearGradient id="edge" x1="12%" x2="78%" y1="0%" y2="98%"><stop offset="0" stop-color="#7cac9d"/><stop offset="0.5" stop-color="#437768"/><stop offset="1" stop-color="#14473b"/></linearGradient><linearGradient id="porcelain" x1="12%" x2="78%" y1="0%" y2="98%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#eafbf5"/><stop offset="1" stop-color="#d7f1e8"/></linearGradient><linearGradient id="ink" x1="12%" x2="78%" y1="0%" y2="98%"><stop offset="0" stop-color="#003227"/><stop offset="1" stop-color="#14473b"/></linearGradient>
+ <linearGradient id="rim" x2=".7" y2="1"><stop stop-color="white" stop-opacity=".85"/><stop offset=".55" stop-color="white" stop-opacity=".07"/><stop offset="1" stop-color="white" stop-opacity=".18"/></linearGradient>
+ <radialGradient id="shade"><stop stop-color="#14473b" stop-opacity=".24"/><stop offset="1" stop-color="#14473b" stop-opacity="0"/></radialGradient>
+ </defs><style>@media(prefers-reduced-motion:no-preference){
+ .hand{transform-origin:55px 57px;animation:turn .48s cubic-bezier(.25,.72,.2,1)}
+ .tick{animation:draw .38s ease-out}
+ .dots circle{animation:pop .36s ease-out;transform-box:fill-box;transform-origin:center}
+ .dots circle:nth-child(2){animation-delay:60ms}.dots circle:nth-child(3){animation-delay:120ms}
+ .bang,.cross{animation:pop .32s ease-out;transform-box:fill-box;transform-origin:center}
+}
+@keyframes turn{from{transform:rotate(-100deg)}}
+@keyframes draw{from{stroke-dasharray:75;stroke-dashoffset:75}to{stroke-dasharray:75;stroke-dashoffset:0}}
+@keyframes pop{0%{transform:scale(.72)}60%{transform:scale(1.09)}100%{transform:scale(1)}}</style><ellipse cx="61" cy="110" rx="46" ry="8" fill="url(#shade)"/><g transform="rotate(-9 60 60)">
+  <rect x="10" y="28" width="98" height="74" rx="18" fill="url(#edge)"/>
+  <g transform="rotate(-13 60 40)">
+    <rect x="24" y="16" width="75" height="49" rx="8" fill="url(#porcelain)" stroke="url(#rim)" stroke-width="2"/>
+    <rect x="24" y="25" width="75" height="9" fill="url(#edge)"/>
+  </g>
+  <rect x="9" y="36" width="98" height="67" rx="16" fill="url(#edge)"/>
+  <rect x="7" y="34" width="94" height="66" rx="16" fill="url(#shell)" stroke="url(#rim)" stroke-width="2"/>
+  <path d="M18 50h31" stroke="white" stroke-opacity=".44" stroke-linecap="round" stroke-width="3"/>
+  <rect x="70" y="56" width="43" height="28" rx="11" fill="url(#edge)"/>
+  <rect x="68" y="54" width="43" height="27" rx="11" fill="url(#porcelain)"/>
+  <circle class="bang" cx="82" cy="68" r="5.5" fill="url(#shell)"/>
+ </g></svg>

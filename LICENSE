@@ -1,0 +1,24 @@
+Seallar Design System
+OnSeallar white-label customer license
+
+This distribution is provided only to customers with a written OnSeallar
+white-label agreement that authorizes use of the Seallar Design System.
+The agreement identifies the provider, the customer and the permitted
+products, environments, personnel, duration and deployment rights.
+
+The customer may install, adapt and use the library, its design tokens,
+themes, components, icons, illustrations, animations, examples and
+documentation solely to implement and operate those products within the
+scope of that agreement. Delivery as part of an authorized end-user
+interface is permitted only as provided by the agreement.
+
+Keep source, package archives, registry credentials and development
+materials confidential. Do not publish the library, offer it separately,
+sublicense it, share it with other customers or use it for unrelated
+products. No standalone evaluation license, trademark rights or right to
+represent the provider is granted. Access to a repository, registry or
+copy of these files does not itself confer a license.
+
+The written agreement controls in the event of a conflict, including
+termination, retention and deletion requirements. Independently licensed
+components are subject to their applicable notices in NOTICES.txt.

@@ -1,0 +1,549 @@
+/* SDS Core. Load the theme first. The card and dialog also work outside the docs. */
+:is(.sds,.ods) {
+  font:
+    var(--text-lg)/1.5 Pretendard,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  letter-spacing: -0.018em;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+:is(.sds,.ods),
+:is(.sds,.ods) * {
+  box-sizing: border-box;
+}
+:is(.sds,.ods) :focus-visible {
+  outline: 3px solid var(--omw-ui-primary);
+  outline-offset: 3px;
+}
+:is(.sds,.ods) button {
+  font: inherit;
+  letter-spacing: inherit;
+  touch-action: manipulation;
+  cursor: pointer;
+  border: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+:is(.sds,.ods) :is(.sds-button,.ods-button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: calc(var(--omw-ui-control-height) + var(--space-2));
+  min-width: var(--omw-ui-control-height);
+  padding: var(--space-3) var(--space-4);
+  border-radius: calc(var(--radius) + 2px);
+  background: var(--fill);
+  color: var(--on-fill);
+  font-weight: 680;
+  line-height: 1.4;
+}
+@media (hover: hover) {
+  :is(.sds-button,.ods-button):not(:disabled):hover {
+    background: var(--omw-ui-primary-fill-hover);
+  }
+}
+:is(.sds,.ods) :is(.sds-button,.ods-button).secondary {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+:is(.sds,.ods) :is(.sds-button,.ods-button).destructive {
+  background: var(--destructive-fill);
+  color: var(--on-destructive);
+}
+:is(.sds,.ods) :is(.sds-button,.ods-button):disabled {
+  background: var(--muted);
+  color: var(--sub);
+  cursor: default;
+}
+:is(.sds,.ods) :is(.sds-button,.ods-button):active:not(:disabled) {
+  box-shadow: inset 0 0 0 100px rgb(0 0 0 / 0.09);
+}
+:is(.sds-row,.ods-row),
+:is(.sds-decision,.ods-decision),
+:is(.sds-facts,.ods-facts) > div,
+:is(.sds-network,.ods-network),
+:is(.sds-status,.ods-status),
+:is(.sds-alert,.ods-alert),
+:is(.sds-pair,.ods-pair),
+:is(.sds-toggle,.ods-toggle) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+:is(.sds-row,.ods-row),
+:is(.sds-decision,.ods-decision),
+:is(.sds-facts,.ods-facts) > div {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+:is(.sds-card,.ods-card),
+:is(.sds-dialog,.ods-dialog) {
+  background: var(--paper);
+  color: var(--ink);
+  padding: var(--space-5);
+  border: 0;
+  border-radius: var(--omw-ui-radius-dialog);
+  box-shadow: var(--elevation);
+}
+:is(.sds-card,.ods-card) {
+  border-radius: var(--omw-ui-radius-card);
+  display: grid;
+  gap: var(--space-5);
+}
+:is(.sds-meta,.ods-meta) {
+  color: var(--sub);
+  font-weight: 540;
+  font-size: var(--text-sm);
+}
+:is(.sds-status,.ods-status),
+:is(.sds-alert,.ods-alert) {
+  font-weight: 650;
+  color: var(--state);
+  background: var(--state-bg);
+  border-radius: var(--radius);
+  gap: 5px;
+  font-size: var(--text-sm);
+}
+:is(.sds-status,.ods-status) {
+  min-height: 32px;
+  padding: var(--space-1) 10px;
+  border-radius: 24px;
+}
+:is(.sds-alert,.ods-alert) {
+  font-size: var(--text-md);
+  font-weight: 520;
+  line-height: 1.6;
+  align-items: start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+:is(.sds-alert,.ods-alert) svg {
+  margin-top: 2px;
+}
+:is(.sds-hero,.ods-hero) {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 6px;
+  padding-block: 0 var(--space-1);
+}
+:is(.sds-emblem,.ods-emblem) {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 64px;
+  height: 60px;
+  margin-bottom: 6px;
+  isolation: isolate;
+}
+:is(.sds-emblem,.ods-emblem) i,
+:is(.sds-emblem,.ods-emblem) b {
+  position: absolute;
+  border-radius: 15px;
+  width: 48px;
+  height: 48px;
+}
+:is(.sds-emblem,.ods-emblem) i {
+  transform: translate(-6px, -4px) rotate(-14deg);
+  background: linear-gradient(135deg, var(--ods-accent-200), var(--ods-accent-400));
+}
+:is(.sds-emblem,.ods-emblem) b {
+  display: grid;
+  place-items: center;
+  transform: translate(5px, 4px) rotate(9deg);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--fill) 76%, white),
+    var(--fill) 55%,
+    color-mix(in srgb, var(--fill) 80%, black)
+  );
+  color: var(--on-fill);
+  box-shadow:
+    inset 0 1px 2px #ffffff70,
+    0 5px 10px -3px color-mix(in srgb, var(--fill) 34%, transparent);
+}
+:is(.sds-emblem,.ods-emblem) svg {
+  transform: rotate(-9deg);
+}
+:is(.sds-payee,.ods-payee) {
+  font-weight: 640;
+  font-size: 1.125rem;
+  letter-spacing: -0.022em;
+}
+:is(.sds-amount,.ods-amount) {
+  font-size: clamp(1.6rem, 8.85vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.042em;
+  font-weight: 760;
+}
+:is(.sds-amount,.ods-amount) span {
+  font-size: 0.64em;
+  font-weight: 680;
+  letter-spacing: -0.026em;
+}
+:is(.sds-network,.ods-network) {
+  color: var(--sub);
+  font-size: var(--text-md);
+  font-weight: 520;
+  gap: 5px;
+}
+:is(.sds-network,.ods-network) svg {
+  width: 17px;
+  height: 17px;
+}
+:is(.sds-mark,.ods-mark),
+:is(.sds-util,.ods-util) {
+  flex: none;
+  display: block;
+}
+:is(.sds-mark,.ods-mark) {
+  width: var(--mark-size, 1.08em);
+  height: var(--mark-size, 1.08em);
+}
+:is(.sds-icon-button,.ods-icon-button) {
+  display: grid;
+  place-items: center;
+  min-width: var(--omw-ui-control-height);
+  height: var(--omw-ui-control-height);
+  padding: 0;
+  border-radius: 50%;
+  color: var(--sub);
+  background: none;
+}
+:is(.sds-icon-button,.ods-icon-button):active {
+  background: var(--muted);
+}
+:is(.sds-dialog,.ods-dialog) {
+  width: min(450px, 100% - 32px);
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-5) var(--space-6) var(--space-6);
+}
+:is(.sds-dialog,.ods-dialog)[open] {
+  display: grid;
+  gap: var(--space-4);
+}
+:is(.sds-dialog,.ods-dialog)::backdrop {
+  background: var(--overlay);
+}
+:is(.sds-dialog,.ods-dialog) :is(.sds-caption,.ods-caption) {
+  font-weight: 720;
+  font-size: var(--text-xl);
+  letter-spacing: -0.035em;
+}
+:is(.sds-dialog,.ods-dialog) :is(.sds-icon-button,.ods-icon-button) {
+  margin: 0;
+}
+:is(.sds-dialog,.ods-dialog) :is(.sds-dismiss,.ods-dismiss) {
+  width: 24px;
+  height: 24px;
+}
+:is(.sds-decision,.ods-decision) {
+  padding: var(--space-1) 0 var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+:is(.sds-dialog,.ods-dialog) :is(.sds-amount,.ods-amount) {
+  font-size: 1.72rem;
+}
+:is(.sds-facts,.ods-facts) {
+  display: grid;
+  gap: 18px;
+  margin: var(--space-1) 0;
+}
+:is(.sds-facts,.ods-facts) > div {
+  align-items: start;
+  font-size: var(--text-lg);
+  line-height: 1.5;
+}
+:is(.sds-facts,.ods-facts) dt {
+  color: var(--sub);
+  font-weight: 490;
+}
+:is(.sds-facts,.ods-facts) dd {
+  margin: 0;
+  font-size: inherit;
+  color: var(--ink);
+  font-weight: 610;
+}
+:is(.sds-facts,.ods-facts) :is(.sds-address,.ods-address) {
+  display: grid;
+}
+:is(.sds-address,.ods-address) dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  justify-content: space-between;
+}
+:is(.sds-address,.ods-address) code {
+  display: block;
+  width: min(21.01ch, 100%);
+  font:
+    530 0.9375rem/1.52 ui-monospace,
+    SFMono-Regular,
+    Consolas,
+    monospace;
+  letter-spacing: 0;
+  word-break: break-all;
+  user-select: all;
+  -webkit-user-select: all;
+}
+:is(.sds-address,.ods-address) :is(.sds-icon-button,.ods-icon-button) {
+  color: var(--link);
+}
+:is(.sds-copy-result,.ods-copy-result) {
+  color: var(--link);
+  font-size: var(--text-md);
+  font-weight: 630;
+}
+:is(.sds-copy-result,.ods-copy-result):empty,
+[data-copy-address]:not([data-copied]) :is(.sds-selected,.ods-selected),
+[data-copied] :is(.sds-duplicate,.ods-duplicate) {
+  display: none;
+}
+:is(.sds-pair,.ods-pair) {
+  flex-wrap: wrap;
+}
+:is(.sds-pair,.ods-pair) :is(.sds-button,.ods-button) {
+  flex: 1 1 auto;
+}
+:is(.sds,.ods) :is(.sds-toggle,.ods-toggle) {
+  color: var(--sub);
+  font-size: var(--text-md);
+  font-weight: 570;
+  padding: 0;
+  background: none;
+  min-height: var(--omw-ui-control-height);
+}
+:is(.sds-toggle,.ods-toggle) i {
+  width: 46px;
+  height: 28px;
+  padding: 3px;
+  background: var(--field-border);
+  border-radius: 16px;
+}
+:is(.sds-toggle,.ods-toggle) i::before {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 22px;
+  background: var(--paper);
+  border-radius: 50%;
+}
+:is(.sds-toggle,.ods-toggle)[aria-checked="true"] i {
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--link);
+}
+:is(.sds-toggle,.ods-toggle)[aria-checked="true"] i::before {
+  transform: translateX(18px);
+  background: var(--on-fill);
+}
+:is(.sds,.ods) [aria-busy="true"]::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+}
+:is(.sds-field,.ods-field) {
+  display: grid;
+  gap: var(--space-2);
+  font-weight: 590;
+  color: var(--sub);
+  font-size: var(--text-md);
+}
+:is(.sds-field,.ods-field) input {
+  cursor: text;
+  min-height: var(--omw-ui-control-height);
+  font: inherit;
+  font-size: var(--text-lg);
+  padding: var(--space-3);
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--field-border);
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--radius);
+}
+@media (max-width: 540px) {
+  :is(.sds-dialog,.ods-dialog) {
+    margin: auto 0 0;
+    max-width: none;
+    width: 100%;
+    border-radius: var(--omw-ui-radius-dialog) var(--omw-ui-radius-dialog) 0 0;
+    padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
+  }
+}
+@media (max-width: 365px) {
+  :is(.sds-card,.ods-card),
+  :is(.sds-dialog,.ods-dialog) {
+    padding-inline: var(--space-4);
+  }
+}
+/* One response per selection. Mounting a list must not animate every status. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.sds-button,.ods-button),
+  :is(.sds-icon-button,.ods-icon-button) {
+    transition: transform var(--motion-feedback) ease-out;
+  }
+  :is(.sds,.ods) button:active:not(:disabled) {
+    transform: scale(0.97);
+    transition-duration: 55ms;
+  }
+  :is(.sds-toggle,.ods-toggle) i,
+  :is(.sds-toggle,.ods-toggle) i::before,
+  :is(.sds-mark,.ods-mark) {
+    transition:
+      background var(--motion-feedback),
+      transform var(--motion-feedback),
+      width var(--motion-feedback),
+      height var(--motion-feedback);
+  }
+  :is(.sds,.ods) [aria-busy="true"]::before {
+    animation: ods-loading 0.8s linear infinite;
+  }
+  :is(.sds,.ods) :is(.sds-status,.ods-status,[aria-pressed="true"]) .hand {
+    transform-origin: 10px 10px;
+    animation: ods-turn var(--motion-confirm) ease-out;
+  }
+  :is(.sds,.ods) :is(.sds-status,.ods-status,[aria-pressed="true"]) .tick {
+    animation: ods-draw var(--motion-confirm) ease-out;
+  }
+  :is(.sds,.ods) :is(.sds-status,.ods-status,[aria-pressed="true"]) :is(.sds-info,.ods-info) {
+    transform-origin: 50% 16%;
+    animation: ods-bell var(--motion-confirm) ease-out;
+  }
+  :is(.sds,.ods) :is(.sds-status,.ods-status,[aria-pressed="true"]) :is(:is(.sds-warning,.ods-warning), :is(.sds-danger,.ods-danger), :is(.sds-action,.ods-action)),
+  [data-copied] :is(.sds-selected,.ods-selected) {
+    animation: ods-arrive var(--motion-feedback) ease-out;
+  }
+  :is(.sds-dialog,.ods-dialog) {
+    --travel: 16px;
+    opacity: var(--sheet-start-opacity, 0);
+    transform: translateY(var(--travel));
+    transition:
+      opacity var(--motion-feedback),
+      transform var(--motion-feedback) ease-in,
+      display var(--motion-feedback) allow-discrete,
+      overlay var(--motion-feedback) allow-discrete;
+  }
+  :is(.sds-dialog,.ods-dialog)[open] {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity var(--motion-feedback),
+      transform var(--motion-confirm) cubic-bezier(0.2, 0.85, 0.23, 1);
+  }
+  :is(.sds-dialog,.ods-dialog)::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--motion-feedback),
+      display var(--motion-feedback) allow-discrete,
+      overlay var(--motion-feedback) allow-discrete;
+  }
+  :is(.sds-dialog,.ods-dialog)[open]::backdrop {
+    opacity: 1;
+  }
+  @media (max-width: 540px) {
+    :is(.sds-dialog,.ods-dialog) {
+      --travel: 100%;
+      /* Keep financial values readable as the sheet moves over the card. */
+      --sheet-start-opacity: 1;
+    }
+  }
+  @starting-style {
+    :is(.sds-dialog,.ods-dialog)[open] {
+      transform: translateY(var(--travel));
+      opacity: var(--sheet-start-opacity, 0);
+    }
+    :is(.sds-dialog,.ods-dialog)[open]::backdrop {
+      opacity: 0;
+    }
+  }
+}
+@keyframes ods-loading {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ods-turn {
+  from {
+    transform: rotate(-95deg);
+  }
+}
+@keyframes ods-draw {
+  from {
+    stroke-dasharray: 14;
+    stroke-dashoffset: 14;
+  }
+  to {
+    stroke-dasharray: 14;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ods-bell {
+  0% {
+    transform: rotate(-16deg);
+  }
+  42% {
+    transform: rotate(12deg);
+  }
+  73% {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes ods-arrive {
+  from {
+    transform: translateY(-2px);
+    opacity: 0.65;
+  }
+}
+:is(.sds,.ods) [data-tone="neutral"] { --state: var(--sub); --state-bg: var(--muted); }
+:is(.sds,.ods) [data-tone="info"] { --state: var(--info); --state-bg: var(--info-bg); }
+:is(.sds,.ods) [data-tone="pending"] { --state: var(--pending); --state-bg: var(--pending-bg); }
+:is(.sds,.ods) [data-tone="warning"] { --state: var(--warning); --state-bg: var(--warning-bg); }
+:is(.sds,.ods) [data-tone="success"] { --state: var(--positive); --state-bg: var(--positive-bg); }
+:is(.sds,.ods) [data-tone="danger"] { --state: var(--negative); --state-bg: var(--negative-bg); }
+/* Decorative only. No event or timer can advance a payment. */
+:is(.sds,.ods) .status-symbol {
+  flex: none;
+  vertical-align: middle;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.sds,.ods) .status-symbol.clock path {
+    transform-origin: 12px 12px;
+    animation: omw-clock var(--motion-confirm) ease-out;
+  }
+  :is(.sds,.ods) .status-symbol.check path {
+    animation: omw-check var(--motion-confirm) ease-out;
+  }
+  :is(.sds,.ods) .status-symbol.alert path {
+    animation: omw-alert var(--motion-feedback) ease-out;
+  }
+}
+@keyframes omw-clock {
+  from {
+    transform: rotate(-70deg);
+  }
+}
+@keyframes omw-check {
+  from {
+    stroke-dasharray: 26;
+    stroke-dashoffset: 26;
+  }
+  to {
+    stroke-dasharray: 26;
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes omw-alert {
+  from {
+    transform: translateY(-1.5px);
+    opacity: 0.45;
+  }
+}

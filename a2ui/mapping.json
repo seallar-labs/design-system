@@ -1,0 +1,31 @@
+{
+  "root": {
+    "background": "semantic.paper",
+    "radius": "component.card.radius"
+  },
+  "details": {
+    "gap": "semantic.space-3"
+  },
+  "sample": {
+    "color": "semantic.sub"
+  },
+  "payee": {
+    "color": "semantic.ink"
+  },
+  "amount": {
+    "color": "component.amount.text",
+    "minSize": "component.amount.minSize",
+    "maxSize": "component.amount.maxSize"
+  },
+  "network": {
+    "color": "semantic.sub"
+  },
+  "address": {
+    "color": "semantic.ink",
+    "background": "component.address.background"
+  },
+  "status": {
+    "color": "component.status.pending.text",
+    "background": "component.status.pending.background"
+  }
+}

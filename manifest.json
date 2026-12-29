@@ -1,0 +1,97 @@
+{
+  "version": "1.2",
+  "release": "0.1.0",
+  "name": "Seallar Design System",
+  "packageName": "@seallar/design-system",
+  "product": "OnSeallar",
+  "signingCore": "Seallar Engine",
+  "licensing": {
+    "terms": "LICENSE",
+    "notices": "NOTICES.txt",
+    "audience": "OnSeallar white-label customers",
+    "distribution": "restricted"
+  },
+  "format": "DTCG 2025.10",
+  "themes": {
+    "blue": {
+      "profile": "themes/blue.json",
+      "css": "themes/blue.css",
+      "light": "tokens/blue/light.tokens.json",
+      "dark": "tokens/blue/dark.tokens.json"
+    },
+    "yellow": {
+      "profile": "themes/yellow.json",
+      "css": "themes/yellow.css",
+      "light": "tokens/yellow/light.tokens.json",
+      "dark": "tokens/yellow/dark.tokens.json"
+    },
+    "pine": {
+      "profile": "themes/pine.json",
+      "css": "themes/pine.css",
+      "light": "tokens/pine/light.tokens.json",
+      "dark": "tokens/pine/dark.tokens.json"
+    },
+    "graphite": {
+      "profile": "themes/graphite.json",
+      "css": "themes/graphite.css",
+      "light": "tokens/graphite/light.tokens.json",
+      "dark": "tokens/graphite/dark.tokens.json"
+    },
+    "plum": {
+      "profile": "themes/plum.json",
+      "css": "themes/plum.css",
+      "light": "tokens/plum/light.tokens.json",
+      "dark": "tokens/plum/dark.tokens.json"
+    }
+  },
+  "a2ui": {
+    "version": "1.0",
+    "messages": {
+      "ko": "a2ui/ko.json",
+      "en": "a2ui/en.json",
+      "ja": "a2ui/ja.json",
+      "zh-CN": "a2ui/zh-CN.json",
+      "zh-TW": "a2ui/zh-TW.json"
+    },
+    "mapping": "a2ui/mapping.json"
+  },
+  "kit": {
+    "module": "kit/preview.mjs",
+    "css": "kit/sds.css",
+    "compatibilityCss": "kit/ods.css",
+    "roles": [
+      "action",
+      "pending",
+      "info",
+      "warning",
+      "success",
+      "danger"
+    ],
+    "types": "kit/preview.d.mts",
+    "scoped": "themes/scoped.css",
+    "example": "kit/example.{lang}.html",
+    "icons": [
+      "kit/icons/clock.svg",
+      "kit/icons/check.svg",
+      "kit/icons/alert.svg",
+      "kit/icons/bell.svg",
+      "kit/icons/transfer.svg",
+      "kit/icons/refresh.svg",
+      "kit/icons/pending.svg",
+      "kit/icons/info.svg",
+      "kit/icons/warning.svg",
+      "kit/icons/success.svg",
+      "kit/icons/danger.svg",
+      "kit/icons/action.svg",
+      "kit/icons/chain.svg",
+      "kit/icons/down.svg",
+      "kit/icons/forward.svg",
+      "kit/icons/dismiss.svg",
+      "kit/icons/duplicate.svg",
+      "kit/icons/selected.svg",
+      "kit/icons/moon.svg",
+      "kit/icons/sun.svg"
+    ],
+    "illustrations": "symbols/{theme}/{mode}/{role}.svg"
+  }
+}

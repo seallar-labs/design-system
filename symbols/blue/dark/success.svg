@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+ <metadata>Copyright (c) 2026 OhMyWallet. Seallar Design System. OnSeallar white-label distribution. See LICENSE and NOTICES.txt.</metadata>
+ <defs><linearGradient id="shell" x1="12%" x2="78%" y1="0%" y2="98%"><stop offset="0" stop-color="#a0e8d3"/><stop offset="0.3333333333333333" stop-color="#48b69b"/><stop offset="0.6666666666666666" stop-color="#079a7f"/><stop offset="1" stop-color="#007d67"/></linearGradient><linearGradient id="edge" x1="12%" x2="78%" y1="0%" y2="98%"><stop offset="0" stop-color="#48b69b"/><stop offset="0.5" stop-color="#007d67"/><stop offset="1" stop-color="#00493b"/></linearGradient><linearGradient id="porcelain" x1="12%" x2="78%" y1="0%" y2="98%"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#dffff5"/><stop offset="1" stop-color="#c3f7e8"/></linearGradient><linearGradient id="ink" x1="12%" x2="78%" y1="0%" y2="98%"><stop offset="0" stop-color="#003228"/><stop offset="1" stop-color="#00493b"/></linearGradient>
+ <linearGradient id="rim" x2=".7" y2="1"><stop stop-color="white" stop-opacity=".85"/><stop offset=".55" stop-color="white" stop-opacity=".07"/><stop offset="1" stop-color="white" stop-opacity=".18"/></linearGradient>
+ <radialGradient id="shade"><stop stop-color="#00493b" stop-opacity=".24"/><stop offset="1" stop-color="#00493b" stop-opacity="0"/></radialGradient>
+ </defs><style>@media(prefers-reduced-motion:no-preference){
+ .hand{transform-origin:55px 57px;animation:turn .48s cubic-bezier(.25,.72,.2,1)}
+ .tick{animation:draw .38s ease-out}
+ .dots circle{animation:pop .36s ease-out;transform-box:fill-box;transform-origin:center}
+ .dots circle:nth-child(2){animation-delay:60ms}.dots circle:nth-child(3){animation-delay:120ms}
+ .bang,.cross{animation:pop .32s ease-out;transform-box:fill-box;transform-origin:center}
+}
+@keyframes turn{from{transform:rotate(-100deg)}}
+@keyframes draw{from{stroke-dasharray:75;stroke-dashoffset:75}to{stroke-dasharray:75;stroke-dashoffset:0}}
+@keyframes pop{0%{transform:scale(.72)}60%{transform:scale(1.09)}100%{transform:scale(1)}}</style><ellipse cx="61" cy="110" rx="46" ry="8" fill="url(#shade)"/><g transform="rotate(9 60 58)">
+  <path d="M18 25q25-3 38-15q6-4 12 0q13 11 37 15q6 1 6 8v23q-2 35-43 54q-7 3-14-1Q14 87 14 57V33Z" fill="url(#edge)"/>
+  <path d="M15 21Q41 17 51 8q5-4 11 0q13 10 35 13q6 1 6 8v23q0 34-40 54q-6 3-13 0Q9 86 9 52V29q0-7 6-8Z" fill="url(#shell)" stroke="url(#rim)" stroke-width="2"/>
+  <path d="M56 8v98Q9 85 9 52V29q0-7 6-8Q41 17 51 8Z" fill="white" opacity=".1"/>
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="11" transform="rotate(-9 56 57)">
+  <path d="M36 58l14 14 29-32" stroke="url(#ink)" opacity=".18"/>
+  <path class="tick" d="M35 55l14 14 29-32" stroke="url(#porcelain)"/></g>
+ </g></svg>
