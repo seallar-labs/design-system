@@ -1,15 +1,19 @@
 # Seallar Design System
 
-**Private · OnSeallar white-label customers** · [한국어](README.ko.md)
+**Seallar Labs** · [한국어](https://github.com/seallar-labs/design-system/blob/v0.1.1/README.ko.md) · [npm](https://www.npmjs.com/package/@seallar/design-system) · [Releases](https://github.com/seallar-labs/design-system/releases)
 
-One package contains the payment card, transaction detail dialog, theme tokens, small icons, illustrations and read-only A2UI examples. Use it only within the scope of your written OnSeallar white-label agreement. See [LICENSE](LICENSE) and [component notices](NOTICES.txt). Keep the package, repository and development previews private.
+Build a read-only payment view with scoped light and dark themes. Compare a transfer summary with its exact amount, network and recipient address in the detail dialog. The package includes 20 icons, 60 illustrations, DTCG tokens and A2UI examples in five languages.
+
+**License.** Anyone can download and inspect the package and try the included examples locally. Integrating SDS into a product or service requires a written OnSeallar white-label agreement. Read the [license](https://github.com/seallar-labs/design-system/blob/v0.1.1/LICENSE) and [component notices](https://github.com/seallar-labs/design-system/blob/v0.1.1/NOTICES.txt).
+
+[![The same read-only payment in light and dark modes](https://raw.githubusercontent.com/seallar-labs/design-system/v0.1.1/docs/preview-en.png)](https://github.com/seallar-labs/design-system/releases/download/v0.1.1/seallar-design-system-preview-0.1.1.zip)
 
 ## Install
 
-Use an account authorized for this package. Never put credentials in application code, a browser bundle or a committed configuration file.
+Install from the public npm registry. No GitHub credentials are required.
 
 ```sh
-npm install --save-exact @seallar/design-system@0.1.0
+npm install --save-exact @seallar/design-system@0.1.1
 ```
 
 The package is ESM with no runtime dependencies. It requires a browser that supports native dialogs. From a repository checkout, `node --test` validates the kit and `node scripts/preview.mjs` writes a local, self-contained `preview.html`. No server or external font is required.
@@ -40,7 +44,3 @@ Only insert the trusted static example in this way. Never interpolate customer d
 - Use [manifest.json](manifest.json) to find the ten DTCG token sets, color profiles, 20 icons and 60 illustrations. Logo dimensions are layout inputs. No customer logo or automatic theme compiler is included.
 - Locales are `ko`, `en`, `ja`, `zh-CN` and `zh-TW`. Files in `a2ui/` contain read-only examples and a separate component-to-token mapping. The example surface ID is fixed. Supply unique IDs in a multi-surface host.
 - Preserve amount strings, network IDs and addresses exactly. Only the trusted OnSeallar application handles transaction review, authorization and signing. The sample does not provide an approval interface or an A2UI renderer.
-
-## Distribution
-
-Use the approved private registry and a customer-specific read-only grant. Grant no source access by default. Never make the package public. A registry invitation or possession of a tarball alone does not authorize use.

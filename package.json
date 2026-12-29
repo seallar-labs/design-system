@@ -1,7 +1,7 @@
 {
   "name": "@seallar/design-system",
-  "version": "0.1.0",
-  "description": "Seallar Design System for contracted OnSeallar white-label customers. Private distribution.",
+  "version": "0.1.1",
+  "description": "Seallar Design System by Seallar Labs. Financial UI tokens, icons and read-only payment examples. Product use requires an OnSeallar white-label agreement.",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "keywords": [
@@ -53,7 +53,7 @@
   },
   "homepage": "https://github.com/seallar-labs/design-system#readme",
   "publishConfig": {
-    "access": "restricted",
+    "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {

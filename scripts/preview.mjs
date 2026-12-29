@@ -42,7 +42,7 @@ const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-${hash}'; base-uri 'none'; form-action 'none'">
-<title>Seallar Design System · Private preview</title>
+<title>Seallar Design System · Theme preview</title>
 <style>
 ${read(kit.scoped)}
 ${read(kit.css)}
@@ -60,12 +60,12 @@ h2{margin:0 0 18px;font-size:1.125rem}
 @media(max-width:800px){.comparison{grid-template-columns:100%}main{max-width:440px}}
 </style></head><body><main>
 <header><div><h1>Seallar Design System</h1>
-<p>OnSeallar · Private preview · ${release}</p></div>
+<p>OnSeallar · Theme preview · ${release}</p></div>
 <nav aria-label="Compare themes"><select id="theme" aria-label="Palette">${options}</select>
 <select id="lang" aria-label="Language"><option value="en">English</option><option value="ko">한국어</option>
 <option value="ja">日本語</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option></select></nav>
 </header>
 <div class="comparison">${panels}</div>
-<p>One fictional payment in two themes. For OnSeallar white-label customers only.</p>
+<p>One fictional payment in two themes. Product use requires an OnSeallar white-label agreement.</p>
 </main>${templates}<script type="module">${script}</script></body></html>`;
 writeFileSync(file("preview.html"), html);

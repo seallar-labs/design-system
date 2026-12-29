@@ -24,12 +24,14 @@ test("ESM entry point, declaration and manifest agree", () => {
   assert.match(read(kit.types), /export declare function mountKit\(/);
 });
 
-test("One restricted distribution for contracted white-label customers", () => {
+test("Public distribution and white-label product terms stay aligned", () => {
   assert.equal(metadata.license, "SEE LICENSE IN LICENSE");
-  assert.equal(metadata.publishConfig.access, "restricted");
+  assert.equal(metadata.publishConfig.access, "public");
   assert.equal(metadata.publishConfig.registry, "https://registry.npmjs.org/");
-  assert.equal(licensing.distribution, "restricted");
+  assert.equal(licensing.distribution, "public");
   assert.match(read(licensing.terms), /written OnSeallar\s+white-label agreement/);
+  assert.match(read(licensing.terms), /Anyone may access, download and inspect/);
+  assert.equal(licensing.productUse, "OnSeallar white-label agreement required");
   assert.match(read(licensing.notices), /Copyright \(c\) 2026 OhMyWallet/);
   assert.doesNotMatch(JSON.stringify(manifest), /SDS Pro|LicenseRef-ODS|priorRights/);
   assert.deepEqual(metadata.files.slice().sort(), [
