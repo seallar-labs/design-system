@@ -65,7 +65,6 @@
 :is(.sds-decision,.ods-decision),
 :is(.sds-facts,.ods-facts) > div,
 :is(.sds-network,.ods-network),
-:is(.sds-status,.ods-status),
 :is(.sds-alert,.ods-alert),
 :is(.sds-pair,.ods-pair),
 :is(.sds-toggle,.ods-toggle) {
@@ -98,7 +97,6 @@
   font-weight: 540;
   font-size: var(--text-sm);
 }
-:is(.sds-status,.ods-status),
 :is(.sds-alert,.ods-alert) {
   font-weight: 650;
   color: var(--state);
@@ -107,11 +105,124 @@
   gap: 5px;
   font-size: var(--text-sm);
 }
+/* SDS status badge · start */
 :is(.sds-status,.ods-status) {
-  min-height: 32px;
-  padding: var(--space-1) 10px;
-  border-radius: 24px;
+  --sds-badge-size: .8125rem;
+  --sds-badge-height: 1.625rem;
+  --sds-badge-inset: .5rem;
+  --sds-badge-radius: .4375rem;
+  color: var(--state);
+  background: var(--state-bg);
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  vertical-align: middle;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  min-height: var(--sds-badge-height);
+  gap: .28em;
+  padding: .15em var(--sds-badge-inset);
+  border-radius: var(--sds-badge-radius);
+  font-size: var(--sds-badge-size);
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.34;
+  letter-spacing: -.012em;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-align: start;
 }
+:is(.sds-status,.ods-status)[data-size="xs"] {
+  --sds-badge-size: .6875rem;
+  --sds-badge-height: 1.25rem;
+  --sds-badge-inset: .328125rem;
+  --sds-badge-radius: .28125rem;
+}
+:is(.sds-status,.ods-status)[data-size="s"] {
+  --sds-badge-size: .75rem;
+  --sds-badge-height: 1.4375rem;
+  --sds-badge-inset: .40625rem;
+  --sds-badge-radius: .34375rem;
+}
+:is(.sds-status,.ods-status)[data-size="l"] {
+  --sds-badge-size: .875rem;
+  --sds-badge-height: 1.875rem;
+  --sds-badge-inset: .625rem;
+  --sds-badge-radius: .5rem;
+}
+:is(.sds-status,.ods-status) > svg {
+  flex: none;
+  width: var(--mark-size, 1.14em);
+  height: var(--mark-size, 1.14em);
+  margin-inline-start: -.08em;
+}
+:is(.sds-status,.ods-status)[data-emphasis="strong"] {
+  background: var(--state);
+  color: var(--state-bg);
+}
+:is(.sds-status,.ods-status)[data-emphasis="strong"] > svg {
+  --state-bg: var(--state);
+}
+/* Financial status marks share their theme's semantic pair. A refusal is
+   a recorded decision. Reserve a solid error surface for an active failure. */
+:is(.sds-status,.ods-status)[data-outcome] {
+  gap: .34em;
+  letter-spacing: -.01em;
+  line-height: 1.36;
+  font-weight: 660;
+}
+.ods-status[data-outcome][data-size="s"]:not([data-shape="pill"]),
+.sds-status[data-outcome][data-size="s"][data-shape="rounded"] {
+  --sds-badge-size: .78125rem;
+  --sds-badge-height: 1.5625rem;
+  --sds-badge-inset: .5rem;
+  --sds-badge-radius: .4375rem;
+}
+:is(.sds-status,.ods-status)[data-outcome] > svg {
+  width: var(--mark-size, 1.2em);
+  height: var(--mark-size, 1.2em);
+  margin-inline-start: -.04em;
+}
+.ods-status[data-outcome="denied"][data-tone="danger"]:not([data-shape="pill"]),
+.sds-status[data-outcome="denied"][data-tone="danger"][data-shape="rounded"] {
+  --state: color-mix(in srgb, var(--negative) 64%, var(--ink));
+  --state-bg: color-mix(in srgb, var(--negative-bg) 80%, var(--surface-2));
+}
+:is(.sds-status,.ods-status)[data-outcome="denied"]:not([data-emphasis="strong"]) > svg {
+  color: var(--negative);
+}
+:is(.sds-status,.ods-status)[data-tone="neutral"][data-outcome] {
+  --state: color-mix(in srgb, var(--sub) 54%, var(--ink));
+  --state-bg: var(--muted);
+}
+/* Text-first status for dense financial lists. Keep the semantic color pair
+   intact for every outcome, including an explicit signature refusal. */
+.sds-status:not([data-shape]),
+:is(.sds-status,.ods-status)[data-shape="pill"] {
+  --sds-badge-radius: 999px;
+  --sds-badge-inset: .7em;
+  font-weight: 650;
+  letter-spacing: -.015em;
+  line-height: 1.4;
+  padding-block: .2em;
+}
+.sds-status:not([data-size]),
+.sds-status[data-size="s"]:not([data-shape]),
+:is(.sds-status,.ods-status)[data-shape="pill"][data-size="s"] {
+  --sds-badge-height: 1.4375rem;
+  --sds-badge-size: .75rem;
+}
+@media (forced-colors: active) {
+  :is(.sds-status,.ods-status) {
+    border: 1px solid CanvasText;
+  }
+  :is(.sds-status,.ods-status) > svg {
+    display: none;
+  }
+}
+/* SDS status badge · end */
 :is(.sds-alert,.ods-alert) {
   font-size: var(--text-md);
   font-weight: 520;

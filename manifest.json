@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "release": "0.1.1",
+  "release": "0.2.0",
   "name": "Seallar Design System",
   "packageName": "@seallar/design-system",
   "product": "OnSeallar",
@@ -59,6 +59,7 @@
   "kit": {
     "module": "kit/preview.mjs",
     "css": "kit/sds.css",
+    "transferMarks": "kit/transfer-marks.json",
     "compatibilityCss": "kit/ods.css",
     "roles": [
       "action",

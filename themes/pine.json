@@ -8,21 +8,21 @@
     "background": "#f3f5f4",
     "surface": "#ffffff",
     "ink": "#192421",
-    "info": "#356471",
-    "pending": "#435f91",
-    "warning": "#87571b",
-    "success": "#126c55",
-    "danger": "#a5394d"
+    "info": "#3b5672",
+    "pending": "#643cce",
+    "warning": "#a94404",
+    "success": "#017453",
+    "danger": "#ba2345"
   },
   "dark": {
     "accent": "#a3d9c8",
     "background": "#101614",
     "surface": "#1b2321",
     "ink": "#f3f7f5",
-    "info": "#97cad5",
-    "pending": "#adc7fa",
-    "warning": "#eac17e",
-    "success": "#7cdbb3",
-    "danger": "#ffacb9"
+    "info": "#accdea",
+    "pending": "#bfabfc",
+    "warning": "#fab76d",
+    "success": "#64e2b4",
+    "danger": "#fa98ad"
   }
 }

@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Seallar Design System brand profile v1",
+  "description": "Presentation data only. The host validates contrast and local asset availability before using the profile. A proposed profile grants no permissions, applies no settings and authorizes no signatures.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "name",
+    "font",
+    "profile"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "description": "Plain display text. The host trims surrounding spaces.",
+      "minLength": 1,
+      "maxLength": 42,
+      "pattern": "^[\\p{L}\\p{M}\\p{N} &._()'-]{1,42}$",
+      "not": {
+        "pattern": "^ +$"
+      }
+    },
+    "font": {
+      "type": "string",
+      "description": "Use Pretendard, system, Georgia, or an installed local family name.",
+      "minLength": 1,
+      "maxLength": 56,
+      "pattern": "^[\\p{L}\\p{N} ._-]{1,56}$",
+      "not": {
+        "pattern": "^ +$"
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "logo",
+        "light",
+        "dark"
+      ],
+      "properties": {
+        "logo": {
+          "type": "object",
+          "description": "Logo layout dimensions in CSS pixels.",
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 180
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 20,
+              "maximum": 56
+            }
+          }
+        },
+        "light": {
+          "$ref": "#/$defs/palette"
+        },
+        "dark": {
+          "$ref": "#/$defs/palette"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "color": {
+      "type": "string",
+      "description": "Opaque sRGB color.",
+      "minLength": 7,
+      "maxLength": 7,
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accent",
+        "background",
+        "surface",
+        "ink",
+        "info",
+        "pending",
+        "warning",
+        "success",
+        "danger"
+      ],
+      "properties": {
+        "accent": {
+          "$ref": "#/$defs/color"
+        },
+        "background": {
+          "$ref": "#/$defs/color"
+        },
+        "surface": {
+          "$ref": "#/$defs/color"
+        },
+        "ink": {
+          "$ref": "#/$defs/color"
+        },
+        "info": {
+          "$ref": "#/$defs/color"
+        },
+        "pending": {
+          "$ref": "#/$defs/color"
+        },
+        "warning": {
+          "$ref": "#/$defs/color"
+        },
+        "success": {
+          "$ref": "#/$defs/color"
+        },
+        "danger": {
+          "$ref": "#/$defs/color"
+        }
+      }
+    }
+  }
+}

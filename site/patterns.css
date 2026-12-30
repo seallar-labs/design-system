@@ -1,0 +1,312 @@
+.flows {
+  display: grid;
+  gap: 22px;
+  color: var(--ui-ink);
+  overflow-wrap: anywhere;
+}
+.flows
+  :where(
+    .flow-grid,
+    .flow-pair,
+    .flow-pair section,
+    .flow-preview,
+    .flow-surface,
+    .flow-wire,
+    .sds,
+    .sds-card,
+    .flow-ticket,
+    .flow-facts,
+    dd
+  ) {
+  min-width: 0;
+}
+.flows .flow-grid {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(230px, 1fr) minmax(0, 2.4fr);
+  gap: clamp(20px, 4vw, 60px);
+}
+.flows .flow-picker {
+  display: grid;
+  gap: 6px;
+}
+.flows .flow-picker button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  color: var(--ui-sub);
+  font-size: 1rem;
+  font-weight: 640;
+  padding: 16px;
+  min-height: 48px;
+  text-align: start;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  line-height: 1.4;
+}
+.flows .flow-picker span {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  font-size: 0.84rem;
+  background: var(--ui-bg);
+}
+.flows .flow-picker [aria-pressed="true"] {
+  color: var(--ui-ink);
+  background: var(--ui-soft);
+}
+.flows .flow-picker [aria-pressed="true"] span {
+  background: var(--ui-fill);
+  color: #fff;
+}
+.flows .flow-picker [aria-pressed="false"] svg {
+  visibility: hidden;
+}
+.flows .flow-surface {
+  background: var(--omw-ui-background);
+  color: var(--ink);
+  padding: clamp(18px, 4vw, 48px);
+  border-radius: 26px;
+}
+.flows .flow-preview {
+  width: min(100%, 440px);
+  margin: auto;
+}
+.flows .sds {
+  font-family: var(--brand-font);
+}
+.flows .sds-card .sds-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-width: 0;
+  max-width: 100%;
+}
+.flows .stamp {
+  display: grid;
+  align-items: center;
+  width: var(--logo-width);
+  max-width: 100%;
+  height: var(--logo-height);
+}
+.flows .stamp :is(img, svg) {
+  width: 100%;
+  height: var(--logo-height);
+  object-fit: contain;
+}
+.flows .sds-emblem img {
+  width: 64px;
+  height: 64px;
+}
+.flows .flow-ticket {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: var(--omw-ui-radius-card);
+  box-shadow: var(--elevation);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: var(--space-6);
+  gap: var(--space-5);
+}
+.flows .flow-head,
+.flows .flow-total {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: var(--space-2);
+}
+.flows .flow-head h2 {
+  font-size: 1.38rem;
+  letter-spacing: -0.035em;
+  line-height: 1.35;
+  margin: 0;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.flows .flow-head p,
+.flows .flow-total span,
+.flows .flow-note {
+  color: var(--sub);
+  font-size: 0.925rem;
+  line-height: 1.55;
+  margin: 0;
+}
+.flows .flow-total {
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  padding: var(--space-4) var(--space-2);
+  gap: var(--space-1);
+}
+.flows .flow-payee {
+  display: grid;
+  gap: var(--space-1);
+  font-weight: 630;
+  font-size: 1.1rem;
+}
+.flows .flow-amount {
+  font-size: clamp(1.36rem, 6.7vw, 1.95rem);
+  font-weight: 760;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+.flows .flow-facts {
+  display: grid;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  margin: 0;
+  padding-top: 18px;
+  font-size: 0.95rem;
+}
+.flows .flow-facts div {
+  display: flex;
+  align-items: baseline;
+  gap: 5px 12px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.flows .flow-facts dt {
+  color: var(--sub);
+}
+.flows .flow-facts dd {
+  margin: 0;
+  font-weight: 620;
+}
+.flows .flow-facts code {
+  display: block;
+  background: var(--surface-2);
+  padding: 12px;
+  border-radius: var(--radius);
+  font:
+    0.875rem/1.6 ui-monospace,
+    Consolas,
+    monospace;
+  letter-spacing: 0;
+  white-space: normal;
+  text-wrap: balance;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.flows .flow-earlier summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 52px;
+  padding: 12px;
+  border-radius: var(--radius);
+  font-weight: 670;
+  cursor: pointer;
+  color: var(--on-fill);
+  background: var(--fill);
+  list-style: none;
+}
+.flows .flow-earlier summary::-webkit-details-marker {
+  display: none;
+}
+.flows .flow-earlier[open] summary svg {
+  transform: rotate(180deg);
+}
+.flows .flow-earlier .flow-facts {
+  border-top: none;
+}
+.flows .flow-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.88rem;
+  text-wrap: pretty;
+}
+.flows .flow-note svg {
+  flex: none;
+  margin-top: 1px;
+}
+.flows > .flow-note {
+  color: var(--ui-sub);
+}
+.flows .flow-preview .flow-note {
+  margin: 18px 4px 0;
+}
+.flows .flow-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.flows .flow-pair section {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 14px;
+}
+.flows .flow-pair h2 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+.flows .flow-pair .flow-surface {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(16px, 2.5vw, 36px);
+}
+.flows .flow-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24px 0 12px;
+  gap: 12px;
+}
+.flows .flow-tools .segments {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.flows .flow-wire pre {
+  max-height: 24rem;
+  margin: 0;
+  overflow: auto;
+  white-space: pre;
+}
+@media (max-width: 800px) {
+  .flows .flow-grid,
+  .flows .flow-pair {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .flows .flow-picker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .flows .flow-picker button {
+    padding: 8px;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 7px;
+    font-size: 0.9rem;
+    border-radius: 12px;
+  }
+  .flows .flow-picker svg {
+    display: none;
+  }
+  .flows .flow-picker span {
+    width: 23px;
+    height: 23px;
+  }
+}
+@media (max-width: 460px) {
+  .flows .flow-surface,
+  .flows .flow-pair .flow-surface {
+    padding: 12px;
+    border-radius: 20px;
+  }
+  .flows .flow-ticket,
+  .flows .sds-card {
+    padding: 16px;
+    gap: 16px;
+  }
+  .flows .flow-note {
+    font-size: 0.82rem;
+  }
+}

@@ -24,6 +24,29 @@ test("ESM entry point, declaration and manifest agree", () => {
   assert.match(read(kit.types), /export declare function mountKit\(/);
 });
 
+test("Transfer marks cover named outcomes and never choose the transaction state", () => {
+  const marks = json(kit.transferMarks);
+  const tones = {
+    pending: ["pending", "signing", "submitted", "included"],
+    info: ["signed"],
+    success: ["finalized"],
+    danger: ["denied", "reverted"],
+    warning: ["unknown", "unavailable", "uncertain", "unverified"],
+    neutral: ["withdrawn", "expired", "invalidated", "rejected"],
+  };
+  assert.deepEqual(Object.keys(marks).sort(), Object.values(tones).flat().sort());
+  for (const [tone, states] of Object.entries(tones)) {
+    for (const name of states) {
+      assert.equal(marks[name].tone, tone);
+      assert.match(marks[name].path, /^[Mm][MmZzLlQqAaCcHhVvTtSs0-9., +\-]+$/);
+      if ("stroke" in marks[name])
+        assert.match(marks[name].stroke, /^[Mm][MmZzLlQqAaCcHhVvTtSs0-9., +\-]+$/);
+    }
+  }
+  assert.notEqual(marks.denied.path, marks.rejected.path);
+  assert.notEqual(marks.unavailable.path, marks.included.path);
+});
+
 test("Public distribution and white-label product terms stay aligned", () => {
   assert.equal(metadata.license, "SEE LICENSE IN LICENSE");
   assert.equal(metadata.publishConfig.access, "public");
@@ -154,7 +177,11 @@ for (const [lang, file] of Object.entries(a2ui.messages)) {
     for (const part of [summary, dialog]) {
       const amount = part.match(/<strong class="sds-amount"[^>]*>(.*?)<\/strong>/)?.[1];
       assert.equal(amount?.replace(/<[^>]*>/g, ""), data.amount);
-      assert.match(part, /data-tone="pending"/);
+      const badge = part.match(/<span class="sds-status"([^>]*)>([^<]+)<\/span>/);
+      assert.ok(badge, "Text-only sample status");
+      for (const field of ['data-tone="pending"', 'data-size="s"', 'data-shape="pill"', 'data-emphasis="soft"'])
+        assert.ok(badge[1].includes(field), field);
+      assert.equal(badge[2], data.status);
       for (const field of ["payee", "network", "status"]) {
         assert.ok(data[field] && part.includes(data[field]), field);
       }
