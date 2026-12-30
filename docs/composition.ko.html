@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko" data-sds-theme="blue" data-sds-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>SDS · 검토 화면 구성</title>
+<link rel="stylesheet" href="../themes/scoped.css">
+<link rel="stylesheet" href="../kit/sds.css">
+<link rel="stylesheet" href="../kit/composition.css">
+<style>
+  body.sds { margin:0; background:var(--paper); font-family:Pretendard,system-ui,"Malgun Gothic",sans-serif }
+  code { font-family:ui-monospace,"SFMono-Regular",Consolas,Menlo,monospace; font-weight:500; letter-spacing:0 }
+  .sample { max-width:36rem; margin:auto; padding:var(--space-5) }
+  .tools,.sds-sheet-header { display:flex;align-items:center;justify-content:space-between;gap:var(--space-2) }
+  .tools { flex-wrap:wrap; margin-block-end:clamp(32px,8vh,88px) }
+  .tools label { margin-inline-start:auto }
+  .tools select { padding:0 var(--space-2); border-radius:var(--radius); border:1px solid var(--field-border);
+    background:var(--paper); color:var(--ink); font:inherit; min-height:var(--omw-ui-control-height) }
+  .sds .tools button { padding:var(--space-2); min-height:var(--omw-ui-control-height); color:var(--link); background:transparent }
+  h1,h2,h3,p,dl { margin:0 }
+  h1 { font-size:1.65rem; line-height:1.35; margin-top:var(--space-2) }
+  h2 { font-size:1.125rem }
+  .caption { color:var(--sub);font-size:var(--text-md) }
+  .change { display:flex;gap:var(--space-3);align-items:center;font-size:1.6rem;line-height:1.45;flex-wrap:wrap;margin-block:var(--space-2) }
+  .change strong { color:var(--link) }
+  .sds-button { width:100%;margin-top:var(--space-6) }
+  .sds-sheet-footer .sds-button { margin:0 }
+  .sds .close { display:grid;place-items:center;min-height:var(--omw-ui-control-height);min-width:var(--omw-ui-control-height);background:transparent;color:var(--sub) }
+  .sds :focus-visible { outline-color:var(--link);outline-offset:1px }
+  .sds :is(.sds-button,.close):focus-visible { outline-offset:2px }
+  .sds .sds-sheet-body:focus-visible {outline-offset:-3px}
+</style>
+</head>
+<body class="sds">
+<main class="sample sds-surface">
+  <header class="tools">
+    <strong>SDS</strong>
+    <label><select id="palette" aria-label="브랜드 팔레트">
+      <option value="blue">블루</option><option value="pine">파인</option><option value="yellow">옐로</option>
+      <option value="plum">플럼</option><option value="graphite">그래파이트</option>
+    </select></label>
+    <button id="mode" type="button">다크 모드</button>
+  </header>
+  <section class="sds-section">
+    <p class="caption">화면 구성 예시 · 가상 데이터</p>
+    <h1>수탁 원장 조회 조사</h1>
+  </section>
+  <section class="sds-section sds-notice" data-tone="danger" aria-label="기한 초과">
+    <svg aria-hidden="true" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="10" r="9"/><path d="M10 5.6V11m0 3v.15" stroke="var(--state-bg)" stroke-width="2" stroke-linecap="round"/></svg>
+    <div><strong>처리 기한이 지났어요</strong><p>전송 여부를 확인하고 조사 기록에 근거를 남겨 주세요.</p></div>
+  </section>
+  <section class="sds-section">
+    <h2>전송 현황</h2>
+    <dl>
+      <div class="sds-list-row"><dt>처리 기한</dt><dd>12월 30일 오후 5시 10분</dd></div>
+      <div class="sds-list-row"><dt>담당자</dt><dd><bdi>reviewer@example.test</bdi></dd></div>
+      <div class="sds-list-row"><dt>서버 응답</dt><dd>조회 허용</dd></div>
+      <div class="sds-list-row"><dt>전송 상태</dt><dd>도착 여부 미확인</dd></div>
+    </dl>
+  </section>
+  <section class="sds-section">
+    <h2>역할 변경 신청</h2>
+    <p class="caption">동일한 구성 요소를 사용한 별도 검토 예시</p>
+    <button type="button" class="sds-button" id="open">검토 시트 열기</button>
+  </section>
+</main>
+<dialog class="sds-bottom-sheet" aria-labelledby="title">
+  <header class="sds-sheet-header">
+    <h2 id="title">역할 변경 검토</h2>
+    <button type="button" class="close" aria-label="닫기" autofocus>
+      <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4L16 16M16 4L4 16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <div class="sds-sheet-body" tabindex="0" role="region" aria-label="신청 정보">
+    <section class="sds-section">
+      <p class="caption">가상 신청 · 승인 기능 없음</p>
+      <div class="change"><span>조회자</span><span aria-label="변경 후">→</span><strong>감사자</strong></div>
+      <bdi>member@example.test</bdi>
+    </section>
+    <section class="sds-section sds-notice" data-tone="warning" aria-label="지갑 권한 변경">
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><path d="M7.8 3a2.5 2.5 0 0 1 4.4 0l6.6 11.4a2.4 2.4 0 0 1-2.1 3.6H3.3a2.4 2.4 0 0 1-2.1-3.6Z"/><path d="M10 7v3.65m0 3.7v.05" stroke="var(--state-bg)" stroke-linecap="round" stroke-width="2.1" fill="none"/></svg>
+      <div><strong>기존 지갑 권한이 삭제돼요</strong><p>역할을 바꾸면 대기 중인 지갑 신청도 함께 삭제돼요.</p></div>
+    </section>
+    <dl class="sds-section">
+      <div class="sds-list-row"><dt>기관</dt><dd>Seallar Labs</dd></div>
+      <div class="sds-list-row"><dt>테넌트</dt><dd>Operations</dd></div>
+      <div class="sds-list-row"><dt>신청자</dt><dd><bdi>operations-reviewer@example.test</bdi></dd></div>
+      <div class="sds-list-row"><dt>승인자</dt><dd><bdi>approver@example.test</bdi></dd></div>
+      <div class="sds-list-row" data-layout="stacked"><dt>요청 ID</dt><dd><code>00000000-0000-4000-8000-000000000103</code></dd></div>
+    </dl>
+  </div>
+  <footer class="sds-sheet-footer">
+    <button class="sds-button" id="done" type="button">검토 예시 닫기</button>
+  </footer>
+</dialog>
+<script>
+  const root=document.documentElement.dataset, sheet=document.querySelector("dialog");
+  document.querySelector("#palette").onchange=event=>root.sdsTheme=event.target.value;
+  document.querySelector("#mode").onclick=event=>{
+    const dark=root.sdsMode==="light";
+    root.sdsMode=dark?"dark":"light";
+    event.currentTarget.textContent=dark?"라이트 모드":"다크 모드";
+  };
+  document.querySelector("#open").onclick=()=>sheet.showModal();
+  document.querySelector(".close").onclick=document.querySelector("#done").onclick=()=>sheet.close();
+</script>
+</body>
+</html>

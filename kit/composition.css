@@ -1,0 +1,168 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt.
+ * Load after a theme. Each class opts in independently of the kit wrapper. */
+.sds-surface,
+dialog.sds-bottom-sheet {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.sds-section {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.sds-section + .sds-section {
+  margin-block-start: var(--space-8);
+}
+
+/* One field, one value. Keep untranslated IDs intact. */
+.sds-list-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-1) var(--space-4);
+  align-items: baseline;
+  padding-block: var(--space-2);
+  color: var(--sub);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.sds-list-row > * {
+  min-inline-size: 0;
+  margin: 0;
+  white-space: normal;
+}
+
+.sds-list-row > :last-child {
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.sds-list-row[data-layout="stacked"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sds-list-row[data-layout="stacked"] > :last-child {
+  text-align: start;
+}
+
+/* The icon carries tone. The text states the condition and its consequence. */
+.sds-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  min-inline-size: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--ink);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+
+.sds-notice > :first-child {
+  flex: 0 0 var(--space-5);
+  inline-size: var(--space-5);
+  block-size: var(--space-5);
+  margin-block-start: max(0px, calc((1.5em - var(--space-5)) / 2));
+  color: var(--info);
+  --state-bg: var(--paper);
+}
+
+.sds-notice[data-tone="warning"] > :first-child {
+  color: var(--warning);
+}
+
+.sds-notice[data-tone="danger"] > :first-child {
+  color: var(--negative);
+}
+
+.sds-notice > div {
+  min-inline-size: 0;
+}
+
+.sds-notice > div > strong {
+  display: block;
+  font-weight: 680;
+}
+
+.sds-notice > div > p {
+  margin: var(--space-1) 0 0;
+  color: var(--sub);
+}
+
+/* Native dialog owns modality, Escape and focus restoration. */
+dialog.sds-bottom-sheet[open] {
+  --sds-sheet-inset: var(--space-6);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  inline-size: min(32rem, calc(100% - var(--space-8)));
+  max-inline-size: 100%;
+  max-block-size: calc(100dvh - var(--space-8));
+  padding: 0;
+  border: 0;
+  border-radius: var(--omw-ui-radius-dialog);
+  box-shadow: var(--elevation);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+dialog.sds-bottom-sheet::backdrop {
+  background: var(--overlay);
+}
+
+dialog.sds-bottom-sheet > :is(.sds-sheet-header, .sds-sheet-body, .sds-sheet-footer) {
+  min-inline-size: 0;
+  padding-inline: max(var(--sds-sheet-inset), env(safe-area-inset-left))
+    max(var(--sds-sheet-inset), env(safe-area-inset-right));
+}
+
+.sds-bottom-sheet > .sds-sheet-header {
+  padding-block: var(--space-3);
+}
+
+.sds-bottom-sheet > .sds-sheet-body {
+  min-block-size: 0;
+  padding-block: var(--space-2) var(--space-6);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--space-3);
+}
+
+.sds-bottom-sheet > .sds-sheet-footer {
+  padding-block: var(--space-3) max(var(--space-4), env(safe-area-inset-bottom));
+  border-block-start: 1px solid var(--line);
+}
+
+@media (max-width: 37.5rem) {
+  dialog.sds-bottom-sheet[open] {
+    --sds-sheet-inset: var(--space-5);
+    margin-block: auto 0;
+    inline-size: 100%;
+    max-block-size: calc(100dvh - max(var(--space-4), env(safe-area-inset-top)));
+    border-radius: var(--omw-ui-radius-dialog) var(--omw-ui-radius-dialog) 0 0;
+  }
+}
+
+/* A short landscape viewport or large text can consume both pinned regions. */
+@media (max-height: 24rem) {
+  dialog.sds-bottom-sheet[open] {
+    display: block;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+
+  .sds-bottom-sheet > .sds-sheet-body {
+    overflow: visible;
+  }
+}
