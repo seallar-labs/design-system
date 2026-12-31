@@ -1,4 +1,4 @@
-/* global mountWorkspaceHeader, mountBottomTabs, setCountBadge, compile */
+/* global mountMotion, mountWorkspaceHeader, mountBottomTabs, setCountBadge, compile */
 export function navigationLab(ctx) {
   const { $, all, main, data, t, state, presets, tab, icon, setTheme, escape: esc } = ctx;
   const model = (state.navigation ??= { page: "transfer", count: "3", layout: "auto", scale: "100" });
@@ -87,12 +87,17 @@ export function navigationLab(ctx) {
       "import '@seallar/design-system/kit/navigation.css'",
       "import { mountWorkspaceHeader, mountBottomTabs, setCountBadge } from '@seallar/design-system/kit/navigation.mjs'",
       "",
+      "import '@seallar/design-system/kit/motion.css'",
+      "import { mountMotion } from '@seallar/design-system/kit/motion.mjs'",
+      "const stopMotion = mountMotion(surface)",
       "const stopHeader = mountWorkspaceHeader(header)",
       "const stop = mountBottomTabs(nav)",
       "setCountBadge(bellIcon, " + count + ")",
       "setCountBadge(inboxIcon, " + (count === 3 ? 2 : count) + ")",
       "",
       "stop() // on unmount",
+      "stopHeader()",
+      "stopMotion()",
     ].join("\n");
   }
   function select(id) {
@@ -138,5 +143,6 @@ export function navigationLab(ctx) {
   team.onchange = () => { $("#nav-current-team").textContent = team.value; };
   const stopHeader = mountWorkspaceHeader($(".nav-top"));
   const stopTabs = mountBottomTabs(nav);
-  return () => { stopHeader(); stopTabs(); };
+  const stopMotion = mountMotion($(".nav-lab"));
+  return () => { stopMotion(); stopHeader(); stopTabs(); };
 }

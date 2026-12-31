@@ -51,3 +51,5 @@
 SDS 0.4.0부터 `@seallar/design-system/kit/navigation.mjs`의 `mountWorkspaceHeader`를 사용할 수 있습니다. 테마 다음에 `@seallar/design-system/kit/navigation.css`를 불러오세요. 기관과 테넌트는 한 곳에서 선택하고 알림과 계정은 각각 바로 열 수 있습니다. 앱이 데이터와 권한, 실행 동작을 제공합니다. Esc로 패널을 닫으면 초점이 원래 버튼으로 돌아옵니다.
 
 소스에서 `node scripts/build-site.mjs` 실행 후 `dist/index.html#navigation`에서 확인합니다. 화면 구성 스타일은 `@seallar/design-system/kit/composition.css`에서 불러옵니다. 테마를 먼저 로드하고 [공통 사용 예제](kit/navigation.md)를 참고하세요. 앱에서 현재 화면과 메뉴, 실제 개수를 결정합니다. 100~125%에서 핵심 정보를 먼저 읽을 수 있게 하고 확대 시 조작과 정보 접근을 유지합니다. 갤러리의 글자 크기 조절은 헤더와 탭, 배지 검토용입니다.
+
+[버튼·스위치·시트의 리퀴드 모션과 터치 피드백 (개발 미리보기)](kit/motion.md)

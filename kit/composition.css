@@ -36,7 +36,7 @@ dialog.sds-bottom-sheet {
 
 .sds-list-row > :last-child {
   color: var(--ink);
-  font-weight: 600;
+  font-weight: var(--sds-weight-emphasis, 600);
   font-variant-numeric: tabular-nums;
   text-align: end;
 }
@@ -88,7 +88,7 @@ dialog.sds-bottom-sheet {
 
 .sds-notice > div > strong {
   display: block;
-  font-weight: 680;
+  font-weight: var(--sds-weight-title, 680);
 }
 
 .sds-notice > div > p {

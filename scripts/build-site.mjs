@@ -41,6 +41,8 @@ const style = `/* ${data.ofl} */
 @font-face{font-family:Pretendard;src:url(data:font/woff2;base64,${font}) format("woff2");font-weight:100 900;font-display:swap}
 ${data.kitCSS}
 ${read(kit.navigation.css)}
+${read(kit.controls)}
+${read(kit.motion.css)}
 ${read("site/navigation.css")}
 ${read("site/style.css")}
 ${read("site/foundation.css")}
@@ -49,6 +51,7 @@ ${read("site/badges.css")}`;
 const modules = [
   kit.module,
   kit.navigation.module,
+  kit.motion.module,
   "site/navigation.mjs",
   "site/engine.mjs",
   "site/art.mjs",

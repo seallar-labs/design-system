@@ -1,0 +1,39 @@
+# SDS liquid motion
+
+Import the stylesheet once and mount one controller on the element that owns the product UI. The module has no framework, network, storage or router dependency.
+
+```js
+import "@seallar/design-system/kit/motion.css"
+import { mountMotion } from "@seallar/design-system/kit/motion.mjs"
+
+const stop = mountMotion(surface, {
+  response: control => control.matches(".destructive") ? "quiet" : undefined
+})
+// When the surface is removed
+stop()
+```
+
+- Use the existing theme variables for the surface, text, brand and contrast colors. Default press duration is 88 ms. Release follows `--motion-confirm` and light fades with `--motion-feedback`.
+- Buttons use `data-sds-effect="standard|icon|quiet|flat|none"`. Prefer quiet for destructive or sensitive decisions. Flat preserves disclosure arrows. The resolver takes precedence. The existing bottom tabs keep their own glide. A disabled, inert or busy action cannot start feedback.
+- `data-sds-motion="off"` skips press feedback for a subtree. `quiet` reduces bounce. A touch-only focus ring is suppressed on touched buttons, selects and switches. Put `data-sds-focus-proxy` on a custom select wrapper. Keyboard input restores focus styling. Forced colors and reduced motion take precedence.
+- For a native switch, use `<input class="sds-switch" type="checkbox" role="switch">` inside a labelled row with a 44 px minimum hit area. For a button switch use `<button class="sds-switch" role="switch" aria-checked="false">Label<span data-sds-track aria-hidden="true"></span></button>`. The host supplies the accessible name and checked value.
+- Use `data-sds-rail="2"` or `"3"` on an equal-column group of direct buttons with one `aria-pressed="true"`. The underline follows selection. For filled segments use an aria-hidden `data-sds-ink` layer with a host-controlled clip path. Reserve `data-sds-pop` for a reversible icon toggle with a direct SVG child.
+- A native `dialog[data-sds-sheet]` enters with a short slide, keeping financial values opaque. Closing and focus restoration stay synchronous under host control. Never infer success, submit a payment or wait for an animation before invoking an action.
+
+Mounting twice on the same element throws. Cleanup is idempotent. Do not attach to a document containing unrelated third-party views.
+
+## Typography and actions
+
+Import `@seallar/design-system/kit/controls.css` after your base styles. Add `data-sds-type` to the theme root. Supply the font locally or use a system stack. The kit never requests a remote font. Set `--sds-weight-delta` at or above the root for a relative adjustment in an isolated preview.
+
+| Role | Variable | Default |
+| --- | --- | --- |
+| Body and instructions | --sds-weight-body | 450 |
+| Supporting labels | --sds-weight-label | 500 |
+| Medium labels | --sds-weight-medium | 550 |
+| Emphasis | --sds-weight-emphasis | 600 |
+| Actions and status | --sds-weight-action | 650 |
+| Titles | --sds-weight-title | 700 |
+| Focal amounts | --sds-weight-amount | 750 |
+
+Use a native button with `data-sds-button` set to `primary`, `secondary`, `quiet`, `danger` or `dangerQuiet`. The host supplies type, accessible name, disabled state and callbacks. Use `data-sds-amount` on the host's formatted amount. Keep body text out of fixed-width runs reserved for addresses and identifiers.

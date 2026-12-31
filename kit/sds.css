@@ -37,7 +37,7 @@
   border-radius: calc(var(--radius) + 2px);
   background: var(--fill);
   color: var(--on-fill);
-  font-weight: 680;
+  font-weight: var(--sds-weight-action, 680);
   line-height: 1.4;
 }
 @media (hover: hover) {
@@ -94,11 +94,11 @@
 }
 :is(.sds-meta,.ods-meta) {
   color: var(--sub);
-  font-weight: 540;
+  font-weight: var(--sds-weight-medium, 540);
   font-size: var(--text-sm);
 }
 :is(.sds-alert,.ods-alert) {
-  font-weight: 650;
+  font-weight: var(--sds-weight-action, 650);
   color: var(--state);
   background: var(--state-bg);
   border-radius: var(--radius);
@@ -125,7 +125,7 @@
   padding: .15em var(--sds-badge-inset);
   border-radius: var(--sds-badge-radius);
   font-size: var(--sds-badge-size);
-  font-weight: 680;
+  font-weight: var(--sds-weight-action, 680);
   font-variant-numeric: tabular-nums;
   line-height: 1.34;
   letter-spacing: -.012em;
@@ -171,7 +171,7 @@
   gap: .34em;
   letter-spacing: -.01em;
   line-height: 1.36;
-  font-weight: 660;
+  font-weight: var(--sds-weight-action, 660);
 }
 .ods-status[data-outcome][data-size="s"]:not([data-shape="pill"]),
 .sds-status[data-outcome][data-size="s"][data-shape="rounded"] {
@@ -203,7 +203,7 @@
 :is(.sds-status,.ods-status)[data-shape="pill"] {
   --sds-badge-radius: 999px;
   --sds-badge-inset: .7em;
-  font-weight: 650;
+  font-weight: var(--sds-weight-action, 650);
   letter-spacing: -.015em;
   line-height: 1.4;
   padding-block: .2em;
@@ -225,7 +225,7 @@
 /* SDS status badge · end */
 :is(.sds-alert,.ods-alert) {
   font-size: var(--text-md);
-  font-weight: 520;
+  font-weight: var(--sds-weight-label, 520);
   line-height: 1.6;
   align-items: start;
   gap: var(--space-2);
@@ -280,7 +280,7 @@
   transform: rotate(-9deg);
 }
 :is(.sds-payee,.ods-payee) {
-  font-weight: 640;
+  font-weight: var(--sds-weight-action, 640);
   font-size: 1.125rem;
   letter-spacing: -0.022em;
 }
@@ -288,17 +288,17 @@
   font-size: clamp(1.6rem, 8.85vw, 2.25rem);
   line-height: 1.15;
   letter-spacing: -0.042em;
-  font-weight: 760;
+  font-weight: var(--sds-weight-amount, 760);
 }
 :is(.sds-amount,.ods-amount) span {
   font-size: 0.64em;
-  font-weight: 680;
+  font-weight: var(--sds-weight-title, 680);
   letter-spacing: -0.026em;
 }
 :is(.sds-network,.ods-network) {
   color: var(--sub);
   font-size: var(--text-md);
-  font-weight: 520;
+  font-weight: var(--sds-weight-label, 520);
   gap: 5px;
 }
 :is(.sds-network,.ods-network) svg {
@@ -343,7 +343,7 @@
   background: var(--overlay);
 }
 :is(.sds-dialog,.ods-dialog) :is(.sds-caption,.ods-caption) {
-  font-weight: 720;
+  font-weight: var(--sds-weight-title, 720);
   font-size: var(--text-xl);
   letter-spacing: -0.035em;
 }
@@ -373,13 +373,13 @@
 }
 :is(.sds-facts,.ods-facts) dt {
   color: var(--sub);
-  font-weight: 490;
+  font-weight: var(--sds-weight-label, 490);
 }
 :is(.sds-facts,.ods-facts) dd {
   margin: 0;
   font-size: inherit;
   color: var(--ink);
-  font-weight: 610;
+  font-weight: var(--sds-weight-emphasis, 610);
 }
 :is(.sds-facts,.ods-facts) :is(.sds-address,.ods-address) {
   display: grid;
@@ -394,7 +394,7 @@
   display: block;
   width: min(21.01ch, 100%);
   font:
-    530 0.9375rem/1.52 ui-monospace,
+    var(--sds-weight-medium, 530) 0.9375rem/1.52 ui-monospace,
     SFMono-Regular,
     Consolas,
     monospace;
@@ -409,7 +409,7 @@
 :is(.sds-copy-result,.ods-copy-result) {
   color: var(--link);
   font-size: var(--text-md);
-  font-weight: 630;
+  font-weight: var(--sds-weight-action, 630);
 }
 :is(.sds-copy-result,.ods-copy-result):empty,
 [data-copy-address]:not([data-copied]) :is(.sds-selected,.ods-selected),
@@ -425,7 +425,7 @@
 :is(.sds,.ods) :is(.sds-toggle,.ods-toggle) {
   color: var(--sub);
   font-size: var(--text-md);
-  font-weight: 570;
+  font-weight: var(--sds-weight-medium, 570);
   padding: 0;
   background: none;
   min-height: var(--omw-ui-control-height);
@@ -464,7 +464,7 @@
 :is(.sds-field,.ods-field) {
   display: grid;
   gap: var(--space-2);
-  font-weight: 590;
+  font-weight: var(--sds-weight-emphasis, 590);
   color: var(--sub);
   font-size: var(--text-md);
 }

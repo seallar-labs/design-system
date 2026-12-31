@@ -59,6 +59,12 @@
   "kit": {
     "module": "kit/preview.mjs",
     "composition": "kit/composition.css",
+    "controls": "kit/controls.css",
+    "motion": {
+      "module": "kit/motion.mjs",
+      "types": "kit/motion.d.mts",
+      "css": "kit/motion.css"
+    },
     "navigation": {
       "module": "kit/navigation.mjs",
       "types": "kit/navigation.d.mts",

@@ -76,3 +76,5 @@ Pass the outcome already resolved by the product as `data-outcome`. [Transfer ma
 SDS 0.4.0 adds `mountWorkspaceHeader` to `@seallar/design-system/kit/navigation.mjs`. Load `@seallar/design-system/kit/navigation.css` after your theme. The header groups the organization and tenant selector, keeps notifications directly accessible and opens a separate account panel. Your app supplies the data, permissions and actions. Escape closes a panel and restores focus.
 
 Run `node scripts/build-site.mjs` and open `dist/index.html#navigation`. See [the usage guide](kit/navigation.md). Load the optional composition styles from `@seallar/design-system/kit/composition.css`.
+
+[Opt-in liquid motion for host controls (development preview)](kit/motion.md)
