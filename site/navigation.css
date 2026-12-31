@@ -26,23 +26,32 @@
   box-shadow: var(--elevation);
 }
 .nav-demo .nav-card { font-family: var(--brand-font); }
-.nav-top, .nav-active { padding: 16px 20px; }
-.nav-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: .875rem;
-  font-weight: 620;
-}
-#nav-bell {
+.nav-active { padding-inline: 20px; }
+.nav-top { padding: 10px 16px; box-sizing: border-box; }
+.nav-top .sds-header-logo {
   display: grid;
   place-items: center;
-  min-width: 44px;
-  padding: 0 2px;
-  border-radius: 50%;
-  background: var(--muted);
-  color: var(--ink);
+  border-radius: 9px;
+  width: 28px;
+  height: 28px;
+  background: var(--fill);
+  color: var(--on-fill);
+  font-weight: 750;
 }
+.nav-top [data-sds-panel] {
+  padding-block: 12px;
+  margin-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.nav-top label { display: grid; gap: 6px; }
+.nav-top select {
+  min-height: 44px;
+  max-width: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+#nav-bell { display: grid; place-items: center; border-radius: 50%; }
 .nav-active { padding-block: 26px 40px; }
 .nav-active span { color: var(--sub); font-size: .875rem; }
 .nav-active strong { display: block; font-size: 1.85rem; letter-spacing: -.04em; }

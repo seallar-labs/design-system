@@ -18,6 +18,22 @@ try {
   const more = nav.locator("[data-sds-more]");
   const tap = (selector) => p.locator(selector).tap();
   await nav.waitFor();
+  const scope = p.locator(".sds-header-scope");
+  const profile = p.locator(".sds-header-profile");
+  await scope.press("Enter");
+  const team = p.locator("#nav-scope select");
+  await team.selectOption({ index: 1 });
+  assert.equal(await p.locator("#nav-current-team").innerText(), await team.inputValue());
+  await profile.tap();
+  assert(await team.isHidden());
+  assert(await p.locator("#nav-profile").isVisible());
+  await profile.press("Escape");
+  assert(await p.locator("#nav-profile").isHidden());
+  assert(await profile.evaluate((el) => el === document.activeElement));
+  await scope.tap();
+  await team.selectOption({ index: 0 });
+  await team.press("Escape");
+  assert(await scope.evaluate((el) => el === document.activeElement));
   const centers = () => p.locator("#nav-bell svg, [data-page=inbox] svg").evaluateAll((icons) =>
     icons.map((icon) => {
       const box = icon.getBoundingClientRect();

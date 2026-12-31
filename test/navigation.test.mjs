@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { countBadge, mountBottomTabs, setCountBadge } from "@seallar/design-system/kit/navigation.mjs";
+import { countBadge, mountBottomTabs, setCountBadge, mountWorkspaceHeader } from "@seallar/design-system/kit/navigation.mjs";
 
 test("Badge display caps the visual count only", () => {
   for (const n of [0, null, undefined]) assert.equal(countBadge(n), null);
@@ -19,7 +19,7 @@ test("Navigation assets are available through package subpaths", () => {
   const { navigation } = JSON.parse(read("manifest.json")).kit;
   assert.equal(typeof mountBottomTabs, "function");
   assert.equal(typeof setCountBadge, "function");
-  for (const fn of [mountBottomTabs, setCountBadge, countBadge])
+  for (const fn of [mountBottomTabs, mountWorkspaceHeader, setCountBadge, countBadge])
     assert(read(navigation.types).includes("declare function " + fn.name + "("));
   const paths = JSON.parse(read(navigation.icons));
   assert.deepEqual(Object.keys(paths).sort(), ["assets", "bell", "home", "inbox", "menu", "transfer"]);

@@ -1,4 +1,4 @@
-# Bottom tabs and count badges
+# Mobile navigation
 
 Available since SDS 0.3.0. See LICENSE and NOTICES.txt. Load one SDS palette on the document or a scoped ancestor, then load `@seallar/design-system/kit/navigation.css`. The optional module has no runtime dependencies. The gallery is available at `dist/index.html#navigation` after running `node scripts/build-site.mjs` in the source tree.
 
@@ -32,3 +32,34 @@ setCountBadge(nav.querySelector('.sds-count-anchor'), 204)
 - Host applications own count retrieval, permissions, routing, menu contents and approval actions. Badge values do not imply any transaction state. Motion follows the current page and respects reduced motion and forced colors.
 
 For local regression checks run `node --test`. With Playwright already resolvable from the source tree or NODE_PATH, run `node scripts/check-navigation.mjs` and add `--webkit` for WebKit after building the gallery.
+
+## Workspace header (unreleased)
+
+Use the same CSS and module as the bottom tabs. Load an SDS theme on the surrounding workspace. Supply your own verified logo, localized labels and authoritative organization, tenant, role and account. Keep the scope visible when collapsed. The bell opens the host's notification surface independently. A mark can occupy up to 24vw (96px maximum) by 32px.
+
+```html
+<div class="sds-workspace-header">
+  <div class="sds-header-row">
+    <span class="sds-header-logo" aria-label="Example">E</span>
+    <button class="sds-header-scope" type="button" data-sds-toggle
+            aria-expanded="false" aria-controls="sample-scope">
+      <span><bdi>Example</bdi><bdi>Operations</bdi></span>
+    </button>
+    <button class="sds-count-trigger" type="button" aria-label="Notifications">…</button>
+    <button class="sds-header-profile" type="button" data-sds-toggle
+            aria-label="My account" aria-expanded="false" aria-controls="sample-profile">
+      <bdi aria-hidden="true">A</bdi>
+    </button>
+  </div>
+  <div data-sds-panel id="sample-scope" hidden><!-- Host scope pickers --></div>
+  <div data-sds-panel id="sample-profile" hidden><!-- Host account controls --></div>
+</div>
+```
+
+```js
+import { mountWorkspaceHeader } from "@seallar/design-system/kit/navigation.mjs";
+const dispose = mountWorkspaceHeader(document.querySelector(".sds-workspace-header"));
+// Call dispose() on unmount or before replacing the controls.
+```
+
+Use unique IDs per instance. Each toggle targets one direct panel child within that instance. Opening either closes the other. Escape returns focus to the opener. The host owns data, permission checks, changes of scope, session actions and notification counts. Exercise the synthetic controls in the local navigation gallery.

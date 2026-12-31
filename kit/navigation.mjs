@@ -117,3 +117,45 @@ export function mountBottomTabs(nav) {
     nav.removeAttribute("data-sds-compact");
   };
 }
+
+// Inline disclosures. The host owns the content, scope and all account actions.
+export function mountWorkspaceHeader(root) {
+  const panels = Array.from(root.children).filter((el) => el.hasAttribute("data-sds-panel"));
+  const triggers = root.querySelectorAll(":scope > .sds-header-row > button[aria-controls][data-sds-toggle]");
+  const pairs = Array.from(triggers, (trigger) => {
+    const id = trigger.getAttribute("aria-controls");
+    const targets = panels.filter((panel) => id && panel.id === id);
+    if (targets.length !== 1) throw new Error("Missing or ambiguous header panel");
+    return { trigger, panel: targets[0] };
+  });
+  if (new Set(pairs.map(({ panel }) => panel)).size !== pairs.length)
+    throw new Error("Duplicate header control");
+
+  let current;
+  function show(next) {
+    current = next;
+    for (const pair of pairs) {
+      pair.trigger.setAttribute("aria-expanded", String(pair === next));
+      pair.panel.hidden = pair !== next;
+    }
+  }
+  function toggle(event) {
+    const next = pairs.find(({ trigger }) => trigger === event.currentTarget);
+    show(current === next ? undefined : next);
+  }
+  function dismiss(event) {
+    if (!current || event.key !== "Escape" || event.defaultPrevented || event.isComposing) return;
+    event.preventDefault();
+    const { trigger } = current;
+    show();
+    trigger.focus();
+  }
+  show();
+  for (const { trigger } of pairs) trigger.addEventListener("click", toggle);
+  root.addEventListener("keydown", dismiss);
+  return () => {
+    root.removeEventListener("keydown", dismiss);
+    for (const { trigger } of pairs) trigger.removeEventListener("click", toggle);
+    show();
+  };
+}

@@ -1,4 +1,4 @@
-/* global mountBottomTabs, setCountBadge, compile */
+/* global mountWorkspaceHeader, mountBottomTabs, setCountBadge, compile */
 export function navigationLab(ctx) {
   const { $, all, main, data, t, state, presets, tab, icon, setTheme, escape: esc } = ctx;
   const model = (state.navigation ??= { page: "transfer", count: "3", layout: "auto", scale: "100" });
@@ -27,8 +27,22 @@ export function navigationLab(ctx) {
     <div class="nav-demo-grid">
       <section class="nav-demo" aria-label="${t.navSample}">
         <div class="nav-card sds">
-          <div class="nav-top"><span>${t.navSample}</span>
-            <button type="button" id="nav-bell" class="sds-count-trigger">${glyph("bell")}<span class="sds-count-exact">${t.navBell}</span></button>
+          <div class="nav-top sds-workspace-header">
+            <div class="sds-header-row">
+              <span class="sds-header-logo" aria-hidden="true">S</span>
+              <button type="button" class="sds-header-scope" data-sds-toggle aria-expanded="false" aria-controls="nav-scope">
+                <span><bdi>Seallar Labs</bdi><bdi id="nav-current-team">${t.navAllTeams}</bdi></span>
+              </button>
+              <button type="button" id="nav-bell" class="sds-count-trigger">${glyph("bell")}<span class="sds-count-exact">${t.navBell}</span></button>
+              <button type="button" class="sds-header-profile" data-sds-toggle aria-controls="nav-profile"
+                aria-label="${t.navProfile}" aria-expanded="false"><bdi aria-hidden="true">S</bdi></button>
+            </div>
+            <div id="nav-scope" data-sds-panel hidden>
+              <label>${t.navScope}
+                <select><option>${t.navAllTeams}</option><option>${t.navTeam}</option></select>
+              </label>
+            </div>
+            <div id="nav-profile" data-sds-panel hidden>${t.navProfile} · ${t.navRole} · ${t.navSample}</div>
           </div>
           <div class="nav-active"><span>${t.navPage}</span><strong role="status"></strong></div>
           <nav class="sds-bottom-tabs" aria-label="${t.navigation}" data-layout="${model.layout}">
@@ -62,7 +76,8 @@ export function navigationLab(ctx) {
     setTheme(demo, state.mode, spec);
     $(".nav-lab .lab-appearance i").style.background = "var(--swatch)";
     $(".nav-lab").style.setProperty("--swatch", spec.vars["--omw-ui-primary-fill"]);
-    demo.style.setProperty("--text-xs", "calc(" + spec.vars["--text-xs"] + " * " + Number(model.scale) / 100 + ")");
+    for (const token of ["--text-xs", "--text-sm", "--text-md", "--text-lg"])
+      demo.style.setProperty(token, "calc(" + spec.vars[token] + " * " + Number(model.scale) / 100 + ")");
     nav.dataset.layout = model.layout;
     const count = Number(model.count);
     setCountBadge($(".sds-count-anchor", bell), count);
@@ -70,8 +85,9 @@ export function navigationLab(ctx) {
     $(".nav-active strong").textContent = destinations[model.page];
     $(".nav-lab .code").textContent = [
       "import '@seallar/design-system/kit/navigation.css'",
-      "import { mountBottomTabs, setCountBadge } from '@seallar/design-system/kit/navigation.mjs'",
+      "import { mountWorkspaceHeader, mountBottomTabs, setCountBadge } from '@seallar/design-system/kit/navigation.mjs'",
       "",
+      "const stopHeader = mountWorkspaceHeader(header)",
       "const stop = mountBottomTabs(nav)",
       "setCountBadge(bellIcon, " + count + ")",
       "setCountBadge(inboxIcon, " + (count === 3 ? 2 : count) + ")",
@@ -118,5 +134,9 @@ export function navigationLab(ctx) {
     paint();
   };
   paint();
-  return mountBottomTabs(nav);
+  const team = $("#nav-scope select");
+  team.onchange = () => { $("#nav-current-team").textContent = team.value; };
+  const stopHeader = mountWorkspaceHeader($(".nav-top"));
+  const stopTabs = mountBottomTabs(nav);
+  return () => { stopHeader(); stopTabs(); };
 }
