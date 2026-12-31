@@ -67,3 +67,13 @@ Use unique IDs per instance. Each toggle targets one direct panel child within t
 ### React 19 header (SDS 0.6)
 
 Bind `const WorkspaceHeader = createWorkspaceHeader(createElement)` once at module scope. Render the header with a per-instance `id={useId()}`. It binds and disposes its own disclosures. The host supplies the `logo`, `bell`, `account` and `pickers` slots and the localized `organization`, `tenant`, `scopeLabel`, `profileLabel` and `initial` strings. The default layout keeps the organization and tenant visible. Use `layout="brand"` for a full wordmark with persistent pickers. At high text zoom the mark in the scope layout gives way to the full context and controls. Keep session actions in the account slot and refresh in the pickers slot. The host owns these actions and the underlying scope.
+
+### Registering a workspace glyph
+
+Use the path dictionary in `kit/navigation-icons.json` for 24-unit workspace glyphs.
+Import that JSON and derive the name type with `keyof typeof paths`. Draw one path
+with currentColor, a 1.8-unit round stroke and no fill. Use a localized accessible
+name on the parent action, keep the SVG decorative and reserve a 44px target.
+New icons need a named entry, an updated navigation test and the visual grid review.
+Never render tenant SVG markup or use a status icon to infer transaction state.
+Product logos, token symbols and the 20-unit transfer status marks have distinct contracts.

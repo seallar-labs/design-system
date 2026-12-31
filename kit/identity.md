@@ -26,3 +26,9 @@ The asset artwork is drawn locally. Use trusted chain identity and token contrac
 Use `lookalikeDifferences(directory)` before searching a single authorized directory. Pass the result of `.get(address.toLowerCase())` as `highlight` to AddressText. Positions are offsets in the original 42-character string including the prefix. For a group of three or more, all entries highlight each varying position. For an explicit pair, pass the offsets computed from the two disclosed addresses. Explain the variation with text too. Do not compare across tenants or reveal a hidden address.
 
 Set `copied` only after a successful copy. Keep a polite status message available to assistive technology without moving the layout. Clear success after `copyFeedbackMs` (1.5 seconds), on replacement or unmount. A failed copy must never show the checkmark. Respect motion preferences and explicit clipboard denials.
+
+### Multi-network public identifiers
+
+Set `family="solana"` explicitly from the trusted network to group base58 public addresses. Case stays significant in the tile, grouping and comparison. Pass the same family to `lookalikeDifferences(values, "solana")` and use the exact original value for lookup. This display hint does not validate a mint or derive an account. Label the owner and destination token account separately. Always show the full network identifier.
+
+Use `AssetMark network="solana" asset="sol"` for a known native asset. An unrecognized SPL mint uses `asset="unknown"` with the Solana network mark. Compose these independently. Use `CopyIdentifierButton targetId={id}` with a visible exact public hash, localized label and the same copy contract as CopyAddressButton. Never copy approval codes or hidden content through this control.

@@ -22,8 +22,9 @@ test("Navigation assets are available through package subpaths", () => {
   for (const fn of [mountBottomTabs, createWorkspaceHeader, mountWorkspaceHeader, setCountBadge, countBadge])
     assert(read(navigation.types).includes("declare function " + fn.name + "("));
   const paths = JSON.parse(read(navigation.icons));
-  assert.deepEqual(Object.keys(paths).sort(), ["assets", "bell", "home", "inbox", "menu", "transfer"]);
-  for (const path of Object.values(paths)) assert.match(path, /^M[\d\s.MmLlHhVvCcAaZz,-]+$/);
+  assert.deepEqual(Object.keys(paths).sort(), ["alert", "arrowDown", "arrowRight", "arrowUp", "assets", "audit", "back", "bell", "building", "check", "clock", "device", "dismiss", "edit", "forward", "home", "inbox", "info", "invite", "menu", "permissions", "plus", "refresh", "signout", "team", "transfer", "wallet"]);
+  assert.equal(new Set(Object.values(paths)).size, Object.keys(paths).length);
+  for (const path of Object.values(paths)) assert.match(path, /^[Mm][\d\s.MmLlHhVvCcAaZz,-]+$/);
   assert.doesNotMatch(read(navigation.css), /@import|url\(|@font-face/i);
 });
 

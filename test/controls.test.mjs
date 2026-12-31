@@ -54,3 +54,57 @@ test("preference marks leave activation, focus and consent with the native input
   assert.equal(mark.props.onClick, undefined);
   assert.equal(mark.props.tabIndex, undefined);
 });
+
+test("field binds one control to this form instance and removes only resolved feedback", () => {
+  const child = props => ({ tag: "input", props });
+  const initial = {
+    id: "letter:7", label: "Reference", help: "Private", describedBy: "time time letter:7-help",
+    error: "Required", children: child, errorProps: { "data-qa": true },
+  };
+  const [label, input, help, error] = controls.Field(initial).children;
+  assert.equal(label.props.htmlFor, input.props.id);
+  assert.equal(input.props["aria-invalid"], true);
+  assert.equal(input.props["aria-describedby"], "time " + help.props.id + " " + error.props.id);
+  assert.equal(error.props.role, "alert");
+  assert.equal(error.props["data-qa"], true);
+  const cleared = controls.Field({ ...initial, error: false }).children;
+  assert.equal(cleared[1].props["aria-invalid"], false);
+  assert.equal(cleared[1].props["aria-describedby"], "time letter:7-help");
+  assert.equal(cleared[3], null);
+  const [out, noHelp] = controls.Field({ id: "other", externalLabel: true, children: child }).children;
+  assert.equal(out, null);
+  assert.equal(noHelp.props["aria-describedby"], undefined);
+});
+
+test("choices retain native input events, groups, refs, locks and explicit consent", () => {
+  const input = { type: "checkbox", name: "review", checked: false, required: true,
+    disabled: true, onChange() {}, ref: {}, "aria-describedby": "conditions" };
+  for (const [type, variant] of [
+    ["checkbox"], ["checkbox", "consent"], ["checkbox", "preference"],
+    ["radio"], ["radio", "option"], ["radio", "sort"], ["switch"],
+  ]) {
+    const row = controls.ChoiceRow({ ...input, type, variant, children: "Review" });
+    assert.equal(row.tag, "label");
+    assert.equal(row.props["data-sds-choice"], variant ?? type);
+    assert.equal(row.props.onClick, undefined);
+    const native = row.children.filter(child => child?.tag === "input");
+    assert.equal(native.length, 1);
+    for (const [key, value] of Object.entries(input))
+      assert.equal(native[0].props[key], key === "type" && type === "radio" ? "radio" : value);
+    assert.equal(native[0].props.role, type === "switch" ? "switch" : undefined);
+  }
+});
+
+test("dialog presentation does not steal focus, unlock or submit a busy review", () => {
+  const args = { headingId: "h17", title: "Review", subject: "A", closeLabel: "Close",
+    closeIcon: "×", focusHeading: true, busy: true, onClose() {} };
+  const [heading, close] = controls.SheetHeader(args).children;
+  assert.equal(heading.props.id, args.headingId);
+  assert.equal(heading.props.tabIndex, -1);
+  assert.equal(heading.props.autoFocus, undefined);
+  assert.equal(close.props.type, "button");
+  assert.equal(close.props.disabled, true);
+  assert.equal(close.props["aria-label"], args.closeLabel);
+  assert.equal(close.props.onClick, args.onClose);
+  assert.equal(controls.SheetHeader({ ...args, focusHeading: false }).children[0].props.tabIndex, undefined);
+});

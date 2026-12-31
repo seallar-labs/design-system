@@ -6,7 +6,7 @@
 import { createElement } from "react";
 import { createControls } from "@seallar/design-system/kit/controls.mjs";
 
-export const { Input, SearchField, Select, TextArea, SearchIcon,
+export const { Input, SearchField, Select, TextArea, SearchIcon, Field, ChoiceRow, SheetHeader,
   SheetBody, SheetFooter, Pagination } = createControls(createElement);
 ```
 
@@ -16,3 +16,31 @@ export const { Input, SearchField, Select, TextArea, SearchIcon,
 - **시트**. 기존 dialog에 data-sds-sheet를 지정한다. 본문과 고정 하단이 분리되는 경우 SheetBody 및 SheetFooter를 사용한다. 페이지 이동이 하단의 유일한 요소라면 Pagination에 footer를 지정한다. 하단 패딩을 조정할 때는 --sds-sheet-bottom을 한 번만 소비한다. 짧은 뷰포트에서는 전체 스크롤을 허용한다. dialog의 이름, 초기 초점, 복귀, Escape, 비활성화와 승인 처리 잠금은 호스트가 유지한다.
 
 일반 HTML에서는 같은 스타일을 data-sds-field, data-sds-pager, data-sds-part 속성으로 사용한다. 선택적 바인딩은 React를 번들하거나 설치하지 않는다. 라이선스는 패키지의 LICENSE와 NOTICES.txt를 따른다.
+
+## 입력 설명과 오류
+
+`Field`는 호스트가 제공한 고유한 id로 라벨, 도움말, 오류를 연결한다. 설명 ID가 더 있으면 `describedBy`에 공백으로 구분해 전달한다. 입력값, 유효성 판단, 오류를 보여 줄 시점, 제출 및 재동의는 호스트가 관리한다. 이 바인딩을 입력 하나에 전달한다.
+
+```tsx
+const id = useId();
+<Field id={id} label={copy.amount} help={copy.limit} error={visibleError}>
+  {binding => <TextInput {...binding} value={amount} ref={amountRef}
+    onChange={changeAmount} inputMode="decimal" />}
+</Field>
+```
+
+`layout="inline"`은 바깥 그리드에 라벨과 입력을 배치한다. 외부 라벨이 이미 `htmlFor={id}`로 연결된 경우에만 `externalLabel`을 사용한다. 파일 입력도 기존 네이티브 요소에 같은 속성을 전달한다. 오류가 사라지면 연결된 오류 ID와 경고가 함께 사라진다. 터치 후에는 오류선과 설명을 유지하고 키보드 초점과 고대비 표시는 그대로 둔다.
+
+## 단일 선택, 다중 선택, 동의
+
+`ChoiceRow`는 라벨 하나, 네이티브 입력 하나로 구성된다. 입력의 name, value, disabled, checked, onChange와 ref를 그대로 전달한다. 입력 이외의 동작을 라벨 안에 넣지 않는다.
+
+- 단일 선택은 `type="radio"`에 같은 name을 준다. 사유 선택에 `variant="option"`, 정렬 선택에 `variant="sort"`를 쓴다.
+- 다중 선택은 `type="checkbox"`로, 필수 동의는 `variant="consent"`와 required로 표시한다. 표시 설정에는 `variant="preference"`를 쓴다. 자동으로 체크하거나 제출하지 않는다.
+- 설정 스위치는 `type="switch"`로 체크박스와 role을 연결한다. `kit/motion.css`를 같이 불러온다. children에는 행 설명을 감싼 span을 넣는다.
+
+## 시트 제목과 배치
+
+`SheetHeader`의 `headingId`는 네이티브 dialog의 aria-labelledby와 같다. 제목, 선택적 주제와 상태 아이콘, 닫기 버튼의 번역과 아이콘을 전달한다. `focusHeading`은 제목을 프로그래밍 방식으로 포커스할 수 있게 한다. 초점을 옮기지 않는다. `busy`는 닫기 버튼을 잠근다. 호스트가 Escape나 요청 취소를 별도로 제어한다.
+
+`data-sds-sheet="modal"`은 가운데, `"plain"`과 `"adaptive"`는 폭 600px 이하에서 아래쪽에 배치한다. `plain`은 대화상자 자체가 하단 안전 여백을 사용하고 `adaptive`에서는 본문과 고정 동작 영역을 분리한다. 두 방식을 섞지 않는다.

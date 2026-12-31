@@ -198,3 +198,105 @@ dialog[data-sds-sheet] {
   }
   dialog[data-sds-sheet][open] [data-sds-part="body"] { overflow: visible; }
 }
+
+/* The host owns the real dialog, its accessible name, close policy and focus.
+   "plain" is an inset dialog, "adaptive" delegates padding to the caller's slots.
+   Both sit against the lower edge on narrow screens. "modal" stays centered. */
+:where(dialog[data-sds-sheet]) {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  width: min(93vw, 30.3125rem);
+  max-height: 91svh;
+  padding: clamp(var(--space-5), 2.1vw, var(--space-8));
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--omw-ui-radius-dialog);
+  box-shadow: var(--elevation);
+}
+dialog[data-sds-sheet]::backdrop {
+  background: var(--overlay);
+  backdrop-filter: blur(3px);
+}
+[data-sds-part="header"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: nowrap;
+  min-inline-size: 0;
+  gap: var(--space-2);
+}
+[data-sds-part="header"] > h2 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sds-gap-row);
+  min-inline-size: 0;
+  font-size: var(--sds-size-section);
+  font-weight: var(--sds-weight-title);
+  line-height: var(--sds-line-action);
+  letter-spacing: -.025em;
+  overflow-wrap: anywhere;
+}
+[data-sds-heading-icon] {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius);
+  color: var(--link);
+  background: var(--soft);
+}
+[data-sds-heading-title] { min-width: 0; }
+[data-sds-heading-subject] {
+  display: block;
+  color: var(--sub);
+  font-size: var(--sds-size-note);
+  font-weight: var(--sds-weight-medium);
+  line-height: var(--sds-line-label);
+  margin-block-start: var(--space-1);
+  overflow-wrap: anywhere;
+}
+[data-sds-part="header"] > [data-sds-sheet-close] {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  min-width: 44px;
+  min-height: 44px;
+  height: 44px;
+  width: 44px;
+  color: var(--sub);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+[data-sds-sheet-close] > span { display: grid; place-items: center; }
+[data-sds-sheet-close]:disabled { cursor: not-allowed; }
+[data-sds-sheet-close]:focus-visible { outline: 2px solid var(--link); outline-offset: -4px; }
+@media (hover: hover) {
+  [data-sds-part="header"] > [data-sds-sheet-close]:enabled:hover { background: var(--surface-2); }
+}
+@media (max-width: 600px) {
+  dialog[data-sds-sheet][open]:is([data-sds-sheet="plain"], [data-sds-sheet="adaptive"]) {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+    border-radius: var(--omw-ui-radius-dialog) var(--omw-ui-radius-dialog) 0 0;
+  }
+  dialog[data-sds-sheet="plain"][open] { padding-bottom: var(--sds-sheet-bottom); }
+  [data-sds-part="header"] > h2 { gap: var(--space-2); }
+  [data-sds-heading-icon] {
+    background: transparent;
+    width: 22px;
+    height: 22px;
+    color: var(--sub);
+  }
+}
+@media (forced-colors: active) {
+  dialog[data-sds-sheet] { outline: 1px solid CanvasText; }
+  [data-sds-sheet-close]:focus-visible { outline-color: Highlight; }
+}

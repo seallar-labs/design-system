@@ -17,3 +17,11 @@
     text-align: start;
   }
 }
+
+[data-sds-detail-row] > dd[data-sds-field-note] {
+  grid-column: 1 / -1;
+  color: var(--sub);
+  font-size: var(--sds-size-note);
+  font-weight: var(--sds-weight-label);
+  text-align: start;
+}

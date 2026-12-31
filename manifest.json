@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "release": "0.7.0",
+  "release": "0.8.0-rc.1",
   "name": "Seallar Design System",
   "packageName": "@seallar/design-system",
   "product": "OnSeallar",
@@ -181,6 +181,12 @@
       "types": "kit/detail-row.d.mts",
       "css": "kit/detail-row.css",
       "guide": "kit/detail-row.md"
+    },
+    "chronology": {
+      "module": "kit/chronology.mjs",
+      "types": "kit/chronology.d.mts",
+      "css": "kit/chronology.css",
+      "guide": "kit/chronology.md"
     },
     "timeline": {
       "module": "kit/timeline.mjs",

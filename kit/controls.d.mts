@@ -6,6 +6,37 @@ export declare function createControls(h: typeof createElement): {
   Select: Control<Props<"select">>;
   TextArea: Control<Props<"textarea">>;
   SearchField: Control<Omit<Props<"input">, "type">>;
+  Field: Control<Omit<Props<"div">, "id" | "children"> & {
+    id: string;
+    labelClassName?: string;
+    describedBy?: string;
+    help?: ReactNode;
+    error?: ReactNode;
+    errorProps?: Omit<Props<"small">, "role" | "id" | "children"> & { [key: `data-${string}`]: unknown };
+    layout?: "stack" | "inline";
+    children: (binding: { id: string; "aria-invalid": boolean; "aria-describedby"?: string }) => ReactElement;
+  } & ({ label: ReactNode; externalLabel?: false } | { label?: never; externalLabel: true })>;
+  ChoiceRow: Control<Omit<Props<"input">, "role" | "type" | "children"> & {
+    rowProps?: Props<"label"> & { [key: `data-${string}`]: unknown };
+    children: ReactNode;
+  } & (
+    | { type: "checkbox"; variant?: "consent" | "preference" }
+    | { type: "radio"; variant?: "option" | "sort" }
+    | { type: "switch"; variant?: never }
+  )>;
+  SheetHeader: Control<{
+    headingId: string;
+    title: ReactNode;
+    subject?: ReactNode;
+    icon?: ReactNode;
+    iconState?: "pending" | "unknown" | "denied" | "confirmed";
+    closeLabel: string;
+    closeIcon: ReactNode;
+    onClose: () => void;
+    busy?: boolean;
+    focusHeading?: boolean;
+    classes?: Partial<Record<"header" | "heading" | "title" | "icon" | "subject" | "close", string>>;
+  }>;
   SearchIcon: () => ReactElement;
   CheckMark: () => ReactElement;
   SheetBody: Control<Props<"div">>;

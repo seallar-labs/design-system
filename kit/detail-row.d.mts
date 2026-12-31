@@ -4,6 +4,7 @@ import type { ComponentPropsWithRef, ReactElement, ReactNode, createElement } fr
 export type DetailRowProps = ComponentPropsWithRef<"div"> & {
   label: ReactNode;
   children: ReactNode;
+  note?: ReactNode;
   stacked?: boolean;
 };
 export declare function createDetailRow(h: typeof createElement): (props: DetailRowProps) => ReactElement;

@@ -23,3 +23,5 @@ Native div attributes and refs stay on the group. Use stable React keys when map
 Pass localized labels and complete values, including zero. The host supplies missing-value
 text, bidirectional isolation and any FinancialValue or address component. The row does
 no formatting, shortening, clipboard handling or inference of transaction state.
+
+Use the optional note for a separate full-width definition, such as a network fee warning. It stays out of the amount value.

@@ -29,3 +29,10 @@ test("zero, unavailable and high precision values never undergo coercion or trun
     assert.equal(row.children[1].children[0], children);
   }
 });
+
+test("a network fee warning follows the value without becoming part of its digits", () => {
+  const row = DetailRow({ label: "Fee", children: "12 wei", note: "Additional fees may apply" });
+  assert.deepEqual(row.children.map(child => child.tag), ["dt", "dd", "dd"]);
+  assert.deepEqual(row.children[1].children, ["12 wei"]);
+  assert.deepEqual(row.children[2].children, ["Additional fees may apply"]);
+});

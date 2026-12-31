@@ -169,16 +169,18 @@
     box-shadow: none !important;
   }
 
+  /* Validation owns the field border and message. A pointer never adds a
+     second focus frame, even when a rejected submit refocuses the field. */
   [data-sds-pointer] :is(
     button,select,summary,a[href],[role="button"],[role="switch"],input,textarea,[contenteditable]
-  ):focus:not(:is([aria-invalid="true"],:user-invalid)),
-  [data-sds-pointer] [data-sds-focus-proxy="after"]:focus:not([aria-invalid="true"])::after,
-  [data-sds-focus] [data-sds-pointer-editor]:focus:not(:is([aria-invalid="true"],:user-invalid)),
-  [data-sds-pointer] :is(label,[data-sds-focus-proxy]):has(:is(input,textarea,select):focus:not(:is([aria-invalid="true"],:user-invalid))),
-  [data-sds-focus] :is(label,[data-sds-focus-proxy]):has([data-sds-pointer-editor]:focus:not(:is([aria-invalid="true"],:user-invalid))) {
+  ):focus,
+  [data-sds-pointer] [data-sds-focus-proxy="after"]:focus::after,
+  [data-sds-focus] [data-sds-pointer-editor]:focus,
+  [data-sds-pointer] :is(label,[data-sds-focus-proxy]):has(:is(input,textarea,select):focus),
+  [data-sds-focus] :is(label,[data-sds-focus-proxy]):has([data-sds-pointer-editor]:focus) {
     outline: none !important;
   }
-  [data-sds-pointer] [data-sds-focus-proxy]:has(select:focus:not(:is([aria-invalid="true"],:user-invalid))) {
+  [data-sds-pointer] [data-sds-focus-proxy]:has(select:focus) {
     box-shadow: none !important;
   }
 }

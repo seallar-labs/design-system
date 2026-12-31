@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createIdentity, similarAddresses, lookalikeDifferences, copyFeedbackMs } from "@seallar/design-system/kit/identity.mjs";
 
-const { AddressText, CopyAddressButton, AssetMark } = createIdentity(
+const { AddressText, CopyAddressButton, CopyIdentifierButton, AssetMark } = createIdentity(
   (tag, props, ...children) => ({ tag, props, children })
 );
 const text = node => typeof node === "string" ? node : node.children.map(text).join("");
@@ -54,4 +54,41 @@ test("copy feedback is explicit, short-lived and separate from the tap", () => {
   assert.equal(copyFeedbackMs, 1500);
   assert.equal(CopyAddressButton({}).props["data-sds-copy"], "");
   assert.equal(CopyAddressButton({ copied: true }).props["data-sds-copy"], "copied");
+});
+
+test("Solana addresses preserve case, trailing groups and family-specific comparison", () => {
+  const a = "29d2S7vB453rNYFdR5Ycwt7y9haRT5fwVwL9zTmBhfV2";
+  const b = a.replace("NY", "Ny");
+  const c = a.slice(0, 17) + a.slice(18);
+  const positions = lookalikeDifferences([a, b], "solana");
+  assert.equal(positions.size, 2);
+  assert.deepEqual(positions.get(a), [a.indexOf("Y")]);
+  assert.equal(lookalikeDifferences([a, b]).size, 0);
+  const display = value => AddressText({ family: "solana", value, highlight: positions.get(value) });
+  assert.equal(text(display(a)), a);
+  assert.equal(text(display(b)), b);
+  assert.equal(text(display(c)), c);
+  assert.notDeepEqual(display(a).children[0], display(b).children[0]);
+  assert.equal(display(a).props["data-sds-address-family"], "solana");
+  assert.equal(display("A0?".repeat(13)).props["data-sds-address-family"], undefined);
+  assert.equal(AddressText({ value: a }).props["data-sds-address-family"], undefined);
+  assert.equal(similarAddresses([a, b, c], "solana").size, 3);
+});
+test("SPL mints can stay unknown while the chain remains visible", () => {
+  const unknown = AssetMark({ network: "solana", asset: "unknown" });
+  const native = AssetMark({ network: "solana", asset: "sol" });
+  assert.equal(unknown.props["data-network"], "solana");
+  assert.equal(unknown.props["data-sds-asset"], "unknown");
+  assert.deepEqual(unknown.children.at(-1), native.children.at(-1));
+  assert.notDeepEqual(unknown.children[1], native.children[1]);
+});
+test("public hash copy uses the exact value, never the visible label", () => {
+  const value = "0x" + "ABcd".repeat(16);
+  const writes = [];
+  const button = CopyIdentifierButton({ targetId: "hash", label: "Copy hash", value, onCopy: v => writes.push(v) });
+  assert.equal(button.props["aria-controls"], "hash");
+  assert.equal(button.props["aria-label"], "Copy hash");
+  assert.deepEqual(writes, []);
+  button.props.onClick();
+  assert.deepEqual(writes, [value]);
 });
