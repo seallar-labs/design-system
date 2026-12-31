@@ -7,6 +7,7 @@
   flex: none;
   line-height: 1;
   color: inherit;
+  font-size: calc(var(--text-xs) * 11 / 12);
 }
 .sds-count-anchor > svg {
   display: block;
@@ -29,7 +30,7 @@
   background: var(--fill);
   color: var(--on-fill);
   box-shadow: 0 0 0 1px var(--paper);
-  font-size: calc(var(--text-xs) * 11 / 12);
+  font-size: inherit;
   line-height: 1;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
@@ -38,16 +39,15 @@
   direction: ltr;
   pointer-events: none;
 }
+/* Keep the icon as the origin. A long count uses the trailing gutter only.
+   Respect root zoom while limiting the pill relative to an enlarged tab label. */
 .sds-count-anchor > .sds-count[data-wide] {
-  position: relative;
-  inset: auto;
-  margin-left: calc(-1 * var(--space-2));
-  padding-inline: .3em;
-  translate: 0 -9px;
+  padding-inline: .18em;
+  font-size: min(1em, .75rem);
+  font-stretch: condensed;
 }
-.sds-count-anchor:dir(rtl) > .sds-count[data-wide] {
-  margin-left: 0;
-  margin-right: calc(-1 * var(--space-2));
+.sds-count-trigger {
+  margin-inline-end: var(--space-2);
 }
 .sds-count-exact,
 .sds-bottom-tabs[data-layout="icons"] .sds-tab-label,
@@ -108,7 +108,7 @@
   min-block-size: 50px;
   flex-direction: row;
   gap: var(--space-1);
-  padding-inline: var(--space-2);
+  padding: var(--space-1) var(--space-2);
 }
 .sds-bottom-tabs[data-layout="active"] {
   flex-wrap: nowrap;
@@ -118,12 +118,14 @@
   padding-inline: 2px;
 }
 .sds-bottom-tabs[data-layout="active"] > .sds-tab[aria-current="page"]:not([hidden]) {
-  flex: 1 1 max-content;
+  flex: 0 1 max-content;
+  padding-inline: clamp(2px, 24px - 1em, 14px);
+  column-gap: 2px;
   flex-wrap: wrap;
   align-content: center;
 }
-.sds-bottom-tabs[data-layout="active"] .sds-tab[aria-current="page"] .sds-count-anchor:has(.sds-count:not([data-wide])) {
-  margin-inline-end: max(var(--space-2), 1.2em);
+.sds-bottom-tabs[data-layout="active"] .sds-tab[aria-current="page"] .sds-count-anchor:is([data-sds-counter], :has(.sds-count)) {
+  margin-inline-end: max(18px, 1.6em);
 }
 .sds-bottom-tabs > .sds-tab:focus-visible {
   outline: 2px solid var(--link);

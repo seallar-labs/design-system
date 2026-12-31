@@ -8,7 +8,7 @@ export function navigationLab(ctx) {
   }
   const destinations = { home: t.navHome, inbox: t.navInbox, assets: t.navAssets,
     transfer: t.navTransfer, menu: t.navMore };
-  const glyph = (name) => `<span class="sds-count-anchor"><svg aria-hidden="true"
+  const glyph = (name) => `<span class="sds-count-anchor"${name === "inbox" ? " data-sds-counter" : ""}><svg aria-hidden="true"
     viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"
     stroke-linejoin="round" stroke-linecap="round"><path d="${data.navigationIcons[name]}"/></svg></span>`;
   const choices = (field, title, options) =>
@@ -28,7 +28,7 @@ export function navigationLab(ctx) {
       <section class="nav-demo" aria-label="${t.navSample}">
         <div class="nav-card sds">
           <div class="nav-top"><span>${t.navSample}</span>
-            <button type="button" id="nav-bell">${glyph("bell")}<span class="sds-count-exact">${t.navBell}</span></button>
+            <button type="button" id="nav-bell" class="sds-count-trigger">${glyph("bell")}<span class="sds-count-exact">${t.navBell}</span></button>
           </div>
           <div class="nav-active"><span>${t.navPage}</span><strong role="status"></strong></div>
           <nav class="sds-bottom-tabs" aria-label="${t.navigation}" data-layout="${model.layout}">

@@ -23,12 +23,17 @@ try {
       const box = icon.getBoundingClientRect();
       const badge = icon.nextElementSibling?.getBoundingClientRect();
       const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
-      if (badge && (Math.abs(badge.x + badge.width / 2 - cx - 10) > 1 ||
+      if (badge && Math.abs(badge.left - cx - 2) > 0.6) throw Error("Moving badge origin");
+      if (badge && !icon.nextElementSibling.hasAttribute("data-wide") && (Math.abs(badge.x + badge.width / 2 - cx - 10) > 1 ||
           Math.abs(badge.y + badge.height / 2 - cy + 8) > 1)) throw Error("Counter anchor");
       return [cx, cy];
     }));
   const initial = await centers();
   assert.equal(initial.length, 2);
+  for (const count of [12, 204]) {
+    await tap('[data-nav-count="' + count + '"]');
+    assert.deepEqual(await centers(), initial);
+  }
   await tap('[data-nav-count="0"]');
   assert.equal(await p.locator(".sds-count").count(), 0);
   assert.deepEqual(await centers(), initial);
@@ -67,6 +72,14 @@ try {
       }));
     assert.equal(items.length, mode === "auto" ? 3 : 5);
     assert(items.every(([fits]) => fits), mode);
+    if (mode === "icons" || mode === "active") {
+      assert(await nav.locator(".sds-tab:visible").evaluateAll((buttons) =>
+        buttons.every((button) => {
+          const box = button.getBoundingClientRect();
+          const svg = button.querySelector("svg").getBoundingClientRect();
+          return Math.abs(svg.top + svg.height / 2 - box.top - box.height / 2) <= 0.6;
+        })), mode + " vertical center");
+    }
     if (mode !== "labels") assert.equal(new Set(items.map(([, y]) => y)).size, 1, mode);
   }
   assert.equal(await nav.getAttribute("data-traveled"), null);

@@ -93,7 +93,13 @@ export function mountBottomTabs(nav) {
     attributeFilter: ["aria-current", "data-layout", "data-sds-secondary", "data-sds-more",
       "data-wide", "hidden", "disabled", "aria-disabled", "dir", "lang"],
   });
-  const size = new win.ResizeObserver(layout);
+  // A change of row count changes the rail's own height. Measure in the next
+  // frame so a compact layout never recursively resizes its observed target.
+  let frame;
+  const size = new win.ResizeObserver(() => {
+    win.cancelAnimationFrame(frame);
+    frame = win.requestAnimationFrame(layout);
+  });
   size.observe(nav);
   doc.fonts?.addEventListener("loadingdone", layout);
   nav.addEventListener("animationend", settle);
@@ -102,6 +108,7 @@ export function mountBottomTabs(nav) {
   return () => {
     changes.disconnect();
     size.disconnect();
+    win.cancelAnimationFrame(frame);
     doc.fonts?.removeEventListener("loadingdone", layout);
     nav.removeEventListener("animationend", settle);
     nav.removeEventListener("animationcancel", settle);

@@ -39,7 +39,7 @@
   place-items: center;
   min-width: 44px;
   padding: 0 2px;
-  border-radius: 30px;
+  border-radius: 50%;
   background: var(--muted);
   color: var(--ink);
 }
