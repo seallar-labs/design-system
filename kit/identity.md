@@ -1,0 +1,22 @@
+# Wallet addresses and asset marks
+
+Load the active SDS theme with kit/controls.css and kit/identity.css. Bind once at module scope with the host's React 19 runtime.
+
+```tsx
+import { createElement } from "react";
+import { createIdentity } from "@seallar/design-system/kit/identity.mjs";
+const { AddressText, CopyAddressButton, AssetMark } = createIdentity(createElement);
+
+// Use a unique id per row. Pass one original value to both components.
+<AddressText id={id} value={address} />
+<CopyAddressButton addressId={id} value={address} label={copyLabel} onCopy={copyExact} />
+<AssetMark asset="usdc" network="base-sepolia" size="large" />
+```
+
+AddressText keeps every character and its original case. CSS separates four-digit groups for 20-byte EVM addresses. Other values remain intact. The tile is decorative and collisions are possible. Compare the whole address with a trusted source, including the middle. Show differing characters explicitly when two addresses are available. Never infer ownership, allowlist membership or approval from an icon.
+
+Use similarAddresses with an authorized single-network directory. It flags differing EVM addresses with matching first and last four hex digits, ignoring letter case. It returns lowercase keys for comparison. Never use its output to rewrite an address or to decide permissions.
+
+Only show a copy action where the host permits it. Report success after the exact string is written. If clipboard access fails, select the complete value and offer manual copy. Avoid copying on row selection. Never offer this for private material.
+
+The asset artwork is drawn locally. Use trusted chain identity and token contracts, or a known native asset, to select the artwork. Pass unknown for unresolved assets. Always display asset, network and testnet context as text. No remote images, symbol lookup, wallet reads or transaction actions are included. The marks do not imply endorsement.

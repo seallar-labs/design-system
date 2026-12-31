@@ -1,6 +1,6 @@
 {
   "name": "@seallar/design-system",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Seallar Design System by Seallar Labs. Financial UI tokens, icons and read-only payment examples. Product use requires an OnSeallar white-label agreement.",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",

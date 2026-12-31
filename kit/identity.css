@@ -1,0 +1,45 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+code[data-sds-address] {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--space-2, 8px);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  vertical-align: middle;
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-variant-ligatures: none;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  font-size: var(--sds-size-note, .8125rem);
+  line-height: var(--sds-line-reading, 1.6);
+  font-weight: var(--sds-weight-medium, 550);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  user-select: all;
+  -webkit-user-select: all;
+}
+[data-sds-address] > svg { flex: none; margin-block-start: max(0px, .8em - 11px); }
+[data-sds-address="compact"] > svg { width: 18px; height: 18px; margin-block-start: max(0px, .8em - 9px); }
+[data-sds-digits] { display: block; min-width: 0; text-wrap: balance; }
+[data-sds-digits] > span { display: inline-block; max-width: 100%; word-break: break-all; }
+[data-sds-digits] > span:not(:last-child) { margin-inline-end: .38em; }
+button[data-sds-copy] {
+  display: inline-grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--link);
+}
+button[data-sds-copy]:active { background: var(--soft); }
+button[data-sds-copy]:focus-visible { outline: 2px solid var(--link); outline-offset: 1px; }
+svg[data-sds-asset] { display: inline-block; flex: none; vertical-align: middle; }
+@media (forced-colors: active) {
+  [data-sds-address] > svg, svg[data-sds-asset] { forced-color-adjust: none; }
+}
