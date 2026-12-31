@@ -235,7 +235,7 @@
   "navSize": "文字サイズ",
   "navPage": "現在の画面",
   "motion": "モーション比較",
-  "motionHint": "同じ送金で動きの有無を比較します。",
+  "motionHint": "カードの傾きと送金画面の動きを比べてみましょう。",
   "motionOff": "動きなし",
   "motionOn": "SDS の動き",
   "motionReduced": "視差効果を減らす設定が有効です。",

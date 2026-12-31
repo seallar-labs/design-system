@@ -43,6 +43,8 @@ ${data.kitCSS}
 ${read(kit.navigation.css)}
 ${read(kit.controls)}
 ${read(kit.motion.css)}
+${read(kit.reveal.css)}
+${read(kit.reveal.exampleCSS)}
 ${read("site/navigation.css")}
 ${read("site/style.css")}
 ${read("site/foundation.css")}
@@ -53,6 +55,8 @@ const modules = [
   kit.module,
   kit.navigation.module,
   kit.motion.module,
+  kit.reveal.module,
+  kit.reveal.example,
   "site/navigation.mjs",
   "site/engine.mjs",
   "site/art.mjs",
@@ -67,6 +71,7 @@ const modules = [
 const code = modules
   .map((file) => {
     const source = read(file).replace(/^export (?=(?:function|const) )/gm, "");
+    if (file === kit.reveal.example) return source.replace('import { mountBloom, mountTilt } from "./reveal.mjs";', "");
     return file === "site/engine.mjs"
       ? "const {compile,derive,contrastRatio,parseBrand,badgeProfile} = (()=>{\n" +
           source +

@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "release": "0.6.0-rc.2",
+  "release": "0.6.0-rc.3",
   "name": "Seallar Design System",
   "packageName": "@seallar/design-system",
   "product": "OnSeallar",
@@ -59,10 +59,21 @@
   "kit": {
     "module": "kit/preview.mjs",
     "composition": "kit/composition.css",
-    "amount": { "module": "kit/amount.mjs", "types": "kit/amount.d.mts", "css": "kit/amount.css" },
-    "identity": { "module": "kit/identity.mjs", "types": "kit/identity.d.mts", "css": "kit/identity.css" },
+    "amount": {
+      "module": "kit/amount.mjs",
+      "types": "kit/amount.d.mts",
+      "css": "kit/amount.css"
+    },
+    "identity": {
+      "module": "kit/identity.mjs",
+      "types": "kit/identity.d.mts",
+      "css": "kit/identity.css"
+    },
     "controls": "kit/controls.css",
-    "reactControls": { "module": "kit/controls.mjs", "types": "kit/controls.d.mts" },
+    "reactControls": {
+      "module": "kit/controls.mjs",
+      "types": "kit/controls.d.mts"
+    },
     "motion": {
       "module": "kit/motion.mjs",
       "types": "kit/motion.d.mts",
@@ -112,6 +123,13 @@
       "kit/icons/moon.svg",
       "kit/icons/sun.svg"
     ],
-    "illustrations": "symbols/{theme}/{mode}/{role}.svg"
+    "illustrations": "symbols/{theme}/{mode}/{role}.svg",
+    "reveal": {
+      "module": "kit/reveal.mjs",
+      "types": "kit/reveal.d.mts",
+      "css": "kit/reveal.css",
+      "example": "kit/reveal-example.mjs",
+      "exampleCSS": "kit/reveal-example.css"
+    }
   }
 }

@@ -32,7 +32,8 @@
       },
       "tokens": [
         "semantic.status",
-        "semantic.confirmed"
+        "semantic.confirmed",
+        "semantic.draw"
       ],
       "avoid": "Never animate a CTA or imply confirmation from inclusion or a signature."
     },
@@ -51,6 +52,24 @@
       "on": "show an existing loading indicator once",
       "tokens": "semantic.loading",
       "avoid": "No simulated progress or continuous loop."
+    },
+    "tilt": {
+      "target": "button[data-sds-tilt]",
+      "on": "mountTilt with a decorative card",
+      "tokens": "semantic.tilt",
+      "avoid": "Never move balances or a decision target."
+    },
+    "bloom": {
+      "target": "[data-sds-bloom]",
+      "on": "mountBloom with three reversible actions",
+      "tokens": "semantic.bloom",
+      "avoid": "No payments, signing, permissions or destructive actions."
+    },
+    "menu": {
+      "target": ".sds-workspace-header > [data-sds-panel]",
+      "on": "When a workspace or profile panel opens",
+      "tokens": "semantic.menu",
+      "avoid": "Never delay the actual disclosure or focus."
     }
   }
 }

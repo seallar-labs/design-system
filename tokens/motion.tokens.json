@@ -37,6 +37,30 @@
           "value": 280,
           "unit": "ms"
         }
+      },
+      "entrance": {
+        "$value": {
+          "value": 360,
+          "unit": "ms"
+        }
+      },
+      "float": {
+        "$value": {
+          "value": 460,
+          "unit": "ms"
+        }
+      },
+      "bloom": {
+        "$value": {
+          "value": 520,
+          "unit": "ms"
+        }
+      },
+      "mark": {
+        "$value": {
+          "value": 420,
+          "unit": "ms"
+        }
       }
     },
     "easing": {
@@ -80,13 +104,37 @@
           0.25,
           1
         ]
+      },
+      "float": {
+        "$value": [
+          0.16,
+          0.84,
+          0.22,
+          1.24
+        ]
+      },
+      "bloom": {
+        "$value": [
+          0.2,
+          0.88,
+          0.25,
+          1.2
+        ]
+      },
+      "reveal": {
+        "$value": [
+          0.17,
+          0.92,
+          0.24,
+          1
+        ]
       }
     },
     "distance": {
       "$type": "dimension",
       "small": {
         "$value": {
-          "value": 4,
+          "value": 10,
           "unit": "px"
         }
       },
@@ -99,6 +147,12 @@
       "legacy": {
         "$value": {
           "value": 12,
+          "unit": "px"
+        }
+      },
+      "rise": {
+        "$value": {
+          "value": 54,
           "unit": "px"
         }
       }
@@ -118,25 +172,25 @@
     "scale": {
       "$type": "number",
       "press": {
-        "$value": 0.976
+        "$value": 0.956
       },
       "crest": {
-        "$value": 1.009
+        "$value": 1.022
       },
       "icon": {
-        "$value": 0.91
+        "$value": 0.85
       },
       "iconCrest": {
-        "$value": 1.035
+        "$value": 1.049
       },
       "safe": {
         "$value": 0.992
       },
       "confirm": {
-        "$value": 0.9
+        "$value": 0.55
       },
       "ring": {
-        "$value": 1.038
+        "$value": 1.15
       }
     }
   },
@@ -176,15 +230,15 @@
     "overlay": {
       "duration": {
         "$type": "duration",
-        "$value": "{primitive.duration.focus}"
+        "$value": "{primitive.duration.entrance}"
       },
       "easing": {
         "$type": "cubicBezier",
-        "$value": "{primitive.easing.arrive}"
+        "$value": "{primitive.easing.reveal}"
       },
       "distance": {
         "$type": "dimension",
-        "$value": "{primitive.distance.near}"
+        "$value": "{primitive.distance.rise}"
       },
       "opacity": {
         "$type": "number",
@@ -264,11 +318,11 @@
     "expand": {
       "duration": {
         "$type": "duration",
-        "$value": "{primitive.duration.disclose}"
+        "$value": "{primitive.duration.settle}"
       },
       "easing": {
         "$type": "cubicBezier",
-        "$value": "{primitive.easing.arrive}"
+        "$value": "{primitive.easing.reveal}"
       },
       "distance": {
         "$type": "dimension",
@@ -361,6 +415,46 @@
       "distance": {
         "$type": "dimension",
         "$value": "{primitive.distance.legacy}"
+      }
+    },
+    "bloom": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.bloom}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{primitive.easing.bloom}"
+      }
+    },
+    "tilt": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.float}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{primitive.easing.float}"
+      }
+    },
+    "draw": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.mark}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{primitive.easing.arrive}"
+      }
+    },
+    "menu": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.entrance}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{primitive.easing.reveal}"
       }
     }
   }

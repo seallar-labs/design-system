@@ -235,7 +235,7 @@
   "navSize": "Text size",
   "navPage": "Current page",
   "motion": "Motion comparison",
-  "motionHint": "Compare transitions on the same transfer.",
+  "motionHint": "Try the card tilt and compare transfer transitions.",
   "motionOff": "No motion",
   "motionOn": "SDS motion",
   "motionReduced": "Reduced motion is enabled.",

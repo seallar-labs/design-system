@@ -16,7 +16,7 @@ test("Motion is an opt-in module with local CSS and a declaration", () => {
 
 test("One listener set per surface, no intercepted host action or stale handlers", () => {
   const doc = new EventTarget();
-  const win = Object.assign(new EventTarget(), { AbortController });
+  const win = Object.assign(new EventTarget(), { AbortController, Element: class {} });
   doc.defaultView = win;
   const attrs = new Set();
   const root = Object.assign(new EventTarget(), {
@@ -25,6 +25,12 @@ test("One listener set per surface, no intercepted host action or stale handlers
   });
   const stop = mountMotion(root);
   assert(attrs.has("data-sds-interactive"));
+  const tap = () => root.dispatchEvent(Object.assign(new Event("pointerdown"), { isPrimary: true, button: 0 }));
+  tap();
+  assert(attrs.has("data-sds-pointer"));
+  doc.dispatchEvent(new Event("keydown"));
+  assert(!attrs.has("data-sds-pointer"));
+  tap();
   assert.throws(() => mountMotion(root), /already mounted/);
   assert.equal(root.dispatchEvent(new Event("click", { cancelable: true })), true);
   stop();
@@ -32,6 +38,7 @@ test("One listener set per surface, no intercepted host action or stale handlers
   stop();
   assert(attrs.has("data-sds-interactive"));
   again();
+  tap();
   assert.equal(attrs.size, 0);
 });
 

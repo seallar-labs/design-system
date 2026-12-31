@@ -1,5 +1,6 @@
 /* global studio, library, artwork, compile, parseBrand, derive, contrastRatio, mountKit */
 export function start(data) {
+  mountFocus(document.body);
   const $ = (s, root = document) => root.querySelector(s);
   const all = (s, root = document) => [...root.querySelectorAll(s)];
   const escape = (value) =>
@@ -226,7 +227,7 @@ export function start(data) {
     $("#top").innerHTML =
       `<div class="nav-bar"><a class="identity" href="#studio" aria-label="Seallar Design System">${mark}<strong>SDS</strong></a><nav>${nav}</nav>
       <div class="utilities"><button class="small-icon" id="night" aria-label="${t.mode}" aria-pressed="${state.night}">${icon(state.night ? "sun" : "night")}</button>
-      <label class="lang">${icon("globe")}<span>${locales[state.lang]}</span>${icon("drop")}<select aria-label="${t.language}" id="language">${Object.entries(
+      <label class="lang" data-sds-focus-proxy>${icon("globe")}<span>${locales[state.lang]}</span>${icon("drop")}<select aria-label="${t.language}" id="language">${Object.entries(
         locales,
       )
         .map(

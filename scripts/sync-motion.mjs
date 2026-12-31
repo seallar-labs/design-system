@@ -14,11 +14,11 @@ function value(type, v) {
     return "cubic-bezier(" + v.join(",") + ")";
   }
   if (type === "number") {
-    assert(Number.isFinite(v) && v >= 0 && v <= 1.05);
+    assert(Number.isFinite(v) && v >= 0 && v <= 1.16);
     return String(v);
   }
   assert.equal(v.unit, { duration: "ms", dimension: "px" }[type]);
-  assert(Number.isFinite(v.value) && v.value >= 0 && v.value <= (type === "duration" ? 320 : 16));
+  assert(Number.isFinite(v.value) && v.value >= 0 && v.value <= (type === "duration" ? 550 : 56));
   return v.value + v.unit;
 }
 for (const [group, { $type, ...list }] of Object.entries(primitive))
@@ -34,7 +34,7 @@ for (const [role, fields] of Object.entries(semantic)) {
 }
 const block = [
   "/* motion.tokens.json start */",
-  ":where([data-sds-interactive], [data-sds-transition]) {",
+  ":where([data-sds-interactive], [data-sds-transition], [data-sds-bloom], [data-sds-tilt]) {",
   ...values, "}", "/* motion.tokens.json end */"
 ].join("\n");
 function sync(path, output) {

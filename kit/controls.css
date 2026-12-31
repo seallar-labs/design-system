@@ -59,9 +59,12 @@ button[data-sds-button="primary"], button[data-sds-button="danger"] {
 button[data-sds-button="secondary"] {
   text-align: center;
   color: var(--ink);
-  border: 1px solid var(--control-border, var(--line));
-  background: var(--paper);
-  box-shadow: var(--elevation);
+  border: 0;
+  background: var(--surface-2, var(--muted));
+  box-shadow: none;
+}
+@media (forced-colors: active), (prefers-contrast: more) {
+  button[data-sds-button="secondary"] { border: 1px solid currentColor; }
 }
 button[data-sds-button="danger"]:enabled {
   background: var(--destructive-fill);

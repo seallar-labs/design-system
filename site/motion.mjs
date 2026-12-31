@@ -1,4 +1,4 @@
-/* global badgeMark, mountMotion */
+/* global badgeMark, mountMotion, mountMotionCard */
 export function motionLab(ctx) {
   const { main, $, all, state, t, data, setTheme, tab, icon, escape: esc } = ctx;
   const lab = (state.motionLab ??= { mode: "on", outcome: "pending" });
@@ -36,6 +36,7 @@ export function motionLab(ctx) {
           ${["off","on"].map((x) => tab(`data-compare-motion="${x}"`, x === "on" ? t.motionOn : t.motionOff, x === lab.mode)).join("")}
         </div>
         <p class="ml-reduced">${t.motionReduced}</p>
+        <div class="ml-demo"></div>
         <section class="ml-sample sds" aria-label="${t.sample}">
           <article class="sds-card">
             <div class="sds-row">
@@ -71,6 +72,7 @@ export function motionLab(ctx) {
     </div>
   </div>`;
   const stage = $(".ml-sample");
+  const demo = $(".ml-demo");
   const sheet = $(".ml-sheet");
   function showState(animate) {
     const key = outcomes[lab.outcome];
@@ -87,8 +89,10 @@ export function motionLab(ctx) {
     }
   }
   function compare() {
-    if (lab.mode === "off") stage.dataset.sdsMotion = "off";
-    else delete stage.dataset.sdsMotion;
+    for (const host of [stage, demo]) {
+      if (lab.mode === "off") host.dataset.sdsMotion = "off";
+      else delete host.dataset.sdsMotion;
+    }
   }
   function connect(selector, handler) {
     const options = all(".motion-lab " + selector);
@@ -99,7 +103,7 @@ export function motionLab(ctx) {
   }
   connect("[data-mode]", (option) => {
     state.mode = option.dataset.mode;
-    setTheme(stage, state.mode);
+    for (const host of [stage, demo]) setTheme(host, state.mode);
   });
   connect("[data-compare-motion]", (option) => {
     lab.mode = option.dataset.compareMotion;
@@ -121,13 +125,17 @@ export function motionLab(ctx) {
   open.onclick = () => { sheet.showModal(); sheet.scrollTop = 0; };
   for (const button of all("button", sheet)) button.onclick = () => sheet.close();
   sheet.onclose = () => { if (open.isConnected) open.focus({ preventScroll: true }); };
-  setTheme(stage, state.mode);
+  for (const host of [stage, demo]) setTheme(host, state.mode);
   compare();
   showState(false);
   const stop = mountMotion(stage);
+  const stopDemo = mountMotion(demo);
+  const releaseCard = mountMotionCard(demo, state.lang, "sds-motion", { name: state.name, renderStamp: ctx.renderStamp });
   return () => {
     sheet.onclose = null;
     if (sheet.open) sheet.close();
+    releaseCard();
+    stopDemo();
     stop();
   };
 }

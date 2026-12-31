@@ -1,0 +1,158 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+:where(button[data-sds-tilt]) { position: relative; touch-action: pan-y pinch-zoom; }
+button[data-sds-tilt], [data-sds-bloom] button { -webkit-tap-highlight-color: transparent; }
+
+/* Generic sticky :hover filters would flatten the card's depth on touch. */
+button[data-sds-tilt]:enabled:hover, [data-sds-bloom] button:enabled:hover { filter: none; }
+
+/* The disclosure occupies one hit target. Its parent reserves space above and to the left. */
+[data-sds-bloom] {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 56px;
+  height: 56px;
+  isolation: isolate;
+}
+[data-sds-bloom] > [data-sds-actions] { position: absolute; inset: 0; pointer-events: none; }
+[data-sds-bloom] :is(button[data-sds-plus], [data-sds-actions] > button) {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: 4px;
+  width: 48px;
+  height: 48px;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--fill);
+  color: var(--on-fill);
+  box-shadow: 0 5px 16px color-mix(in srgb, var(--ink) 19%, transparent);
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+[data-sds-bloom] > button[data-sds-plus] {
+  inset: 0;
+  width: 56px;
+  height: 56px;
+  z-index: 2;
+  background-image: linear-gradient(150deg, rgb(255 255 255 / 14%), transparent 58%);
+}
+[data-sds-bloom] button svg { display: block; width: 22px; height: 22px; pointer-events: none; }
+[data-sds-bloom] button:disabled { cursor: default; opacity: .65; }
+[data-sds-bloom] [data-sds-actions] > :is(button,i):nth-of-type(1) {
+  --sds-fan-angle: -90deg; --sds-fan-x: 0px; --sds-fan-y: -108px; --sds-fan-order: 0;
+}
+[data-sds-bloom] [data-sds-actions] > :is(button,i):nth-of-type(2) {
+  --sds-fan-angle: -135deg; --sds-fan-x: -76px; --sds-fan-y: -76px; --sds-fan-order: 1;
+}
+[data-sds-bloom] [data-sds-actions] > :is(button,i):nth-of-type(3) {
+  --sds-fan-angle: -180deg; --sds-fan-x: -108px; --sds-fan-y: 0px; --sds-fan-order: 2;
+}
+[data-sds-bloom] [data-sds-actions] > button {
+  z-index: 1;
+  visibility: hidden;
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 0;
+  scale: .5;
+}
+[data-sds-bloom] [data-sds-actions] > i { display: none; }
+[data-sds-bloom] [data-sds-plus][aria-expanded="true"] > svg { rotate: 135deg; }
+[data-sds-bloom] [aria-expanded="true"] + [data-sds-actions] > button {
+  translate: var(--sds-fan-x) var(--sds-fan-y);
+  pointer-events: auto;
+  visibility: visible;
+  opacity: 1;
+  scale: 1;
+}
+@media (forced-colors: active) {
+  [data-sds-bloom] button:is([data-sds-plus],[data-sds-actions] > button) {
+    border: 1px solid ButtonText;
+    background: ButtonFace;
+    color: ButtonText;
+  }
+}
+
+/* No wheel/touch interception. CSS owns the spring back and the reflected light. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  button[data-sds-tilt]:not([data-sds-motion=off], [data-sds-motion=off] *) {
+    transform-style: preserve-3d;
+    transform: perspective(670px) rotateX(var(--sds-tilt-rx, 0deg)) rotateY(var(--sds-tilt-ry, 0deg));
+    transition: transform var(--sds-motion-tilt-duration) var(--sds-motion-tilt-easing);
+  }
+  [data-sds-tilt]:not([data-sds-motion=off], [data-sds-motion=off] *) [data-sds-depth] {
+    translate: 0 0 var(--sds-lift, 24px);
+  }
+  button[data-sds-tilt]:not([data-sds-motion=off], [data-sds-motion=off] *)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(ellipse 65% 95% at var(--sds-tilt-x, 42%) var(--sds-tilt-y, 26%),
+      rgb(255 255 255 / 33%), rgb(255 255 255 / 7%) 51%, transparent 86%);
+    transition: opacity var(--sds-motion-feedback-duration);
+  }
+  button[data-sds-tilt][data-sds-tilt-phase="track"] { transition-duration: var(--sds-motion-press-duration); }
+  button[data-sds-tilt][data-sds-tilt-phase]::after { opacity: 1; }
+  button[data-sds-tilt][data-sds-tilt-phase="pulse"]:not([data-sds-motion=off], [data-sds-motion=off] *) {
+    animation: sds-tilt-pulse var(--sds-motion-tilt-duration) ease-out;
+  }
+  @keyframes sds-tilt-pulse {
+    0%, 100% { transform: perspective(670px) rotateX(0deg) rotateY(0deg); }
+    32% { transform: perspective(670px) rotateX(9deg) rotateY(-10deg); }
+    70% { transform: perspective(670px) rotateX(-2deg) rotateY(3deg); }
+  }
+  [data-sds-bloom]:not([data-sds-motion=off], [data-sds-motion=off] *) [data-sds-plus] > svg {
+    transition: rotate var(--sds-motion-bloom-duration) var(--sds-motion-bloom-easing);
+  }
+  [data-sds-bloom]:not([data-sds-motion=off], [data-sds-motion=off] *) [data-sds-actions] > :is(button,i) {
+    --sds-fan-wait: calc((2 - var(--sds-fan-order)) * var(--sds-motion-bloom-duration) * .085);
+    transition-property: translate, scale, visibility, opacity;
+    transition-timing-function: var(--sds-motion-bloom-easing), var(--sds-motion-bloom-easing), linear, ease-out;
+    transition-duration: var(--sds-motion-bloom-duration), var(--sds-motion-bloom-duration),
+      var(--sds-motion-bloom-duration), var(--sds-motion-feedback-duration);
+    transition-delay: var(--sds-fan-wait), var(--sds-fan-wait), 0s, var(--sds-fan-wait);
+  }
+  [data-sds-bloom]:not([data-sds-motion=off], [data-sds-motion=off] *) [aria-expanded="true"] + [data-sds-actions] > :is(button,i) {
+    --sds-fan-wait: calc(var(--sds-fan-order) * var(--sds-motion-bloom-duration) * .085);
+  }
+  /* An immediate Tab after Enter must land on a stable, visible target. */
+  [data-sds-bloom] > [aria-expanded="true"]:focus-visible + [data-sds-actions] > :is(button,i),
+  [data-sds-bloom] > [aria-expanded="true"] + [data-sds-actions]:has(:focus-visible) > :is(button,i) {
+    transition: none !important;
+  }
+  /* A curved neck follows the same axis and spring as each button. It pinches
+     as the two circles separate. No blur filter or animated SVG paths. */
+  @supports (clip-path: path("M0 0 H1 V1 Z")) {
+    [data-sds-bloom]:not([data-sds-motion=off], [data-sds-motion=off] *) [data-sds-actions] > i {
+      display: block;
+      position: absolute;
+      pointer-events: none;
+      top: 2px;
+      left: 28px;
+      width: 108px;
+      height: 52px;
+      transform-origin: left center;
+      clip-path: path("M0 0 C32 0 30 15 55 15 C80 15 83 3 108 3 L108 49 C83 49 80 37 55 37 C30 37 32 52 0 52 Z");
+      background: var(--fill);
+      transform: rotate(var(--sds-fan-angle)) scale(.02, 1);
+      transition-property: transform, opacity;
+      transition-duration: var(--sds-motion-bloom-duration), var(--sds-motion-feedback-duration);
+      transition-timing-function: var(--sds-motion-bloom-easing), ease-out;
+    }
+    [data-sds-bloom]:not([data-sds-motion=off], [data-sds-motion=off] *) [aria-expanded="true"] + [data-sds-actions] > i {
+      transform: rotate(var(--sds-fan-angle)) scale(1, 0);
+      opacity: 0;
+      transition-delay: var(--sds-fan-wait), calc(var(--sds-fan-wait) + var(--sds-motion-press-duration));
+    }
+  }
+}

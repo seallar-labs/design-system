@@ -1,4 +1,23 @@
 /*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+// Pointer-driven focus may land on an entirely different element (dialog,
+// select proxy, or a restored opener). Preserve DOM focus and the native Tab order.
+export function mountFocus(root) {
+  const doc = root.ownerDocument;
+  const events = new doc.defaultView.AbortController();
+  const capture = { capture: true, passive: true, signal: events.signal };
+  root.setAttribute("data-sds-focus", "");
+  const keyboard = () => root.removeAttribute("data-sds-pointer");
+  root.addEventListener("pointerdown", e => {
+    if (e.isPrimary && e.button === 0) root.setAttribute("data-sds-pointer", "");
+  }, capture);
+  doc.addEventListener("keydown", keyboard, capture);
+  // Assistive technology may generate a trusted activation without a pointer.
+  root.addEventListener("click", e => {
+    if (e.isTrusted && e.detail === 0 && !e.pointerType) keyboard();
+  }, capture);
+  return () => { events.abort(); keyboard(); root.removeAttribute("data-sds-focus"); };
+}
+
 // Only feedback. The host owns activation, focus, selection and transaction state.
 export function mountMotion(root, { response } = {}) {
   const doc = root.ownerDocument;
@@ -9,7 +28,7 @@ export function mountMotion(root, { response } = {}) {
   const capture = { capture: true, passive: true, signal: events.signal };
   const timers = new Map();
   let active;
-  let touched = false;
+  const releaseFocus = mountFocus(root);
 
   function clear(button) {
     win.clearTimeout(timers.get(button));
@@ -32,12 +51,6 @@ export function mountMotion(root, { response } = {}) {
     end(true);
     for (const button of timers.keys()) clear(button);
   }
-  function reveal() {
-    if (!touched) return;
-    touched = false;
-    for (const item of root.querySelectorAll("[data-sds-touch-focus]"))
-      item.removeAttribute("data-sds-touch-focus");
-  }
   function begin(event) {
     const keyboard = "key" in event;
     if (keyboard) {
@@ -50,11 +63,6 @@ export function mountMotion(root, { response } = {}) {
     const button = target.closest('button,select,input[role="switch"]');
     if (!button || !root.contains(button) || button.matches(":disabled") ||
         button.closest('[aria-disabled="true"],[inert],[aria-busy="true"]')) return;
-    // WebKit may draw a ring on both a touched select and a restored sheet opener.
-    if (event.pointerType === "touch") {
-      button.setAttribute("data-sds-touch-focus", "");
-      touched = true;
-    }
     if (button.matches("select,.sds-tab") || button.closest('[data-sds-motion="off"]')) return;
     const kind = response?.(button) ?? button.dataset.sdsEffect ??
       (button.matches('[role="switch"]') ? "switch" :
@@ -88,10 +96,6 @@ export function mountMotion(root, { response } = {}) {
   root.addEventListener("animationend", (event) => {
     if (event.animationName === "sds-fluid-return" && timers.has(event.target)) clear(event.target);
   }, capture);
-  doc.addEventListener("keydown", reveal, capture);
-  doc.addEventListener("pointerdown", (e) => {
-    if (e.isPrimary && e.pointerType !== "touch") reveal();
-  }, capture);
   root.addEventListener("pointerdown", begin, capture);
   root.addEventListener("keydown", begin, capture);
   for (const type of ["pointerup", "pointercancel", "pointerleave", "keyup"])
@@ -104,7 +108,7 @@ export function mountMotion(root, { response } = {}) {
   return () => {
     if (events.signal.aborted) return;
     events.abort();
-    reveal();
+    releaseFocus();
     reset();
     root.removeAttribute("data-sds-interactive");
   };
