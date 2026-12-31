@@ -60,6 +60,7 @@
     "module": "kit/preview.mjs",
     "composition": "kit/composition.css",
     "controls": "kit/controls.css",
+    "reactControls": { "module": "kit/controls.mjs", "types": "kit/controls.d.mts" },
     "motion": {
       "module": "kit/motion.mjs",
       "types": "kit/motion.d.mts",

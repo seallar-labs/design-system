@@ -1,6 +1,30 @@
 /*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
 /* Inherit the tenant's local font family. Resolve the weight adjustment once per surface. */
 :where([data-sds-type], .sds) {
+  --sds-size-caption: var(--text-xs);
+  --sds-size-note: var(--text-sm);
+  --sds-size-body: var(--text-md);
+  --sds-size-reading: 0.9375rem;
+  --sds-size-field: max(16px, var(--text-lg));
+  --sds-size-lead: var(--text-lg);
+  --sds-size-row: 1.0625rem;
+  --sds-size-section: 1.125rem;
+  --sds-size-heading: var(--text-xl);
+  --sds-size-title: var(--text-title, clamp(1.45rem, 2.1vw, 1.825rem));
+  --sds-size-amount: 1.375rem;
+  --sds-size-total: 1.625rem;
+  --sds-size-display: 2rem;
+  --sds-line-solid: 1;
+  --sds-line-amount: 1.2;
+  --sds-line-title: 1.3;
+  --sds-line-action: 1.35;
+  --sds-line-label: 1.4;
+  --sds-line-body: 1.5;
+  --sds-line-reading: 1.6;
+  --sds-gap-tight: calc(var(--space-1) / 2);
+  --sds-gap-inline: calc(var(--space-1) * 1.5);
+  --sds-gap-row: calc(var(--space-1) * 2.5);
+  --sds-gap-block: calc(var(--space-1) * 3.5);
   --sds-weight-body: clamp(100, 450 + var(--sds-weight-delta, 0), 900);
   --sds-weight-label: clamp(100, 500 + var(--sds-weight-delta, 0), 900);
   --sds-weight-medium: clamp(100, 550 + var(--sds-weight-delta, 0), 900);
@@ -21,7 +45,7 @@ button[data-sds-button] {
   font-size: var(--text-md);
   min-height: var(--omw-ui-control-height, 44px);
   border-radius: var(--radius, var(--omw-ui-radius-control));
-  line-height: 1.35;
+  line-height: var(--sds-line-action);
   padding: 10px 16px;
   cursor: pointer;
 }
@@ -57,3 +81,56 @@ button[data-sds-button]:disabled {
   background: var(--muted);
   box-shadow: none;
 }
+
+/* A field is the native element. Keep labels, IME, constraints, refs and the
+   platform search cancel action intact. The host provides localised feedback. */
+[data-sds-field] {
+  display: block;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  width: 100%;
+  min-height: max(44px, var(--omw-ui-control-height, 44px));
+  padding: var(--sds-gap-row) var(--space-3);
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius, var(--omw-ui-radius-control));
+  font-weight: var(--sds-weight-label);
+  font-size: var(--sds-size-field);
+  line-height: var(--sds-line-label);
+}
+[data-sds-field="select"] { padding-inline-end: var(--space-6); }
+[data-sds-field="search"] {
+  background: var(--surface-2, var(--paper));
+  border-radius: var(--omw-ui-radius-card);
+}
+[data-sds-field]::placeholder { color: var(--sub); opacity: 1; }
+[data-sds-field]:disabled { background: var(--muted); color: var(--sub); cursor: not-allowed; }
+[data-sds-field]:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+[data-sds-field][aria-invalid="true"] { border-color: var(--negative); }
+@media (min-width: 851px) and (pointer: fine) {
+  [data-sds-field] { font-size: var(--sds-size-body); }
+}
+[data-sds-pager] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-size: var(--sds-size-note);
+  line-height: var(--sds-line-label);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+[data-sds-pager="page"] { grid-template-columns: minmax(44px, 1fr) minmax(0, 1fr) minmax(44px, 1fr); }
+[data-sds-pager] > button[data-sds-button] {
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: var(--space-2);
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+[data-sds-pager] > span { min-width: 0; color: var(--sub); overflow-wrap: anywhere; }
+[data-sds-pager] > span strong { color: var(--ink); }

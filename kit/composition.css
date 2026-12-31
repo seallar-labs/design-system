@@ -166,3 +166,35 @@ dialog.sds-bottom-sheet > :is(.sds-sheet-header, .sds-sheet-body, .sds-sheet-foo
     overflow: visible;
   }
 }
+
+/* Works with the native dialog host and with a form between dialog and slots.
+   Only one region owns the bottom inset. Never fix actions over a scroll pane. */
+dialog[data-sds-sheet] {
+  --sds-sheet-bottom: max(var(--space-3), env(safe-area-inset-bottom, 0px));
+  --sds-sheet-scroll: var(--space-4);
+  overscroll-behavior: contain;
+}
+:where(dialog[data-sds-sheet]) [data-sds-part="body"] {
+  min-block-size: 0;
+  min-inline-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--sds-sheet-scroll);
+}
+:where(dialog[data-sds-sheet]) [data-sds-part="footer"] {
+  min-inline-size: 0;
+  flex-shrink: 0;
+  padding-block-end: var(--sds-sheet-bottom);
+  background: var(--paper);
+  border-block-start: 1px solid var(--line);
+}
+@media (max-height: 34rem) {
+  dialog[data-sds-sheet] { --sds-sheet-bottom: max(var(--space-2), env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-height: 24rem) {
+  dialog[data-sds-sheet][open]:has([data-sds-part="body"]) {
+    display: block;
+    overflow: auto;
+  }
+  dialog[data-sds-sheet][open] [data-sds-part="body"] { overflow: visible; }
+}
