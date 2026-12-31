@@ -59,3 +59,19 @@ Only the decorative state icon may rotate or draw its check. The menu uses a sho
 ## Direct manipulation
 
 Import kit/reveal.css with kit/motion.css and use mountTilt(button) or mountBloom(group) from kit/reveal.mjs. Both return a cleanup. Reserve tilt and its light response for decorative cards. The disclosure opens three reversible tools with a single connected shape splitting into independent buttons. Reserve room above and to the left. Use the DOM order, Escape and normal Tab behavior. Neither controller delays an action or requires motion. Do not use either pattern for balances, confirmation, signing or alerts. The optional kit/reveal-example.mjs is a synthetic playground, with no persistence or business actions.
+
+## Reusable feedback patterns
+
+The motion gallery uses the same controller, token aliases and local palette as the other kit examples. These CSS patterns observe accessible host state. They do not write application state. Import motion.css once, mount on the owning root, and keep the off switch on that root or an ancestor of the example. Compare semantic names in motion.contract.json.
+
+| Pattern | Markup and behavior |
+| --- | --- |
+| pill | Append an aria-hidden i[data-sds-pill] after the direct buttons in a two- or three-column data-sds-rail. Keep the pill behind the labels. Change aria-pressed immediately. |
+| swap and menu | In a single button with aria-expanded and aria-controls, put two decorative SVGs inside a data-sds-swap span. The adjacent anchored data-sds-menu uses inert while closed. Restore focus to the button on Escape and close on outside input. Keep controls in the natural tab order. |
+| invalid | Mark the editable field with data-sds-transition="invalid". Set aria-invalid on a new rejection and associate its visible message using aria-describedby. Reserve feedback space and keep the value. |
+| skeleton | On a noninteractive data-sds-skeleton row with aria-busy, stack data-sds-content and an aria-hidden data-sds-placeholder. Set busy false when the current result is available. Show separate error and empty states. |
+| toast | Toggle data-open between true and false on a mounted data-sds-toast. Keep announcements in a separate polite live region. Never hide essential information or controls here. |
+| check | Use a labelled native checkbox immediately followed by an aria-hidden SVG with data-sds-check. Use pathLength="1" for its mark. Preserve the native control in forced colors. |
+| finality | The filled badge uses a stroked check on the confirmed glyph. Only a verified final settlement may select this state. Keep its text visible from the first frame. |
+
+Enter, Space, pointer activation, return focus and cancellation must never wait for a transition. Use the gallery's local notification example to compare the same actions with motion on and off. The example has no messaging or storage backend.

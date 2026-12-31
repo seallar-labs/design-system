@@ -71,6 +71,9 @@ test("Shared motion source, compiled CSS and host contract stay together", async
   for (const state of Object.keys(contract.patterns.status.states))
     assert(css.includes('[data-sds-state="' + state + '"]'));
   const discrete = css.slice(css.indexOf("/* New transitions"), css.indexOf("@keyframes sds-pop"));
-  assert.doesNotMatch(discrete, /animation-delay|infinite|height:|width:|perspective|filter:/);
+  // The only allowed filter softens the decorative, confirmed glyph.
+  const checkCue = "filter: blur(var(--sds-motion-confirmed-blur))";
+  assert(discrete.slice(discrete.indexOf("@keyframes sds-confirmed")).includes(checkCue));
+  assert.doesNotMatch(discrete.replace(checkCue, ""), /animation-delay|infinite|height:|width:|perspective|filter:/);
   assert.match(discrete, /data-sds-motion="off"/);
 });

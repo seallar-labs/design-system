@@ -61,6 +61,12 @@
           "value": 420,
           "unit": "ms"
         }
+      },
+      "morph": {
+        "$value": {
+          "value": 220,
+          "unit": "ms"
+        }
       }
     },
     "easing": {
@@ -155,6 +161,24 @@
           "value": 54,
           "unit": "px"
         }
+      },
+      "nudge": {
+        "$value": {
+          "value": 3,
+          "unit": "px"
+        }
+      },
+      "haze": {
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "toast": {
+        "$value": {
+          "value": 14,
+          "unit": "px"
+        }
       }
     },
     "opacity": {
@@ -191,6 +215,12 @@
       },
       "ring": {
         "$value": 1.15
+      },
+      "swap": {
+        "$value": 0.56
+      },
+      "notice": {
+        "$value": 0.9
       }
     }
   },
@@ -387,6 +417,10 @@
       "crest": {
         "$type": "number",
         "$value": "{primitive.scale.ring}"
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": "{primitive.distance.haze}"
       }
     },
     "loading": {
@@ -440,7 +474,7 @@
     "draw": {
       "duration": {
         "$type": "duration",
-        "$value": "{primitive.duration.mark}"
+        "$value": "{primitive.duration.morph}"
       },
       "easing": {
         "$type": "cubicBezier",
@@ -450,11 +484,87 @@
     "menu": {
       "duration": {
         "$type": "duration",
-        "$value": "{primitive.duration.entrance}"
+        "$value": "{primitive.duration.morph}"
       },
       "easing": {
         "$type": "cubicBezier",
         "$value": "{primitive.easing.reveal}"
+      }
+    },
+    "swap": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.quick}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{primitive.easing.arrive}"
+      },
+      "scale": {
+        "$type": "number",
+        "$value": "{primitive.scale.swap}"
+      }
+    },
+    "pill": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.disclose}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{primitive.easing.select}"
+      }
+    },
+    "invalid": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.quick}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{primitive.easing.respond}"
+      },
+      "distance": {
+        "$type": "dimension",
+        "$value": "{primitive.distance.nudge}"
+      }
+    },
+    "skeleton": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.quick}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{primitive.easing.arrive}"
+      }
+    },
+    "toast": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.disclose}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{primitive.easing.arrive}"
+      },
+      "distance": {
+        "$type": "dimension",
+        "$value": "{primitive.distance.toast}"
+      },
+      "scale": {
+        "$type": "number",
+        "$value": "{primitive.scale.notice}"
+      }
+    },
+    "check": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.disclose}"
+      },
+      "easing": {
+        "$type": "cubicBezier",
+        "$value": "{primitive.easing.arrive}"
       }
     }
   }

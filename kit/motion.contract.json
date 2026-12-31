@@ -66,10 +66,46 @@
       "avoid": "No payments, signing, permissions or destructive actions."
     },
     "menu": {
-      "target": ".sds-workspace-header > [data-sds-panel]",
-      "on": "When a workspace or profile panel opens",
+      "target": ".sds-workspace-header > [data-sds-panel], [data-sds-menu][inert]",
+      "on": "An anchored disclosure updates aria-expanded and inert immediately, restores focus on Escape.",
       "tokens": "semantic.menu",
       "avoid": "Never delay the actual disclosure or focus."
+    },
+    "pill": {
+      "target": "[data-sds-rail] > [data-sds-pill]",
+      "on": "Sibling aria-pressed selects one of two or three equal segments.",
+      "tokens": "semantic.pill",
+      "avoid": "Keep text and hit targets stationary."
+    },
+    "swap": {
+      "target": "button[aria-expanded] > [data-sds-swap]",
+      "on": "Two decorative SVG siblings share one anchor.",
+      "tokens": "semantic.swap",
+      "avoid": "Never replace the focusable button or its accessible name."
+    },
+    "invalid": {
+      "target": "[data-sds-transition=\"invalid\"][aria-invalid=\"true\"]",
+      "on": "A new validation failure. Keep the inline message visible and associated.",
+      "tokens": "semantic.invalid",
+      "avoid": "No keystroke shakes, automatic focus or value changes."
+    },
+    "skeleton": {
+      "target": "[data-sds-skeleton][aria-busy]",
+      "on": "Use a reserved, noninteractive row with an inert placeholder and a distinct ready child.",
+      "tokens": "semantic.skeleton",
+      "avoid": "Never hide known balances, reuse stale details or infer readiness by elapsed time."
+    },
+    "toast": {
+      "target": "[data-sds-toast][data-open]",
+      "on": "Host toggles nonessential feedback with a separate polite announcement.",
+      "tokens": "semantic.toast",
+      "avoid": "No critical errors, settlement, actionable content or automatic dismissal of vital information."
+    },
+    "check": {
+      "target": "input[type=checkbox] + [data-sds-check]",
+      "on": "Reflect the native checked state on a noninteractive SVG check with pathLength 1.",
+      "tokens": "semantic.check",
+      "avoid": "No synthetic consent or success semantics. Keep the native input."
     }
   }
 }
