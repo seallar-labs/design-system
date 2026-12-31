@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "release": "0.5.0",
+  "release": "0.6.0-rc.1",
   "name": "Seallar Design System",
   "packageName": "@seallar/design-system",
   "product": "OnSeallar",
@@ -59,6 +59,7 @@
   "kit": {
     "module": "kit/preview.mjs",
     "composition": "kit/composition.css",
+    "amount": { "module": "kit/amount.mjs", "types": "kit/amount.d.mts", "css": "kit/amount.css" },
     "identity": { "module": "kit/identity.mjs", "types": "kit/identity.d.mts", "css": "kit/identity.css" },
     "controls": "kit/controls.css",
     "reactControls": { "module": "kit/controls.mjs", "types": "kit/controls.d.mts" },

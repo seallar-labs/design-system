@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { countBadge, mountBottomTabs, setCountBadge, mountWorkspaceHeader } from "@seallar/design-system/kit/navigation.mjs";
+import { createWorkspaceHeader, countBadge, mountBottomTabs, setCountBadge, mountWorkspaceHeader } from "@seallar/design-system/kit/navigation.mjs";
 
 test("Badge display caps the visual count only", () => {
   for (const n of [0, null, undefined]) assert.equal(countBadge(n), null);
@@ -19,10 +19,28 @@ test("Navigation assets are available through package subpaths", () => {
   const { navigation } = JSON.parse(read("manifest.json")).kit;
   assert.equal(typeof mountBottomTabs, "function");
   assert.equal(typeof setCountBadge, "function");
-  for (const fn of [mountBottomTabs, mountWorkspaceHeader, setCountBadge, countBadge])
+  for (const fn of [mountBottomTabs, createWorkspaceHeader, mountWorkspaceHeader, setCountBadge, countBadge])
     assert(read(navigation.types).includes("declare function " + fn.name + "("));
   const paths = JSON.parse(read(navigation.icons));
   assert.deepEqual(Object.keys(paths).sort(), ["assets", "bell", "home", "inbox", "menu", "transfer"]);
   for (const path of Object.values(paths)) assert.match(path, /^M[\d\s.MmLlHhVvCcAaZz,-]+$/);
   assert.doesNotMatch(read(navigation.css), /@import|url\(|@font-face/i);
+});
+
+test("Header binds dedicated account and scope slots without hiding the bell", () => {
+  const Header = createWorkspaceHeader((tag, props, ...children) => ({ tag, props, children }));
+  const values = {
+    id: "demo", organization: "Studio", tenant: "Operations", profileLabel: "My account",
+    scopeLabel: "Studio Operations", initial: "A", logo: "mark", bell: "alerts",
+    account: "actions", pickers: "choices",
+  };
+  const header = Header(values);
+  assert.equal(header.props.ref, mountWorkspaceHeader);
+  const [row, profile, scope] = header.children;
+  assert.equal(row.children[1].props["aria-controls"], scope.props.id);
+  assert.equal(row.children[3].props["aria-controls"], profile.props.id);
+  assert.equal(row.children[2], "alerts");
+  assert.equal(scope.props.hidden, true);
+  assert.equal(profile.props.hidden, true);
+  assert.equal(Header({ ...values, layout: "brand" }).children[2].props.hidden, false);
 });

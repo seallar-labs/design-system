@@ -159,3 +159,32 @@ export function mountWorkspaceHeader(root) {
     show();
   };
 }
+
+// One layout for all workspaces. React 19 runs the disposer returned by the
+// stable ref when the header is replaced. Ordinary re-renders keep focus.
+export function createWorkspaceHeader(h) {
+  return function WorkspaceHeader({
+    id, className, layout = "scope", logo, organization, tenant, scopeLabel,
+    profileLabel, initial, bell, account, pickers,
+  }) {
+    const button = (kind, label, child) => h("button", {
+      type: "button", className: "sds-header-" + kind, "data-sds-toggle": "",
+      "aria-expanded": false, "aria-controls": id + "-" + kind, "aria-label": label,
+    }, child);
+    const panel = (kind, hidden, content) => h("div", {
+      "data-sds-panel": "", id: id + "-" + kind, hidden,
+    }, content);
+    const scoped = layout !== "brand";
+    return h("div", {
+      key: id + "-" + layout, ref: mountWorkspaceHeader, "data-layout": layout,
+      className: ["sds-workspace-header", className].filter(Boolean).join(" "),
+    },
+    h("div", { className: "sds-header-row" },
+      h("div", { className: "sds-header-logo" }, logo),
+      scoped && button("scope", scopeLabel, h("span", null,
+        h("bdi", null, organization), h("bdi", null, tenant))),
+      bell,
+      button("profile", profileLabel, h("bdi", { "aria-hidden": true }, initial))),
+    panel("profile", true, account), panel("scope", scoped, pickers));
+  };
+}

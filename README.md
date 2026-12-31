@@ -1,5 +1,7 @@
 # Seallar Design System
 
+**0.6.0-rc.1 · Local evaluation.** See [amounts](kit/amount.md), [addresses and copy feedback](kit/identity.md) and [workspace navigation](kit/navigation.md). The public links below refer to stable 0.5.0.
+
 [Address and asset identity](https://github.com/seallar-labs/design-system/blob/v0.5.0/kit/identity.md) · [Shared controls](https://github.com/seallar-labs/design-system/blob/v0.5.0/kit/controls.md) · [Touch and motion](https://github.com/seallar-labs/design-system/blob/v0.5.0/kit/motion.md)
 
 **Seallar Labs** · [한국어](https://github.com/seallar-labs/design-system/blob/v0.5.0/README.ko.md) · [npm](https://www.npmjs.com/package/@seallar/design-system) · [Releases](https://github.com/seallar-labs/design-system/releases)

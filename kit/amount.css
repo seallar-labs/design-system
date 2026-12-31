@@ -1,0 +1,34 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+[data-sds-amount] {
+  font-variant-numeric: lining-nums tabular-nums;
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+}
+/* Prefer a break before the unit. Very long values may wrap, never truncate. */
+[data-sds-amount] > [data-sds-number] {
+  display: inline-block;
+  max-inline-size: 100%;
+  vertical-align: baseline;
+  overflow-wrap: anywhere;
+}
+[data-sds-number] > [data-sds-fraction] {
+  font: inherit;
+  font-variant-numeric: inherit;
+  letter-spacing: inherit;
+}
+[data-sds-number] > [data-sds-fraction="secondary"] {
+  font-weight: var(--sds-weight-medium);
+  color: color-mix(in srgb, currentColor 78%, var(--sub) 22%);
+}
+[data-sds-amount] > [data-sds-unit] {
+  font-size: max(.76em, var(--sds-size-note, .8125rem));
+  font-weight: var(--sds-weight-emphasis);
+  letter-spacing: -.015em;
+  color: color-mix(in srgb, currentColor 62%, var(--sub) 38%);
+  overflow-wrap: anywhere;
+}
+@media (forced-colors: active) {
+  [data-sds-number] > [data-sds-fraction="secondary"], [data-sds-amount] > [data-sds-unit] {
+    color: inherit;
+  }
+}

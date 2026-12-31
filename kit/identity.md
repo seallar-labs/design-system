@@ -20,3 +20,9 @@ Use similarAddresses with an authorized single-network directory. It flags diffe
 Only show a copy action where the host permits it. Report success after the exact string is written. If clipboard access fails, select the complete value and offer manual copy. Avoid copying on row selection. Never offer this for private material.
 
 The asset artwork is drawn locally. Use trusted chain identity and token contracts, or a known native asset, to select the artwork. Pass unknown for unresolved assets. Always display asset, network and testnet context as text. No remote images, symbol lookup, wallet reads or transaction actions are included. The marks do not imply endorsement.
+
+### Displaying differences and copy feedback
+
+Use `lookalikeDifferences(directory)` before searching a single authorized directory. Pass the result of `.get(address.toLowerCase())` as `highlight` to AddressText. Positions are offsets in the original 42-character string including the prefix. For a group of three or more, all entries highlight each varying position. For an explicit pair, pass the offsets computed from the two disclosed addresses. Explain the variation with text too. Do not compare across tenants or reveal a hidden address.
+
+Set `copied` only after a successful copy. Keep a polite status message available to assistive technology without moving the layout. Clear success after `copyFeedbackMs` (1.5 seconds), on replacement or unmount. A failed copy must never show the checkmark. Respect motion preferences and explicit clipboard denials.

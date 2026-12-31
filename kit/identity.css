@@ -1,5 +1,5 @@
 /*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
-code[data-sds-address] {
+:is(code, bdi)[data-sds-address] {
   display: inline-flex;
   align-items: flex-start;
   gap: var(--space-2, 8px);
@@ -42,4 +42,32 @@ button[data-sds-copy]:focus-visible { outline: 2px solid var(--link); outline-of
 svg[data-sds-asset] { display: inline-block; flex: none; vertical-align: middle; }
 @media (forced-colors: active) {
   [data-sds-address] > svg, svg[data-sds-asset] { forced-color-adjust: none; }
+}
+
+/* Mark only differing characters. The underline survives monochrome output. */
+[data-sds-digits] mark {
+  background: var(--ink, CanvasText);
+  color: var(--paper, Canvas);
+  border-radius: .16em;
+  text-decoration: underline;
+  text-underline-offset: .1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+[data-copy-glyph] { transform-origin: center; }
+[data-copy-glyph="done"] { opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; }
+button[data-sds-copy="copied"] { color: var(--positive, var(--link)); }
+[data-sds-copy="copied"] [data-copy-glyph="idle"] { opacity: 0; transform: scale(.72); }
+[data-sds-copy="copied"] [data-copy-glyph="done"] { opacity: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-copy-glyph="idle"] {
+    transition: opacity var(--motion-feedback, 160ms), transform var(--motion-confirm, 280ms) cubic-bezier(.2,.9,.25,1.16);
+  }
+  [data-copy-glyph="done"] { transition: opacity 100ms; }
+  [data-sds-copy="copied"] [data-copy-glyph="done"] {
+    transition: opacity 100ms, stroke-dashoffset var(--motion-confirm, 280ms) cubic-bezier(.2,.7,.25,1);
+  }
+}
+@media (forced-colors: active) {
+  [data-sds-digits] mark { color: HighlightText; background: Highlight; }
 }

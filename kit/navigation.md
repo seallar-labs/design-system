@@ -63,3 +63,7 @@ const dispose = mountWorkspaceHeader(document.querySelector(".sds-workspace-head
 ```
 
 Use unique IDs per instance. Each toggle targets one direct panel child within that instance. Opening either closes the other. Escape returns focus to the opener. The host owns data, permission checks, changes of scope, session actions and notification counts. Exercise the synthetic controls in the local navigation gallery.
+
+### React 19 header (SDS 0.6)
+
+Bind `const WorkspaceHeader = createWorkspaceHeader(createElement)` once at module scope. Render the header with a per-instance `id={useId()}`. It binds and disposes its own disclosures. The host supplies the `logo`, `bell`, `account` and `pickers` slots and the localized `organization`, `tenant`, `scopeLabel`, `profileLabel` and `initial` strings. The default layout keeps the organization and tenant visible. Use `layout="brand"` for a full wordmark with persistent pickers. At high text zoom the mark in the scope layout gives way to the full context and controls. Keep session actions in the account slot and refresh in the pickers slot. The host owns these actions and the underlying scope.
