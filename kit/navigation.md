@@ -33,7 +33,7 @@ setCountBadge(nav.querySelector('.sds-count-anchor'), 204)
 
 For local regression checks run `node --test`. With Playwright already resolvable from the source tree or NODE_PATH, run `node scripts/check-navigation.mjs` and add `--webkit` for WebKit after building the gallery.
 
-## Workspace header (unreleased)
+## Workspace header (SDS 0.4.0)
 
 Use the same CSS and module as the bottom tabs. Load an SDS theme on the surrounding workspace. Supply your own verified logo, localized labels and authoritative organization, tenant, role and account. Keep the scope visible when collapsed. The bell opens the host's notification surface independently. A mark can occupy up to 24vw (96px maximum) by 32px.
 
