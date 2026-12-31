@@ -211,5 +211,22 @@
   "fontTip": "この端末にインストールされているフォントを使います。",
   "example": "カードのマークアップ",
   "viewCode": "コードを表示",
-  "external": "新しいウィンドウで開く"
+  "external": "新しいウィンドウで開く",
+  "navigation": "下部タブと件数バッジ",
+  "navHint": "タブを押して選択表示とバッジの位置を確認できます。",
+  "navHome": "ホーム",
+  "navInbox": "承認箱",
+  "navAssets": "資産",
+  "navTransfer": "送金",
+  "navMore": "その他",
+  "navBell": "通知",
+  "navLayout": "タブ表示",
+  "navAuto": "自動",
+  "navAll": "全ラベル",
+  "navIcons": "アイコン",
+  "navActive": "選択中のみ",
+  "navCounts": "通知と承認箱の件数",
+  "navSample": "サンプルデータ",
+  "navSize": "文字サイズ",
+  "navPage": "現在の画面"
 }

@@ -70,3 +70,7 @@ Built-in and newly generated palettes separate pending status from the primary a
 ### Transfer outcomes
 
 Pass the outcome already resolved by the product as `data-outcome`. [Transfer marks](https://github.com/seallar-labs/design-system/blob/v0.2.0/kit/transfer-marks.json) contain presentation only, with a tone, a 20 × 20 SVG path and an optional stroke. Always include the localized status alongside its decorative mark. A declined signature differs from a rejected request. An uncertain transfer or missing verification calls for attention. Only final settlement uses the success mark.
+
+## Bottom tabs and count badges · local candidate
+
+Run `node scripts/build-site.mjs` and open `dist/index.html#navigation`. See [the usage guide](kit/navigation.md). These opt-in components are not in the published 0.2.0 package.

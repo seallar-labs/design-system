@@ -211,5 +211,22 @@
   "fontTip": "Uses a font installed on this device.",
   "example": "Card markup",
   "viewCode": "View code",
-  "external": "Open in a new window"
+  "external": "Open in a new window",
+  "navigation": "Bottom tabs and counts",
+  "navHint": "Select a tab to check the fill and badge positions.",
+  "navHome": "Home",
+  "navInbox": "Inbox",
+  "navAssets": "Assets",
+  "navTransfer": "Transfers",
+  "navMore": "More",
+  "navBell": "Notifications",
+  "navLayout": "Tab labels",
+  "navAuto": "Auto",
+  "navAll": "All labels",
+  "navIcons": "Icons",
+  "navActive": "Active label",
+  "navCounts": "Notifications and inbox",
+  "navSample": "Sample data",
+  "navSize": "Text size",
+  "navPage": "Current page"
 }

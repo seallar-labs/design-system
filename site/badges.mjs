@@ -49,7 +49,7 @@ export function badgeLab(ctx) {
     return `<span class="sds-status" data-shape="pill" data-tone="${tone}" ${outcome ? `data-outcome="${key}"` : ""}>${esc(label)}</span>`;
   };
   main.innerHTML = `<div class="lab">
-    <div class="lab-head"><div><h1>${t.badgeLab}</h1><p>${t.badgeNote}</p></div>
+    <div class="lab-head"><div><h1>${t.badgeLab}</h1><p>${t.badgeNote}</p><a href="#navigation" class="lab-link nav-lab-link">${t.navigation}${icon("next")}</a></div>
       <div class="lab-appearance">
         <label><i aria-hidden="true"></i><select id="lab-theme" aria-label="${t.choose}">
           ${names.map(([key, label]) => `<option value="${key}" ${key === lab.theme ? "selected" : ""}>${esc(label)}</option>`).join("")}

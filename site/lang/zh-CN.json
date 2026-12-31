@@ -211,5 +211,22 @@
   "fontTip": "使用此设备上已安装的字体。",
   "example": "卡片标记代码",
   "viewCode": "查看代码",
-  "external": "在新窗口打开"
+  "external": "在新窗口打开",
+  "navigation": "底部导航与数字角标",
+  "navHint": "点按标签，查看选中效果和角标位置。",
+  "navHome": "首页",
+  "navInbox": "审批",
+  "navAssets": "资产",
+  "navTransfer": "转账",
+  "navMore": "更多",
+  "navBell": "通知",
+  "navLayout": "标签显示",
+  "navAuto": "自动",
+  "navAll": "全部名称",
+  "navIcons": "图标",
+  "navActive": "选中名称",
+  "navCounts": "通知与审批数量",
+  "navSample": "示例数据",
+  "navSize": "文字大小",
+  "navPage": "当前页面"
 }

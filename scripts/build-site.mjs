@@ -28,6 +28,7 @@ const data = {
   messages: group(languages, (l) => json(a2ui.messages[l])),
   mapping: json(a2ui.mapping),
   transferMarks: json(kit.transferMarks),
+  navigationIcons: json(kit.navigation.icons),
   brandSchema: json("site/brand-v1.schema.json"),
   license: read("LICENSE"),
   notices: read("NOTICES.txt"),
@@ -39,12 +40,16 @@ const font = readFileSync(url("site/PretendardVariable.woff2")).toString("base64
 const style = `/* ${data.ofl} */
 @font-face{font-family:Pretendard;src:url(data:font/woff2;base64,${font}) format("woff2");font-weight:100 900;font-display:swap}
 ${data.kitCSS}
+${read(kit.navigation.css)}
+${read("site/navigation.css")}
 ${read("site/style.css")}
 ${read("site/foundation.css")}
 ${read("site/patterns.css")}
 ${read("site/badges.css")}`;
 const modules = [
   kit.module,
+  kit.navigation.module,
+  "site/navigation.mjs",
   "site/engine.mjs",
   "site/art.mjs",
   "site/studio.mjs",

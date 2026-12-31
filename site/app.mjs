@@ -217,10 +217,10 @@ export function start(data) {
     root.lang = state.lang;
     root.dataset.scheme = state.night ? "night" : "day";
     page = location.hash.slice(1) || (location.pathname.endsWith("/badges.html") ? "badges" : "studio");
-    if (page !== "badges" && !pages.includes(page)) page = "studio";
+    if (page !== "navigation" && page !== "badges" && !pages.includes(page)) page = "studio";
     const title = (k) => (k === "badges" ? t.badgeLab : k === "a2ui" ? "A2UI" : t[k]);
     const nav = pages
-      .map((k) => `<a href="#${k}" ${k === page || (k === "components" && page === "badges") ? 'aria-current="page"' : ""}>${title(k)}</a>`)
+      .map((k) => `<a href="#${k}" ${k === page || (k === "components" && ["badges", "navigation"].includes(page)) ? 'aria-current="page"' : ""}>${title(k)}</a>`)
       .join("");
     document.title = title(page) + " · Seallar Design System";
     $("#top").innerHTML =

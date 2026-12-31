@@ -211,5 +211,22 @@
   "fontTip": "使用這部裝置上已安裝的字型。",
   "example": "卡片標記程式碼",
   "viewCode": "檢視程式碼",
-  "external": "在新視窗開啟"
+  "external": "在新視窗開啟",
+  "navigation": "底部導覽與數字標記",
+  "navHint": "點按分頁，查看選取效果和標記位置。",
+  "navHome": "首頁",
+  "navInbox": "簽核",
+  "navAssets": "資產",
+  "navTransfer": "轉帳",
+  "navMore": "更多",
+  "navBell": "通知",
+  "navLayout": "分頁顯示",
+  "navAuto": "自動",
+  "navAll": "全部名稱",
+  "navIcons": "圖示",
+  "navActive": "選取名稱",
+  "navCounts": "通知與簽核數量",
+  "navSample": "範例資料",
+  "navSize": "文字大小",
+  "navPage": "目前頁面"
 }

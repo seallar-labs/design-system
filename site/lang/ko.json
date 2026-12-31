@@ -211,5 +211,22 @@
   "fontTip": "이 기기에 설치된 글꼴을 사용해요.",
   "example": "카드 마크업",
   "viewCode": "코드 보기",
-  "external": "새 창에서 열기"
+  "external": "새 창에서 열기",
+  "navigation": "하단 탭과 숫자 배지",
+  "navHint": "탭을 눌러 선택 표시와 숫자 위치를 확인하세요.",
+  "navHome": "홈",
+  "navInbox": "결재함",
+  "navAssets": "자산",
+  "navTransfer": "송금",
+  "navMore": "전체",
+  "navBell": "알림",
+  "navLayout": "탭 표시",
+  "navAuto": "자동",
+  "navAll": "이름 모두",
+  "navIcons": "아이콘",
+  "navActive": "선택한 이름",
+  "navCounts": "알림과 결재함 개수",
+  "navSample": "가상 데이터",
+  "navSize": "글자 크기",
+  "navPage": "현재 화면"
 }

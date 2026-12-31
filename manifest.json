@@ -58,6 +58,12 @@
   },
   "kit": {
     "module": "kit/preview.mjs",
+    "navigation": {
+      "module": "kit/navigation.mjs",
+      "types": "kit/navigation.d.mts",
+      "css": "kit/navigation.css",
+      "icons": "kit/navigation-icons.json"
+    },
     "css": "kit/sds.css",
     "transferMarks": "kit/transfer-marks.json",
     "compatibilityCss": "kit/ods.css",

@@ -1,0 +1,70 @@
+.nav-lab .segments button { white-space: nowrap; }
+@media (max-width: 600px) {
+  .nav-lab .segments .ui-icon { display: none; }
+  .nav-lab .segments button { padding-inline: 10px; }
+}
+.nav-lab-link { width: fit-content; margin: 14px 0; }
+.nav-demo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: center;
+}
+.nav-demo {
+  padding: clamp(14px, 3vw, 44px);
+  border-radius: 26px;
+  background: var(--ui-mat);
+  font-family: var(--brand-font);
+  min-width: 0;
+}
+.nav-card {
+  background: var(--paper);
+  color: var(--ink);
+  max-width: 390px;
+  margin: auto;
+  border-radius: 22px;
+  box-shadow: var(--elevation);
+}
+.nav-demo .nav-card { font-family: var(--brand-font); }
+.nav-top, .nav-active { padding: 16px 20px; }
+.nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .875rem;
+  font-weight: 620;
+}
+#nav-bell {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  padding: 0 2px;
+  border-radius: 30px;
+  background: var(--muted);
+  color: var(--ink);
+}
+.nav-active { padding-block: 26px 40px; }
+.nav-active span { color: var(--sub); font-size: .875rem; }
+.nav-active strong { display: block; font-size: 1.85rem; letter-spacing: -.04em; }
+.nav-card .sds-bottom-tabs {
+  border-radius: 0 0 22px 22px;
+  border-top: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+:lang(en) .nav-settings fieldset:first-child .lab-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.nav-settings fieldset { padding: 0; border: 0; margin: 0; min-width: 0; }
+.nav-settings fieldset + fieldset { margin-top: 24px; }
+.nav-settings legend { padding: 0; font-weight: 650; margin-bottom: 8px; }
+.nav-settings .lab-switch { flex-wrap: wrap; }
+.nav-settings .lab-switch button { min-height: 44px; flex: 1 1 auto; }
+@media (max-width: 780px) {
+  .nav-demo-grid { grid-template-columns: minmax(0, 1fr); }
+  .nav-demo { padding: 0; margin-inline: calc((100% - 100vw) / 2); border-radius: 0; }
+  .nav-card { border-radius: 0; box-shadow: none; }
+  .nav-active { padding-block: 4px 18px; }
+  .nav-lab .lab-head { margin-bottom: 16px; }
+  .nav-settings fieldset + fieldset { margin-top: 14px; }
+}

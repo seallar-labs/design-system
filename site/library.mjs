@@ -1,4 +1,4 @@
-/* global patterns, foundation, badgeLab, badgeMark */
+/* global navigationLab, patterns, foundation, badgeLab, badgeMark */
 export function library(ctx) {
   const {
     main,
@@ -21,6 +21,7 @@ export function library(ctx) {
     exportSheet,
     setTheme,
   } = ctx;
+  if (page === "navigation") return navigationLab(ctx);
   if (page === "badges") return badgeLab(ctx);
   const m = s.mode;
   const intro = {
@@ -53,7 +54,7 @@ export function library(ctx) {
       `<div class="segments" role="group" aria-label="${label}">${options
         .map(([value, name]) => tab(`data-option="${key}" value="${value}"`, name, badge[key] === value))
         .join("")}</div>`;
-    host.innerHTML = `<div class="comp-layout"><div class="comp-stage"><div id="example"></div></div>
+    host.innerHTML = `<a href="#navigation" class="lab-link nav-lab-link">${t.navigation}${icon("next")}</a><div class="comp-layout"><div class="comp-stage"><div id="example"></div></div>
       <section class="panel">
         <div class="line badge-heading"><h2>${t.badge}</h2><a class="lab-link" href="#badges">${t.badgeLab}${icon("next")}</a><button type="button" id="badge-icon" aria-pressed="${badge.icon}">${icon("check")}${t.badgeIcon}</button></div>
         <div class="badge-states" id="variants" role="group" aria-label="${t.statusTitle}">${roles.map((k) => tab('data-state="' + k + '"', t[k], s.role === k)).join("")}</div>
