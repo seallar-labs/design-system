@@ -45,3 +45,12 @@ test("control roles and layout slots are available in the installable kit", () =
   assert.match(css, /max\(16px, var\(--text-lg\)\)/);
   assert.match(read(kit.composition), /--sds-sheet-bottom: max\(.*safe-area-inset-bottom/);
 });
+
+test("preference marks leave activation, focus and consent with the native input", () => {
+  const mark = controls.CheckMark();
+  assert.equal(mark.props["aria-hidden"], true);
+  assert.equal(mark.props["data-sds-check"], "row");
+  assert.equal(mark.children[0].props.pathLength, 1);
+  assert.equal(mark.props.onClick, undefined);
+  assert.equal(mark.props.tabIndex, undefined);
+});

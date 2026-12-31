@@ -137,3 +137,35 @@ button[data-sds-button]:disabled {
 }
 [data-sds-pager] > span { min-width: 0; color: var(--sub); overflow-wrap: anywhere; }
 [data-sds-pager] > span strong { color: var(--ink); }
+
+/* A full-row native checkbox retains its own touch area and outline. */
+input[type=checkbox] + [data-sds-check="row"] {
+  grid-area: 1/1;
+  align-self: center;
+  justify-self: end;
+  box-sizing: border-box;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  border: 1.5px solid var(--sub);
+  color: transparent;
+  pointer-events: none;
+}
+input[type=checkbox]:checked + [data-sds-check="row"] {
+  color: var(--on-fill);
+  background: var(--fill);
+  border-color: var(--fill);
+}
+@media (forced-colors: active) {
+  input[type=checkbox] + [data-sds-check="row"] {
+    display: block !important;
+    forced-color-adjust: none;
+    background: Canvas;
+    border-color: ButtonText;
+  }
+  input[type=checkbox]:checked + [data-sds-check="row"] {
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+}

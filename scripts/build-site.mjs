@@ -50,11 +50,13 @@ ${read("site/style.css")}
 ${read("site/foundation.css")}
 ${read("site/patterns.css")}
 ${read("site/badges.css")}
-${read("site/motion.css")}`;
+${read("site/motion.css")}
+${read(kit.motion.exampleCSS)}`;
 const modules = [
   kit.module,
   kit.navigation.module,
   kit.motion.module,
+  kit.motion.example,
   kit.reveal.module,
   kit.reveal.example,
   "site/navigation.mjs",

@@ -17,6 +17,15 @@ export function createControls(h) {
       fill: "none", stroke: "currentColor", strokeWidth: 1.9, strokeLinecap: "round",
     }, h("circle", { cx: 10.5, cy: 10.5, r: 7 }), h("path", { d: "m16 16 5 5" }));
   }
+  // Decoration only. The preceding full-row native checkbox owns the value and focus.
+  function CheckMark() {
+    return h("svg", {
+      "aria-hidden": true, "data-sds-check": "row", viewBox: "0 0 24 24", width: 24, height: 24,
+    }, h("path", {
+      pathLength: 1, d: "m5.5 12.3 4.4 4.3L18.7 7", fill: "none", stroke: "currentColor",
+      strokeWidth: 2.5, strokeLinecap: "round", strokeLinejoin: "round",
+    }));
+  }
   function Pagination({ label, className, previous, next, children, footer, landmark }) {
     return h(landmark ? "nav" : "div", {
       className, role: landmark ? undefined : "group", "aria-label": label,
@@ -27,6 +36,6 @@ export function createControls(h) {
   return {
     Input: native("input", "input"), Select: native("select", "select"),
     TextArea: native("textarea", "textarea"), SearchField, SearchIcon, Pagination,
-    SheetBody: part("body"), SheetFooter: part("footer"),
+    CheckMark, SheetBody: part("body"), SheetFooter: part("footer"),
   };
 }

@@ -7,6 +7,7 @@ export declare function createControls(h: typeof createElement): {
   TextArea: Control<Props<"textarea">>;
   SearchField: Control<Omit<Props<"input">, "type">>;
   SearchIcon: () => ReactElement;
+  CheckMark: () => ReactElement;
   SheetBody: Control<Props<"div">>;
   SheetFooter: Control<Props<"div">>;
   Pagination: Control<{

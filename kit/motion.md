@@ -75,3 +75,5 @@ The motion gallery uses the same controller, token aliases and local palette as 
 | finality | The filled badge uses a stroked check on the confirmed glyph. Only a verified final settlement may select this state. Keep its text visible from the first frame. |
 
 Enter, Space, pointer activation, return focus and cancellation must never wait for a transition. Use the gallery's local notification example to compare the same actions with motion on and off. The example has no messaging or storage backend.
+
+The optional fixture is available as mountFeedbackExample(section, lang) from kit/feedback-example.mjs with kit/feedback-example.css. Use a single .ml-workbench section per document in a gallery or isolated Preview, within a motion root. Dispose the mount on unmount or language change. It has no transport, storage, or product actions. For full-row display preferences, render CheckMark from createControls immediately after the native checkbox. Import both controls.css and motion.css.

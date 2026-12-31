@@ -59,15 +59,16 @@ svg[data-sds-asset] { display: inline-block; flex: none; vertical-align: middle;
 button[data-sds-copy="copied"] { color: var(--positive, var(--link)); }
 [data-sds-copy="copied"] [data-copy-glyph="idle"] { opacity: 0; transform: scale(.72); }
 [data-sds-copy="copied"] [data-copy-glyph="done"] { opacity: 1; stroke-dashoffset: 0; }
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   [data-copy-glyph="idle"] {
-    transition: opacity var(--motion-feedback, 160ms), transform var(--motion-confirm, 280ms) cubic-bezier(.2,.9,.25,1.16);
+    transition: opacity var(--sds-motion-swap-duration, 160ms), transform var(--sds-motion-swap-duration, 160ms) var(--sds-motion-swap-easing, ease-out);
   }
   [data-copy-glyph="done"] { transition: opacity 100ms; }
   [data-sds-copy="copied"] [data-copy-glyph="done"] {
-    transition: opacity 100ms, stroke-dashoffset var(--motion-confirm, 280ms) cubic-bezier(.2,.7,.25,1);
+    transition: opacity 100ms, stroke-dashoffset var(--sds-motion-check-duration, 184ms) var(--sds-motion-check-easing, ease-out);
   }
 }
+[data-sds-motion="off"] [data-sds-copy] [data-copy-glyph] { transition: none; }
 @media (forced-colors: active) {
   [data-sds-digits] mark { color: HighlightText; background: Highlight; }
 }

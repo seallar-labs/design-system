@@ -1,0 +1,127 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+/* A local notification preview. The surface inherits the Brand Studio selection. */
+.ml-workbench {
+  width: min(100%, 394px);
+  padding: clamp(14px,4vw,22px);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--brand-font, inherit);
+  text-align: start;
+  border-radius: 24px;
+  margin: 0;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+  line-height: 1.4;
+}
+.ml-workbench :is(button, input) { font-family: inherit; color: inherit; letter-spacing: inherit; max-width: 100%; }
+.ml-workbench button { font-weight: var(--sds-weight-action, 600); min-height: 44px; border: 0; cursor: pointer; }
+.ml-workbench button:not(#ml-test, #ml-load, #ml-tools, [aria-pressed=true]) { background: transparent; }
+.ml-workbench :is(input,button) { margin: 0; }
+.ml-workbench [hidden] { display: none; }
+.ml-workbench .ml-feedback > p { font-size: inherit; line-height: inherit; margin: 0; color: inherit; }
+.ml-workbench #ml-email { background-color: transparent; }
+.ml-heading, .ml-row, .ml-field, .ml-checkbox, .ml-workbench [data-sds-content] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ml-heading { justify-content: space-between; margin-bottom: 15px; }
+.ml-heading h2 { font-size: 1.09rem; margin: 0; }
+.ml-anchor { position: relative; flex: none; z-index: 3; }
+#ml-tools {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  border-radius: 50%;
+  background: var(--surface-2);
+}
+#ml-tools svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-width: 2; }
+#ml-panel {
+  display: grid;
+  gap: 4px;
+  position: absolute;
+  inset-block-start: -6px;
+  inset-inline-end: -6px;
+  width: min(14rem, 64vw);
+  padding: 6px;
+  background: var(--paper);
+  border-radius: 22px;
+  box-shadow: 0 8px 34px rgb(0 12 42 / .19), 0 1px 5px rgb(0 12 42 / .09);
+  font-size: .93rem;
+}
+#ml-panel::before {
+  content: attr(aria-label);
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 10px 50px;
+  color: var(--sub);
+  font-size: .81rem;
+}
+#ml-panel button { text-align: start; padding: 8px 10px; border-radius: 14px; }
+#ml-panel button[aria-pressed=true] { background: var(--soft); color: var(--link); font-weight: 750; }
+.ml-track { background: var(--surface-2); border-radius: 25px; padding: 4px; }
+.ml-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border-radius: 22px; }
+.ml-tabs button { position: relative; z-index: 1; padding: 4px; font-size: .91rem; color: var(--sub); border-radius: inherit; }
+.ml-tabs button[aria-pressed=true] { font-weight: 760; color: var(--ink); }
+.ml-row { margin-block: 18px; flex-wrap: wrap; }
+.ml-workbench [data-sds-skeleton] { min-width: 0; grid-template-columns: minmax(0,1fr); flex: 1 1 9rem; }
+.ml-workbench [data-sds-content] > b, .ml-workbench [data-sds-placeholder] i {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; flex: none;
+}
+.ml-workbench [data-sds-content] > b { color: var(--on-fill); background: var(--fill); font-weight: 780; }
+.ml-workbench [data-sds-content] > div { min-width: 0; }
+.ml-workbench [data-sds-content] strong { font-size: .95rem; }
+.ml-workbench small { display: block; color: var(--sub); font-size: .82rem; margin-top: 2px; }
+.ml-workbench [data-sds-placeholder] { display: flex; align-items: center; gap: 10px; }
+.ml-workbench [data-sds-placeholder] :is(i,span), .ml-workbench [data-sds-placeholder] span::before {
+  background: var(--muted); border-radius: 12px;
+}
+.ml-workbench [data-sds-placeholder] i { border-radius: 50%; }
+.ml-workbench [data-sds-placeholder] span { position: relative; width: 58%; height: .72rem; margin-top: 1.2rem; }
+.ml-workbench [data-sds-placeholder] span::before { content: ""; position: absolute; top: -1.2rem; width: 124%; height: .83rem; }
+#ml-load, #ml-test { color: var(--link); background: var(--soft); padding: 8px 12px; border-radius: 15px; font-size: .86rem; }
+.ml-workbench > label { display: block; color: var(--sub); font-weight: 610; font-size: .85rem; }
+.ml-field { margin-top: 7px; flex-wrap: wrap; gap: 8px; }
+#ml-email {
+  border-radius: 14px;
+  border: 1px solid var(--sub);
+  min-height: 46px;
+  padding: 8px 12px;
+  font-size: max(16px,1rem);
+  flex: 1 1 7rem;
+  color: var(--ink);
+}
+.ml-workbench #ml-email[aria-invalid=true] { border-color: var(--negative); background: var(--negative-bg); }
+.ml-feedback { display: grid; margin-top: 6px; font-size: .84rem; color: var(--sub); }
+.ml-feedback > * { margin: 0; grid-area: 1/1; }
+.ml-feedback span { visibility: hidden; font-weight: 600; }
+#ml-error:not(:empty) + .ml-note { visibility: hidden; }
+@media (forced-colors: none) and (prefers-contrast: no-preference) {
+  [data-sds-pointer] #ml-email:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--sub);
+  }
+  [data-sds-pointer] #ml-email[aria-invalid=true]:focus { box-shadow: inset 0 0 0 1px var(--negative); }
+}
+.ml-workbench:has(#ml-email[aria-invalid=true]) #ml-error { color: var(--negative); font-weight: 600; }
+.ml-notice { display: grid; position: relative; }
+.ml-workbench [data-sds-toast] {
+  margin: 8px auto; background: var(--ink); color: var(--paper);
+  font-size: .86rem; font-weight: 560; padding: 9px 18px; border-radius: 22px; text-align: center;
+}
+.ml-checkbox { min-height: 44px; cursor: pointer; font-weight: 620; font-size: .96rem; position: relative; }
+#ml-check { margin: 0; width: 24px; height: 24px; flex: none; cursor: pointer; }
+.ml-workbench [data-sds-check] { position: absolute; width: 24px; height: 24px; inset-inline-start: 0; color: var(--on-fill); }
+@media (forced-colors: none) {
+  #ml-check { appearance: none; border-radius: 8px; border: 1.5px solid var(--sub); }
+  #ml-check:checked { background: var(--fill); border-color: var(--fill); }
+}
+.ml-workbench .ml-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (forced-colors: active) {
+  #ml-panel, #ml-tools, .ml-workbench [data-sds-toast] { border: 1px solid CanvasText; background: Canvas; }
+}
