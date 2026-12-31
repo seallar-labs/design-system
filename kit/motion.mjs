@@ -5,17 +5,55 @@ export function mountFocus(root) {
   const doc = root.ownerDocument;
   const events = new doc.defaultView.AbortController();
   const capture = { capture: true, passive: true, signal: events.signal };
-  root.setAttribute("data-sds-focus", "");
-  const keyboard = () => root.removeAttribute("data-sds-pointer");
+  root.setAttribute("data-sds-focus", "initial");
+  // A soft keyboard can emit keydown while the same tapped field is being
+  // edited. Track only that element, never its contents or selection.
+  let editor;
+  function forgetEditor() {
+    editor?.removeAttribute("data-sds-pointer-editor");
+    editor = undefined;
+  }
+  function rememberEditor(target) {
+    if (target !== doc.activeElement || !target?.matches?.(
+      'textarea,input:not([type]),input:is([type=text],[type=number],[type=search],[type=email],[type=url],[type=tel],[type=password]),[contenteditable]:not([contenteditable=false])'
+    )) return;
+    if (editor !== target) forgetEditor();
+    editor = target;
+    editor.setAttribute("data-sds-pointer-editor", "");
+  }
+  function keyboard() {
+    root.removeAttribute("data-sds-pointer");
+    root.setAttribute("data-sds-focus", "keyboard");
+  }
   root.addEventListener("pointerdown", e => {
-    if (e.isPrimary && e.button === 0) root.setAttribute("data-sds-pointer", "");
+    if (!e.isPrimary || e.button !== 0) return;
+    root.setAttribute("data-sds-pointer", "");
+    // Tapping an already focused input does not fire another focusin.
+    rememberEditor(e.target);
   }, capture);
-  doc.addEventListener("keydown", keyboard, capture);
+  root.addEventListener("focusin", e => {
+    forgetEditor();
+    if (root.hasAttribute("data-sds-pointer")) rememberEditor(e.target);
+  }, capture);
+  root.addEventListener("focusout", forgetEditor, capture);
+  doc.addEventListener("keydown", e => {
+    keyboard();
+    if (e.key === "Tab" || e.key === "Escape") forgetEditor();
+  }, capture);
   // Assistive technology may generate a trusted activation without a pointer.
   root.addEventListener("click", e => {
-    if (e.isTrusted && e.detail === 0 && !e.pointerType) keyboard();
+    if (e.isTrusted && e.detail === 0 && !e.pointerType) {
+      forgetEditor();
+      keyboard();
+    }
   }, capture);
-  return () => { events.abort(); keyboard(); root.removeAttribute("data-sds-focus"); };
+  return () => {
+    if (events.signal.aborted) return;
+    events.abort();
+    forgetEditor();
+    root.removeAttribute("data-sds-pointer");
+    root.removeAttribute("data-sds-focus");
+  };
 }
 
 // Only feedback. The host owns activation, focus, selection and transaction state.

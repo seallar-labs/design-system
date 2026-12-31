@@ -28,7 +28,7 @@ export function mountAccentDemo(root, lang) {
     <section data-pattern="11">
       <h3>${clear}</h3>
       <div class="mx-stage">
-        <div class="mx-search" data-sds-dissolve>
+        <div class="mx-search" data-sds-focus-proxy data-sds-dissolve>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="10.5" cy="10.5" r="7" /><path d="M16 16l5 5"/>
           </svg>

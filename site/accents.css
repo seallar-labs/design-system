@@ -55,7 +55,6 @@
   outline-offset: -2px;
 }
 .mx-search:has(input:focus-visible) input { outline: none; }
-[data-sds-pointer] .mx-search:has(input:focus-visible) { outline-color: var(--ink); }
 .mx-search button {
   display: grid;
   place-items: center;

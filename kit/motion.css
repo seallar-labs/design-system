@@ -141,17 +141,44 @@
   --sds-motion-favorite-easing: var(--sds-motion-easing-leave);
 }
 /* motion.tokens.json end */
-/* Pointer-originated focus is still real focus. Leave text fields, selection,
-   validation, keyboard navigation and high contrast affordances intact. */
-:where([data-sds-interactive], [data-sds-focus]) :where(button, select, summary, a[href], label, [role="button"], [role="switch"], input[type="checkbox"], input[type="radio"]) {
+/* The host owns DOM focus. Keep native caret, selection, validation and
+   keyboard focus intact, including when a sheet returns focus to its opener. */
+:where([data-sds-interactive], [data-sds-focus]) :where(button, select, summary, a[href], label, [role="button"], [role="switch"], input, textarea, [contenteditable]) {
   -webkit-tap-highlight-color: transparent;
 }
+/* An expanded hit target may draw its keyboard ring on a row-sized pseudo-element. */
+[data-sds-focus] [data-sds-focus-proxy="after"]:focus-visible { outline: none; }
+[data-sds-focus] [data-sds-focus-proxy="after"]:focus-visible::after {
+  outline: 2px solid var(--link, Highlight);
+  outline-offset: 1px;
+}
 @media (forced-colors: none) and (prefers-contrast: no-preference) {
-  [data-sds-pointer] :is(button,select,summary,a[href],[role="button"],[role="switch"],input[type="checkbox"],input[type="radio"],[tabindex="-1"]:not(input,textarea,[contenteditable])):focus,
-  [data-sds-pointer] :is(label,[data-sds-focus-proxy]):has(:is(select,input[type="checkbox"],input[type="radio"]):focus) {
+  /* Static reading destinations are not controls. Never hide the keyboard
+     indicator on an actionable role, field or ordinary tab stop. */
+  [data-sds-focus] :is(main,section,div,h1,h2,h3,h4,h5,h6,p,span)[tabindex="-1"]:is(
+    :not([role]),[role="heading"],[role="region"],[role="status"],[role="alert"],[role="dialog"]
+  ):not([contenteditable],[aria-invalid="true"]):focus {
     outline: none !important;
   }
-  [data-sds-pointer] [data-sds-focus-proxy]:has(select:focus) {
+
+  /* A deep link may auto-focus a sheet before any pointer or key event. */
+  [data-sds-focus="initial"] dialog[data-sds-sheet] :is([data-sds-sheet-close],[data-sds-part="body"],[role="region"]):focus,
+  [data-sds-pointer] dialog[data-sds-sheet] [data-sds-sheet-close]:focus,
+  [data-sds-pointer] :is(dialog,[tabindex="0"][role="region"],[data-sds-part="body"]):focus {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  [data-sds-pointer] :is(
+    button,select,summary,a[href],[role="button"],[role="switch"],input,textarea,[contenteditable]
+  ):focus:not(:is([aria-invalid="true"],:user-invalid)),
+  [data-sds-pointer] [data-sds-focus-proxy="after"]:focus:not([aria-invalid="true"])::after,
+  [data-sds-focus] [data-sds-pointer-editor]:focus:not(:is([aria-invalid="true"],:user-invalid)),
+  [data-sds-pointer] :is(label,[data-sds-focus-proxy]):has(:is(input,textarea,select):focus:not(:is([aria-invalid="true"],:user-invalid))),
+  [data-sds-focus] :is(label,[data-sds-focus-proxy]):has([data-sds-pointer-editor]:focus:not(:is([aria-invalid="true"],:user-invalid))) {
+    outline: none !important;
+  }
+  [data-sds-pointer] [data-sds-focus-proxy]:has(select:focus:not(:is([aria-invalid="true"],:user-invalid))) {
     box-shadow: none !important;
   }
 }

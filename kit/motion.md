@@ -15,12 +15,21 @@ stop()
 
 - Use the existing theme variables for the surface, text, brand and contrast colors. Default press duration is 88 ms. Release follows `--motion-confirm` and light fades with `--motion-feedback`.
 - Buttons use `data-sds-effect="standard|icon|quiet|flat|none"`. Prefer quiet for destructive or sensitive decisions. Flat preserves disclosure arrows. The resolver takes precedence. The existing bottom tabs keep their own glide. A disabled, inert or busy action cannot start feedback.
-- `data-sds-motion="off"` skips press feedback for a subtree. `quiet` reduces bounce. Pointer focus follows the interaction through dialog entry and restoration. Use data-sds-focus-proxy on a select wrapper. Keyboard or assistive activation restores outlines. Text editing and high contrast retain their indicators. For separate toolbars, use mountFocus(root) with motion.css and call the returned cleanup on removal.
+- `data-sds-motion="off"` skips press feedback for a subtree. `quiet` reduces bounce. See the shared focus behavior below.
 - For a native switch, use `<input class="sds-switch" type="checkbox" role="switch">` inside a labelled row with a 44 px minimum hit area. For a button switch use `<button class="sds-switch" role="switch" aria-checked="false">Label<span data-sds-track aria-hidden="true"></span></button>`. The host supplies the accessible name and checked value.
 - Use `data-sds-rail="2"` or `"3"` on an equal-column group of direct buttons with one `aria-pressed="true"`. The underline follows selection. For filled segments use an aria-hidden `data-sds-ink` layer with a host-controlled clip path. Reserve `data-sds-pop` for a reversible icon toggle with a direct SVG child.
 - A native `dialog[data-sds-sheet]` enters with a short slide, keeping financial values opaque. Closing and focus restoration stay synchronous under host control. Never infer success, submit a payment or wait for an animation before invoking an action.
 
 Mounting twice on the same element throws. Cleanup is idempotent. Do not attach to a document containing unrelated third-party views.
+
+## Focus across surfaces
+
+`mountMotion(root)` includes focus handling. For an independent toolbar or catalog use `mountFocus(root)` and the same `kit/motion.css`. Dispose on unmount. Hosts own opening, reading order, validation, Escape and focus restoration. Never blur a control to change its appearance.
+
+- Use `data-sds-sheet` on a native dialog and `data-sds-sheet-close` on the initial close button. A deep link can focus it or a sheet body without framing the whole surface. Tab, Escape and trusted non-pointer activation restore keyboard indicators. Non-interactive headings, regions and announcements may take `tabindex="-1"` for reading order.
+- Use `data-sds-focus-proxy` for a custom field wrapper. A native label works automatically. Use `data-sds-focus-proxy="after"` only when an action already has a full-row `::after` hit target. SDS draws one keyboard indicator around that target.
+- A tapped editor keeps its caret through typing and re-taps. Its marker expires on focus change, navigation or disposal. The controller never reads field values. Preserve validation via `aria-invalid` or native constraint feedback. Pointer suppression is disabled in forced colors and elevated contrast.
+- Do not style controller-owned focus or pointer state in a consumer. Theme colors, permanent field boundaries and the selected state remain independent of input method.
 
 ## Typography and actions
 

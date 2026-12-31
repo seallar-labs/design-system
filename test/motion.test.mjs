@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { mountMotion } from "@seallar/design-system/kit/motion.mjs";
+import { mountFocus, mountMotion } from "@seallar/design-system/kit/motion.mjs";
 
 const read = (name) => readFileSync(new URL(import.meta.resolve("@seallar/design-system/" + name)), "utf8");
 
@@ -40,6 +40,53 @@ test("One listener set per surface, no intercepted host action or stale handlers
   again();
   tap();
   assert.equal(attrs.size, 0);
+});
+
+test("Touch focus follows only the active editor through typing and repeated taps", () => {
+  class Element extends EventTarget {
+    attrs = new Set();
+    setAttribute(key) { this.attrs.add(key); }
+    hasAttribute(key) { return this.attrs.has(key); }
+    removeAttribute(key) { this.attrs.delete(key); }
+  }
+  const doc = Object.assign(new EventTarget(), { defaultView: { AbortController, Element, HTMLElement: Element } });
+  const input = Object.assign(new Element(), { ownerDocument: doc });
+  const root = Object.assign(new Element(), { ownerDocument: doc, contains: el => el === input });
+  input.matches = selector => selector.includes("input");
+  Object.defineProperty(input, "value", { get() { assert.fail("Focus tracking must not read values"); } });
+  const marked = () => input.hasAttribute("data-sds-pointer-editor");
+  const send = (type, init = {}) => {
+    const event = Object.assign(new Event(type, { cancelable: true }), init);
+    Object.defineProperty(event, "target", { value: input });
+    assert.equal((type === "keydown" ? doc : root).dispatchEvent(event), true);
+  };
+  const tap = () => send("pointerdown", { isPrimary: true, button: 0, pointerType: "touch" });
+  const stop = mountFocus(root);
+  tap();
+  assert(!marked());
+  doc.activeElement = input;
+  send("focusin");
+  send("keydown", { key: "a" });
+  assert(!root.hasAttribute("data-sds-pointer"));
+  assert(marked());
+  send("focusout");
+  assert(!marked());
+  send("keydown", { key: "Tab" });
+  send("focusin");
+  send("pointerdown", { isPrimary: true, button: 2 });
+  assert(!marked());
+  tap(); // An already focused field receives no new focusin.
+  assert(marked());
+  send("keydown", { key: "Escape" });
+  assert(!marked());
+  tap();
+  send("keydown", { key: "Tab" });
+  assert(!marked());
+  tap();
+  stop();
+  tap();
+  assert(!marked());
+  assert.equal(root.attrs.size, 0);
 });
 
 test("Control weights are shared by navigation, composition and badges", () => {
