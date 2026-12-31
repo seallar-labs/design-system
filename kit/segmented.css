@@ -1,0 +1,62 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+[data-sds-segmented] {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+[data-sds-segmented="pill"] {
+  display: grid;
+  grid-template-columns: repeat(var(--sds-count), minmax(0, 1fr));
+  isolation: isolate;
+  border: var(--space-1) solid transparent;
+  border-radius: calc(var(--omw-ui-radius-dialog, var(--radius)) + var(--space-1));
+  background: var(--muted);
+}
+[data-sds-segmented]:not(:has(> button[aria-pressed="true"])) > [data-sds-pill] { display: none; }
+:where([data-sds-segmented="line"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+[data-sds-segmented] > button[data-sds-segment] {
+  z-index: 1;
+  flex: 1 1 auto;
+  min-inline-size: 44px;
+  max-inline-size: 100%;
+  min-block-size: max(44px, var(--omw-ui-control-height, 44px));
+  box-sizing: border-box;
+  padding: var(--space-2) var(--space-1);
+  border-radius: inherit;
+  background: transparent;
+  color: color-mix(in srgb, var(--sub) 82%, var(--ink));
+  font-size: var(--sds-size-body);
+  font-weight: var(--sds-weight-emphasis);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--sds-line-action);
+  text-align: center;
+  white-space: normal;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+[data-sds-segmented] > button[data-sds-segment][aria-pressed="true"] {
+  color: var(--ink);
+  font-weight: var(--sds-weight-title);
+}
+[data-sds-segmented="line"] > button[data-sds-segment] { border-radius: 0; }
+[data-sds-segmented="line"] > button[data-sds-segment][aria-pressed="true"] {
+  box-shadow: inset 0 -3px var(--link);
+}
+@media (hover: hover) {
+  [data-sds-segmented] > button[data-sds-segment][aria-pressed="false"]:enabled:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--link) 7%, transparent);
+  }
+}
+@media (forced-colors: active) {
+  [data-sds-segmented] > button[data-sds-segment][aria-pressed="true"] {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+}

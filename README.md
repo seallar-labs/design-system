@@ -1,6 +1,8 @@
 # Seallar Design System
 
-Local 0.7.0-rc.1 candidate · [Disclosure, Notice, StateBlock](kit/patterns.md) · [ListRow](kit/list-row.md) · [FinancialValue](kit/financial-value.md)
+Local 0.7.0-rc.2 candidate · [Disclosure, Notice, StateBlock](kit/patterns.md) · [ListRow](kit/list-row.md) · [FinancialValue](kit/financial-value.md)
+
+[FilterButton + FilterChip](kit/filters.md) · [SegmentedControl](kit/segmented.md) · [DetailRow](kit/detail-row.md) · [Timeline](kit/timeline.md)
 
 **SDS 0.6.0** · [Exact amounts](https://github.com/seallar-labs/design-system/blob/v0.6.0/kit/amount.md) · [Workspace header](https://github.com/seallar-labs/design-system/blob/v0.6.0/kit/navigation.md)
 

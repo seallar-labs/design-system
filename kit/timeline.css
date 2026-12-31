@@ -1,0 +1,122 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+[data-sds-timeline] {
+  container: sds-timeline / inline-size;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font-size: var(--sds-size-body);
+  line-height: var(--sds-line-body);
+}
+[data-sds-timeline-item] {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  grid-template-areas: ". day" "mark event" ". actor" ". detail" ". space";
+  align-items: baseline;
+  column-gap: var(--space-2);
+}
+[data-sds-timeline-day], [data-sds-timeline-actor], [data-sds-timeline-event] > time {
+  color: var(--sub);
+  font-size: var(--sds-size-note);
+  line-height: var(--sds-line-body);
+}
+[data-sds-timeline-day] {
+  grid-area: day;
+  margin: 0 0 var(--space-2);
+  font-weight: var(--sds-weight-medium);
+}
+[data-sds-timeline-event] {
+  grid-area: event;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--sds-gap-tight) var(--sds-gap-row);
+}
+[data-sds-timeline-event] > time {
+  grid-area: time;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+[data-sds-timeline-event] > strong {
+  grid-area: label;
+  font-size: var(--sds-size-body);
+  font-weight: var(--sds-weight-action);
+}
+[data-sds-timeline-actor] { grid-area: actor; }
+[data-sds-timeline-detail] { grid-area: detail; }
+[data-sds-timeline-detail]:empty { display: none; }
+[data-sds-timeline-item]:not(:last-child)::after {
+  content: "";
+  grid-area: space;
+  block-size: var(--space-3);
+}
+/* Start each day with a fresh rail. It follows the marker rather than a fixed date height. */
+[data-sds-timeline-item]:not(:last-child, :has(+ li > [data-sds-timeline-day]))::before {
+  content: "";
+  grid-area: mark;
+  grid-row-end: -1;
+  place-self: stretch center;
+  margin-block: .75em -.75em;
+  inline-size: 1px;
+  background: var(--line);
+}
+[data-sds-timeline-dot], [data-sds-timeline-mark] {
+  grid-area: mark;
+  place-self: start center;
+  z-index: 1;
+  box-sizing: border-box;
+  margin-block-start: calc(.75em - 5px);
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  border: 2px solid var(--paper);
+  background: var(--sub);
+  box-shadow: 0 0 0 1px var(--line);
+}
+[data-sds-timeline="compact"] > li > [data-sds-timeline-dot] { background: var(--link); }
+[data-sds-timeline="compact"] > li:last-child > [data-sds-timeline-dot] { border-width: 1px; }
+[data-sds-timeline-mark] {
+  --state-bg: var(--paper);
+  margin-block-start: calc(.75em - 9px);
+  inline-size: 18px;
+  block-size: 18px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--paper);
+  fill: var(--sub);
+}
+[data-sds-timeline-mark][data-tone="pending"] { fill: var(--pending); }
+[data-sds-timeline-mark][data-tone="info"] { fill: var(--info); }
+[data-sds-timeline-mark][data-tone="success"] { fill: var(--positive); }
+[data-sds-timeline-mark][data-tone="danger"] { fill: var(--negative); }
+[data-sds-timeline-mark][data-tone="warning"] { fill: var(--warning); }
+[data-sds-timeline-item="success"] > [data-sds-timeline-event] > strong { color: var(--positive); }
+[data-sds-timeline] > [data-sds-timeline-item="success"] > [data-sds-timeline-dot] { background: var(--positive); }
+
+/* Receipts keep a dedicated clock column unless the actual list is narrow. */
+[data-sds-timeline="record"] > li {
+  grid-template-columns: 4.4em 20px minmax(0, 1fr);
+  grid-template-areas: "day day day" "time mark label" ". . actor" ". . detail" ". . space";
+}
+[data-sds-timeline="record"] > li > [data-sds-timeline-day] { margin-block-end: var(--space-3); }
+[data-sds-timeline="record"] > li:not(:first-child) > [data-sds-timeline-day] {
+  border-block-start: 1px solid var(--line);
+  padding-block-start: var(--space-3);
+}
+[data-sds-timeline="record"] > li > [data-sds-timeline-event] { display: contents; }
+[data-sds-timeline="record"] > li::after { block-size: var(--space-4); }
+@container sds-timeline (width >= 22em) {
+  [data-sds-timeline="record"] > li:has(> [data-sds-timeline-actor="inline"]) {
+    grid-template-columns: 4.4em 20px minmax(0, 1fr) auto;
+    grid-template-areas: "day day day day" "time mark label actor" ". . detail detail" ". . space space";
+  }
+}
+@container sds-timeline (width < 17em) {
+  [data-sds-timeline="record"] > li {
+    grid-template-columns: 20px minmax(0, 1fr);
+    grid-template-areas: "day day" "mark time" ". label" ". actor" ". detail" ". space";
+  }
+}

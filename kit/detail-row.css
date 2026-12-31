@@ -1,0 +1,19 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+/* Extend composition.css without changing existing .sds-list-row consumers. */
+[data-sds-detail-row] {
+  min-inline-size: 0;
+}
+[data-sds-detail-row]:where(:not([data-layout="stacked"]):has(> dd > time)) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr);
+}
+[data-sds-detail-row] > dd :where(code, bdi) {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 22rem) {
+  [data-sds-detail-row] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  [data-sds-detail-row] > dd:last-child {
+    text-align: start;
+  }
+}

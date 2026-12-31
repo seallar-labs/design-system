@@ -1,6 +1,8 @@
 # Seallar Design System
 
-로컬 0.7.0-rc.1 후보 · [Disclosure, Notice, StateBlock](kit/patterns.md) · [ListRow](kit/list-row.md) · [FinancialValue](kit/financial-value.md)
+로컬 0.7.0-rc.2 후보 · [Disclosure, Notice, StateBlock](kit/patterns.md) · [ListRow](kit/list-row.md) · [FinancialValue](kit/financial-value.md)
+
+[FilterButton + FilterChip](kit/filters.md) · [SegmentedControl](kit/segmented.md) · [DetailRow](kit/detail-row.md) · [Timeline](kit/timeline.md)
 
 **SDS 0.6.0** · [금액 표시](https://github.com/seallar-labs/design-system/blob/v0.6.0/kit/amount.md) · [업무 헤더](https://github.com/seallar-labs/design-system/blob/v0.6.0/kit/navigation.md)
 

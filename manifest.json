@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "release": "0.7.0-rc.1",
+  "release": "0.7.0-rc.2",
   "name": "Seallar Design System",
   "packageName": "@seallar/design-system",
   "product": "OnSeallar",
@@ -163,6 +163,30 @@
       "css": "kit/reveal.css",
       "example": "kit/reveal-example.mjs",
       "exampleCSS": "kit/reveal-example.css"
+    },
+    "filters": {
+      "module": "kit/filters.mjs",
+      "types": "kit/filters.d.mts",
+      "css": "kit/filters.css",
+      "guide": "kit/filters.md"
+    },
+    "segmented": {
+      "module": "kit/segmented.mjs",
+      "types": "kit/segmented.d.mts",
+      "css": "kit/segmented.css",
+      "guide": "kit/segmented.md"
+    },
+    "detailRow": {
+      "module": "kit/detail-row.mjs",
+      "types": "kit/detail-row.d.mts",
+      "css": "kit/detail-row.css",
+      "guide": "kit/detail-row.md"
+    },
+    "timeline": {
+      "module": "kit/timeline.mjs",
+      "types": "kit/timeline.d.mts",
+      "css": "kit/timeline.css",
+      "guide": "kit/timeline.md"
     }
   }
 }
