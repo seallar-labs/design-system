@@ -1,6 +1,6 @@
 {
   "name": "@seallar/design-system",
-  "version": "0.6.0-rc.1",
+  "version": "0.6.0-rc.2",
   "description": "Seallar Design System by Seallar Labs. Financial UI tokens, icons and read-only payment examples. Product use requires an OnSeallar white-label agreement.",
   "license": "SEE LICENSE IN LICENSE",
   "type": "module",
@@ -58,6 +58,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "build:site": "node scripts/build-site.mjs"
+    "build:site": "node scripts/sync-motion.mjs && node scripts/build-site.mjs",
+    "sync:motion": "node scripts/sync-motion.mjs --write"
   }
 }

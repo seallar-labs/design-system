@@ -233,5 +233,15 @@
   "navCounts": "通知与审批数量",
   "navSample": "示例数据",
   "navSize": "文字大小",
-  "navPage": "当前页面"
+  "navPage": "当前页面",
+  "motion": "动效对比",
+  "motionHint": "在同一笔转账中对比动效。",
+  "motionOff": "关闭动效",
+  "motionOn": "SDS 动效",
+  "motionReduced": "已开启减少动态效果。",
+  "motionExpand": "展开详情",
+  "motionOverlay": "审批详情",
+  "motionOverlayRule": "立即显示原始数据，无需等待动画结束即可操作。",
+  "motionExpandRule": "在按钮下方展开，保持键盘焦点。",
+  "motionStatusRule": "仅在服务器确认后显示成功，不能根据等待时间推测结果。"
 }

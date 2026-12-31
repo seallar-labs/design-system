@@ -1,4 +1,4 @@
-/* global navigationLab, patterns, foundation, badgeLab, badgeMark */
+/* global motionLab, navigationLab, patterns, foundation, badgeLab, badgeMark */
 export function library(ctx) {
   const {
     main,
@@ -21,6 +21,7 @@ export function library(ctx) {
     exportSheet,
     setTheme,
   } = ctx;
+  if (page === "motion") return motionLab(ctx);
   if (page === "navigation") return navigationLab(ctx);
   if (page === "badges") return badgeLab(ctx);
   const m = s.mode;
@@ -54,7 +55,7 @@ export function library(ctx) {
       `<div class="segments" role="group" aria-label="${label}">${options
         .map(([value, name]) => tab(`data-option="${key}" value="${value}"`, name, badge[key] === value))
         .join("")}</div>`;
-    host.innerHTML = `<a href="#navigation" class="lab-link nav-lab-link">${t.navigation}${icon("next")}</a><div class="comp-layout"><div class="comp-stage"><div id="example"></div></div>
+    host.innerHTML = `<a href="#motion" class="lab-link nav-lab-link">${t.motion}${icon("next")}</a><a href="#navigation" class="lab-link nav-lab-link">${t.navigation}${icon("next")}</a><div class="comp-layout"><div class="comp-stage"><div id="example"></div></div>
       <section class="panel">
         <div class="line badge-heading"><h2>${t.badge}</h2><a class="lab-link" href="#badges">${t.badgeLab}${icon("next")}</a><button type="button" id="badge-icon" aria-pressed="${badge.icon}">${icon("check")}${t.badgeIcon}</button></div>
         <div class="badge-states" id="variants" role="group" aria-label="${t.statusTitle}">${roles.map((k) => tab('data-state="' + k + '"', t[k], s.role === k)).join("")}</div>
@@ -165,7 +166,7 @@ export function library(ctx) {
     notice("empty");
   }
   if (page === "icons") {
-    host.innerHTML = `<section class="panel gallery"><h2>${t.illustrations}</h2>
+    host.innerHTML = `<a href="#motion" class="lab-link nav-lab-link">${t.motion}${icon("next")}</a><section class="panel gallery"><h2>${t.illustrations}</h2>
       <div class="art-grid">${data.manifest.kit.roles.map((k) => `<article><button data-replay="${k}" aria-label="${t[k]} · ${t.replay}"><img src="${src(k, m)}" alt=""><span>${t[k]}${icon("play")}</span></button><button data-save="${k}" aria-label="${t[k]} SVG ${t.download}">${icon("export")}</button></article>`).join("")}</div>
       <div class="line"><h2>${t.small}</h2><div class="segments">${[16, 20, 24].map((n) => tab('data-size="' + n + '"', n + "px", n === 20)).join("")}</div></div>
       <div class="glyph-grid">${Object.keys(data.icons)

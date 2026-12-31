@@ -46,3 +46,24 @@ test("Control weights are shared by navigation, composition and badges", () => {
   }
   assert.doesNotMatch(css, /@import|url\(|@font-face/i);
 });
+
+test("Shared motion source, compiled CSS and host contract stay together", async () => {
+  await import("../scripts/sync-motion.mjs");
+  const { motion } = JSON.parse(read("manifest.json")).kit;
+  const contract = JSON.parse(read(motion.contract));
+  assert.equal(contract.source, motion.tokens);
+  const { semantic } = JSON.parse(read(motion.tokens));
+  const css = read(motion.css);
+  for (const pattern of Object.values(contract.patterns)) {
+    for (const key of [pattern.tokens].flat()) {
+      const [, name] = key.split(".");
+      assert(semantic[name].duration);
+      assert(css.includes("--sds-motion-" + name + "-duration"));
+    }
+  }
+  for (const state of Object.keys(contract.patterns.status.states))
+    assert(css.includes('[data-sds-state="' + state + '"]'));
+  const discrete = css.slice(css.indexOf("/* New transitions"), css.indexOf("@keyframes sds-pop"));
+  assert.doesNotMatch(discrete, /animation-delay|infinite|height:|width:|perspective|filter:/);
+  assert.match(discrete, /data-sds-motion="off"/);
+});

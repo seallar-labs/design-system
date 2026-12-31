@@ -233,5 +233,15 @@
   "navCounts": "通知與簽核數量",
   "navSample": "範例資料",
   "navSize": "文字大小",
-  "navPage": "目前頁面"
+  "navPage": "目前頁面",
+  "motion": "動態效果比較",
+  "motionHint": "在同一筆轉帳中比較動態效果。",
+  "motionOff": "關閉動效",
+  "motionOn": "SDS 動效",
+  "motionReduced": "已開啟減少動態效果。",
+  "motionExpand": "展開詳細資料",
+  "motionOverlay": "簽核詳細資料",
+  "motionOverlayRule": "立即顯示原始資料，無須等待動畫結束即可操作。",
+  "motionExpandRule": "在按鈕下方展開，保持鍵盤焦點。",
+  "motionStatusRule": "僅在伺服器確認後顯示成功，不可根據等候時間推測結果。"
 }

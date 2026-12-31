@@ -1,4 +1,80 @@
 /*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+/* motion.tokens.json start */
+:where([data-sds-interactive], [data-sds-transition]) {
+  --sds-motion-duration-press: 88ms;
+  --sds-motion-duration-brief: 120ms;
+  --sds-motion-duration-quick: 160ms;
+  --sds-motion-duration-disclose: 184ms;
+  --sds-motion-duration-focus: 244ms;
+  --sds-motion-duration-settle: 280ms;
+  --sds-motion-easing-respond: cubic-bezier(0.18,0.76,0.3,1);
+  --sds-motion-easing-arrive: cubic-bezier(0.2,0.81,0.24,1);
+  --sds-motion-easing-leave: cubic-bezier(0.4,0,0.9,0.58);
+  --sds-motion-easing-settle: cubic-bezier(0.22,0.8,0.25,1);
+  --sds-motion-easing-select: cubic-bezier(0.21,0.82,0.25,1);
+  --sds-motion-distance-small: 4px;
+  --sds-motion-distance-near: 8px;
+  --sds-motion-distance-legacy: 12px;
+  --sds-motion-opacity-quiet: 0.84;
+  --sds-motion-opacity-readable: 0.96;
+  --sds-motion-opacity-full: 1;
+  --sds-motion-scale-press: 0.976;
+  --sds-motion-scale-crest: 1.009;
+  --sds-motion-scale-icon: 0.91;
+  --sds-motion-scale-icon-crest: 1.035;
+  --sds-motion-scale-safe: 0.992;
+  --sds-motion-scale-confirm: 0.9;
+  --sds-motion-scale-ring: 1.038;
+  --sds-motion-enter-duration: var(--sds-motion-duration-quick);
+  --sds-motion-enter-easing: var(--sds-motion-easing-arrive);
+  --sds-motion-enter-distance: var(--sds-motion-distance-small);
+  --sds-motion-enter-opacity: var(--sds-motion-opacity-quiet);
+  --sds-motion-exit-duration: var(--sds-motion-duration-brief);
+  --sds-motion-exit-easing: var(--sds-motion-easing-leave);
+  --sds-motion-exit-opacity: var(--sds-motion-opacity-quiet);
+  --sds-motion-overlay-duration: var(--sds-motion-duration-focus);
+  --sds-motion-overlay-easing: var(--sds-motion-easing-arrive);
+  --sds-motion-overlay-distance: var(--sds-motion-distance-near);
+  --sds-motion-overlay-opacity: var(--sds-motion-opacity-readable);
+  --sds-motion-press-duration: var(--sds-motion-duration-press);
+  --sds-motion-press-easing: var(--sds-motion-easing-respond);
+  --sds-motion-press-scale: var(--sds-motion-scale-press);
+  --sds-motion-press-crest: var(--sds-motion-scale-crest);
+  --sds-motion-icon-duration: var(--sds-motion-duration-press);
+  --sds-motion-icon-easing: var(--sds-motion-easing-respond);
+  --sds-motion-icon-scale: var(--sds-motion-scale-icon);
+  --sds-motion-icon-crest: var(--sds-motion-scale-icon-crest);
+  --sds-motion-quiet-duration: var(--sds-motion-duration-press);
+  --sds-motion-quiet-easing: var(--sds-motion-easing-respond);
+  --sds-motion-quiet-scale: var(--sds-motion-scale-safe);
+  --sds-motion-release-duration: var(--sds-motion-duration-settle);
+  --sds-motion-release-easing: var(--sds-motion-easing-settle);
+  --sds-motion-selection-duration: var(--sds-motion-duration-settle);
+  --sds-motion-selection-easing: var(--sds-motion-easing-select);
+  --sds-motion-expand-duration: var(--sds-motion-duration-disclose);
+  --sds-motion-expand-easing: var(--sds-motion-easing-arrive);
+  --sds-motion-expand-distance: var(--sds-motion-distance-small);
+  --sds-motion-expand-opacity: var(--sds-motion-opacity-quiet);
+  --sds-motion-collapse-duration: var(--sds-motion-duration-brief);
+  --sds-motion-collapse-easing: var(--sds-motion-easing-leave);
+  --sds-motion-feedback-duration: var(--sds-motion-duration-quick);
+  --sds-motion-feedback-easing: var(--sds-motion-easing-arrive);
+  --sds-motion-status-duration: var(--sds-motion-duration-quick);
+  --sds-motion-status-easing: var(--sds-motion-easing-arrive);
+  --sds-motion-status-opacity: var(--sds-motion-opacity-quiet);
+  --sds-motion-confirmed-duration: var(--sds-motion-duration-settle);
+  --sds-motion-confirmed-easing: var(--sds-motion-easing-settle);
+  --sds-motion-confirmed-opacity: var(--sds-motion-opacity-full);
+  --sds-motion-confirmed-scale: var(--sds-motion-scale-confirm);
+  --sds-motion-confirmed-crest: var(--sds-motion-scale-ring);
+  --sds-motion-loading-duration: var(--sds-motion-duration-quick);
+  --sds-motion-loading-easing: var(--sds-motion-easing-arrive);
+  --sds-motion-loading-opacity: var(--sds-motion-opacity-quiet);
+  --sds-motion-sheet-duration: var(--sds-motion-duration-settle);
+  --sds-motion-sheet-easing: var(--sds-motion-easing-arrive);
+  --sds-motion-sheet-distance: var(--sds-motion-distance-legacy);
+}
+/* motion.tokens.json end */
 [data-sds-interactive] :where(button, select, .sds-switch) {
   -webkit-tap-highlight-color: transparent;
 }
@@ -10,17 +86,17 @@
 }
 :where(button[data-sds-press]) { position: relative; }
 button[data-sds-press] {
-  --sds-depth: .976;
-  --sds-crest: 1.009;
+  --sds-depth: var(--sds-motion-press-scale);
+  --sds-crest: var(--sds-motion-press-crest);
   --sds-glint: color-mix(in srgb, var(--paper, Canvas) 27%, transparent);
   --sds-shade: color-mix(in srgb, var(--ink, CanvasText) 8%, transparent);
 }
 button[data-sds-response="icon"] {
-  --sds-depth: .91;
-  --sds-crest: 1.035;
+  --sds-depth: var(--sds-motion-icon-scale);
+  --sds-crest: var(--sds-motion-icon-crest);
 }
 button[data-sds-response="quiet"], [data-sds-motion="quiet"] button[data-sds-press] {
-  --sds-depth: .992;
+  --sds-depth: var(--sds-motion-quiet-scale);
   --sds-crest: 1;
   --sds-glint: transparent;
 }
@@ -95,46 +171,88 @@ button[data-sds-press="release"]:not([data-sds-response="flat"])::after { opacit
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
   [data-sds-interactive] :is(.sds,.ods) button[data-sds-press]:enabled:active { transform: none; }
   button[data-sds-press="down"]:enabled:not([aria-disabled="true"],[data-sds-response="flat"],[data-sds-response="switch"]) {
-    animation: sds-fluid-press var(--sds-press-time,88ms) cubic-bezier(.18,.76,.3,1) both;
+    animation: sds-fluid-press var(--sds-press-time,var(--sds-motion-press-duration)) var(--sds-motion-press-easing) both;
   }
   /* Counter-scale only the hit layer so a near-edge press stays on the button. */
   button[data-sds-press="down"]:enabled:not([data-sds-response="flat"],[data-sds-response="switch"])::after {
     pointer-events: auto;
-    animation: sds-fluid-hit var(--sds-press-time,88ms) cubic-bezier(.18,.76,.3,1) both;
+    animation: sds-fluid-hit var(--sds-press-time,var(--sds-motion-press-duration)) var(--sds-motion-press-easing) both;
   }
   button[data-sds-press="release"]:enabled:not([aria-disabled="true"],[data-sds-response="flat"],[data-sds-response="switch"]) {
-    animation: sds-fluid-return var(--motion-confirm,280ms) cubic-bezier(.22,.8,.25,1) both;
+    animation: sds-fluid-return var(--motion-confirm,var(--sds-motion-release-duration)) var(--sds-motion-release-easing) both;
   }
   button[data-sds-press="release"]:enabled:not([data-sds-response="flat"],[data-sds-response="switch"])::after {
-    animation: sds-fluid-light var(--motion-feedback,160ms) ease-out both;
+    animation: sds-fluid-light var(--motion-feedback,var(--sds-motion-feedback-duration)) ease-out both;
   }
   [data-sds-motion="quiet"] button[data-sds-press="release"]:enabled {
-    animation-duration: var(--motion-feedback,160ms);
+    animation-duration: var(--motion-feedback,var(--sds-motion-feedback-duration));
   }
   :where([data-sds-interactive]) :not([data-sds-motion="off"] *):is(input.sds-switch,button.sds-switch > [data-sds-track]) {
-    transition: background-color var(--motion-feedback,160ms) ease-out;
+    transition: background-color var(--motion-feedback,var(--sds-motion-feedback-duration)) ease-out;
   }
   :where([data-sds-interactive]) :not([data-sds-motion="off"] *):is(input.sds-switch,button.sds-switch > [data-sds-track])::before {
-    transition: translate var(--motion-confirm,280ms) var(--sds-settle,cubic-bezier(.24,.85,.25,1.19)),
-      scale var(--motion-feedback,160ms) ease-out;
+    transition: translate var(--motion-confirm,var(--sds-motion-release-duration)) var(--sds-settle,cubic-bezier(.24,.85,.25,1.19)),
+      scale var(--motion-feedback,var(--sds-motion-feedback-duration)) ease-out;
   }
   :is(input.sds-switch[data-sds-press="down"],button.sds-switch[data-sds-press="down"] > [data-sds-track])::before {
     scale: 1.2 .92;
   }
   [data-sds-motion="quiet"] { --sds-settle: ease-out; }
   [data-sds-interactive] [data-sds-rail]::after {
-    transition: inset-inline-start var(--motion-confirm,280ms) cubic-bezier(.21,.82,.25,1);
+    transition: inset-inline-start var(--motion-confirm,var(--sds-motion-release-duration)) var(--sds-motion-selection-easing);
   }
   [data-sds-interactive] [data-sds-ink]:not([data-sds-motion="off"] *) {
-    transition: clip-path var(--motion-confirm,280ms) var(--sds-settle,cubic-bezier(.24,.85,.25,1.19));
+    transition: clip-path var(--motion-confirm,var(--sds-motion-release-duration)) var(--sds-settle,cubic-bezier(.24,.85,.25,1.19));
   }
   [data-sds-interactive] [data-sds-pop][aria-pressed="true"][data-sds-press="release"] > svg {
-    animation: sds-pop var(--motion-confirm,280ms) ease-out;
+    animation: sds-pop var(--motion-confirm,var(--sds-motion-release-duration)) ease-out;
   }
   [data-sds-interactive] dialog[data-sds-sheet][open]:not([data-sds-motion="off"] *) {
-    animation: sds-sheet-arrive var(--motion-confirm,280ms) var(--sds-settle,cubic-bezier(.24,.85,.25,1.12));
+    animation: sds-sheet-arrive var(--motion-confirm,var(--sds-motion-release-duration)) var(--sds-settle,cubic-bezier(.24,.85,.25,1.12));
   }
-  @keyframes sds-sheet-arrive { from { translate: 0 12px; } }
+  /* New transitions are opt-in. Text, controls and geometry stay in place. */
+  dialog[open][data-sds-transition="overlay"],
+  [data-sds-interactive] dialog[data-sds-sheet][open][data-sds-transition="overlay"] {
+    --sds-sheet-travel: var(--sds-motion-overlay-distance);
+    animation: sds-sheet-arrive var(--sds-motion-overlay-duration) var(--sds-motion-overlay-easing);
+  }
+  [data-sds-transition="expand"] {
+    animation: sds-expand var(--sds-motion-expand-duration) var(--sds-motion-expand-easing);
+  }
+  details:not([open]) > [data-sds-transition="expand"] { animation: none; }
+  [data-sds-transition="status"] {
+    animation-duration: var(--sds-motion-status-duration);
+    animation-timing-function: var(--sds-motion-status-easing);
+  }
+  [data-sds-transition="status"][data-sds-state="pending"] { animation-name: sds-pending; }
+  [data-sds-transition="status"][data-sds-state="unknown"] { animation-name: sds-unknown; }
+  [data-sds-transition="status"][data-sds-state="denied"] { animation-name: sds-denied; }
+  [data-sds-transition="status"][data-sds-state="confirmed"] {
+    animation: sds-confirmed var(--sds-motion-confirmed-duration) var(--sds-motion-confirmed-easing);
+  }
+  [data-sds-transition="loading"] {
+    animation: sds-loading var(--sds-motion-loading-duration) var(--sds-motion-loading-easing);
+  }
+  [data-sds-transition]:is([data-sds-motion="off"],[data-sds-motion="off"] *) {
+    animation: none !important;
+  }
+  @keyframes sds-sheet-arrive {
+    from { translate: 0 var(--sds-sheet-travel, var(--sds-motion-sheet-distance)); }
+    to { translate: 0 0; }
+  }
+  @keyframes sds-expand {
+    from { translate: 0 calc(-1 * var(--sds-motion-expand-distance)); opacity: var(--sds-motion-expand-opacity); }
+    to { translate: 0 0; opacity: 1; }
+  }
+  @keyframes sds-pending { from { opacity: var(--sds-motion-status-opacity); } }
+  @keyframes sds-unknown { from { opacity: var(--sds-motion-status-opacity); } }
+  @keyframes sds-denied { from { opacity: var(--sds-motion-status-opacity); } }
+  @keyframes sds-loading { from { opacity: var(--sds-motion-loading-opacity); } }
+  @keyframes sds-confirmed {
+    from { scale: var(--sds-motion-confirmed-scale); }
+    64% { scale: var(--sds-motion-confirmed-crest); }
+    to { scale: 1; }
+  }
   @keyframes sds-pop { 0% { scale: .78; } 50% { scale: 1.16; rotate: 7deg; } }
   @keyframes sds-fluid-press { from { scale: 1; } to { scale: var(--sds-depth); } }
   @keyframes sds-fluid-hit { from { scale: 1; } to { scale: calc(1 / var(--sds-depth)); } }

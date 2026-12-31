@@ -37,3 +37,21 @@ Import `@seallar/design-system/kit/controls.css` after your base styles. Add `da
 | Focal amounts | --sds-weight-amount | 750 |
 
 Use a native button with `data-sds-button` set to `primary`, `secondary`, `quiet`, `danger` or `dangerQuiet`. The host supplies type, accessible name, disabled state and callbacks. Use `data-sds-amount` on the host's formatted amount. Keep body text out of fixed-width runs reserved for addresses and identifiers.
+
+## Financial transitions · 0.6 candidate
+
+Open the local gallery at `#motion`. Select the same sample with transitions off and on. Expand details, close the dialog with Escape and switch outcomes. The sample never signs or submits.
+
+[Motion source](../tokens/motion.tokens.json) is the single DTCG profile. Use `npm run sync:motion` after editing it. The generated properties ship inside the existing `kit/motion.css`. The two historical per-theme durations stay synchronized for compatibility. No additional runtime or global import is required. The [machine-readable contract](motion.contract.json) lists roles, host responsibilities and forbidden inferences. Brand inputs are limited to the existing palette, typography and logo contract.
+
+| Intent | Host behavior | Semantic tokens |
+| --- | --- | --- |
+| Open approval | Set `data-sds-transition="overlay"` on the actual dialog. All details and close actions are available from the first frame. | overlay |
+| Reveal details | Set `data-sds-transition="expand"` on the newly disclosed block. Preserve the summary focus and scroll position. | expand |
+| State change | Apply `data-sds-transition="status"` and `data-sds-state` to the decorative glyph. Keep localized text in the existing live region. | pending, unknown and denied use status. Only confirmed uses confirmed. |
+| Wait | The optional loading transition runs once. Describe progress with text and expose busy state. | loading |
+| Dismiss or hide | Release focus and unmount immediately. Exit and collapse are reserved for decorative layers only. | exit, collapse |
+
+Never animate the amount, address or action into a different value. A signature, a request, an included transaction, an unknown result and a refusal cannot trigger the confirmation cue. The transaction owner alone supplies finality. Do not change a label, enable a button or start an API request in an animation callback.
+
+Use only opacity, scale and translation for these effects. Avoid perpetual motion, layout animation, perspective, elastic masks and scroll hijacking. Do not move text in response to an outcome. Test long translations, 320px, 200% text, keyboard, touch, reduced motion and forced colors. Disable the transition family with an ancestor `data-sds-motion="off"`. The UI keeps the same text, actions and native focus when motion is off. No tenant timing or untrusted keyframes.

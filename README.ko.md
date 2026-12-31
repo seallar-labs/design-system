@@ -1,6 +1,6 @@
 # Seallar Design System
 
-**0.6.0-rc.1 · 로컬 검토용**　[금액](kit/amount.md), [주소와 복사 피드백](kit/identity.md), [공통 헤더](kit/navigation.md)를 함께 확인하세요. 아래 공개 링크는 정식 0.5.0 기준입니다.
+**0.6.0-rc.2 · 로컬 검토용**　[모션과 상태 전환](kit/motion.md), [금액](kit/amount.md), [주소와 복사 피드백](kit/identity.md), [공통 헤더](kit/navigation.md)를 함께 확인하세요. 아래 공개 링크는 정식 0.5.0 기준입니다.
 
 [주소·자산 표시](https://github.com/seallar-labs/design-system/blob/v0.5.0/kit/identity.md) · [공통 입력과 시트](https://github.com/seallar-labs/design-system/blob/v0.5.0/kit/controls.md) · [터치·모션](https://github.com/seallar-labs/design-system/blob/v0.5.0/kit/motion.md)
 

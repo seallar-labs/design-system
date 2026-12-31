@@ -233,5 +233,15 @@
   "navCounts": "Notifications and inbox",
   "navSample": "Sample data",
   "navSize": "Text size",
-  "navPage": "Current page"
+  "navPage": "Current page",
+  "motion": "Motion comparison",
+  "motionHint": "Compare transitions on the same transfer.",
+  "motionOff": "No motion",
+  "motionOn": "SDS motion",
+  "motionReduced": "Reduced motion is enabled.",
+  "motionExpand": "Reveal details",
+  "motionOverlay": "Approval details",
+  "motionOverlayRule": "Show the original data immediately. Never delay controls until motion ends.",
+  "motionExpandRule": "Expand below the trigger. Keep keyboard focus in place.",
+  "motionStatusRule": "Show success only after server confirmation. Never infer it from elapsed time."
 }

@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "source": "tokens/motion.tokens.json",
+  "mode": "host-controlled",
+  "rules": {
+    "reduced": "no transition, identical state and actions",
+    "scope": "Never delay input, move focus, schedule submission or edit financial data.",
+    "tenant": "No customer-supplied CSS, timings or keyframes.",
+    "truth": "Bind to the displayed domain state. Never infer a payment result from clicks, elapsed time or a matching reference."
+  },
+  "patterns": {
+    "overlay": {
+      "target": "dialog[open][data-sds-transition=\"overlay\"]",
+      "on": "trusted dialog open",
+      "tokens": "semantic.overlay",
+      "avoid": "No opacity veil over the amount. Dismiss immediately."
+    },
+    "expand": {
+      "target": "[data-sds-transition=\"expand\"]",
+      "on": "new content or opened details",
+      "tokens": "semantic.expand",
+      "avoid": "No height tween or deferred collapse."
+    },
+    "status": {
+      "target": "[data-sds-transition=\"status\"][data-sds-state]",
+      "on": "decorative glyph next to live, visible text",
+      "states": {
+        "pending": "review or not final",
+        "unknown": "unverified result",
+        "denied": "declined or blocked",
+        "confirmed": "verified final settlement only"
+      },
+      "tokens": [
+        "semantic.status",
+        "semantic.confirmed"
+      ],
+      "avoid": "Never animate a CTA or imply confirmation from inclusion or a signature."
+    },
+    "press": {
+      "target": "[data-sds-interactive] button",
+      "on": "mountMotion handles input",
+      "tokens": [
+        "semantic.press",
+        "semantic.release",
+        "semantic.selection"
+      ],
+      "avoid": "No success semantics, bounce or delay on irreversible actions."
+    },
+    "loading": {
+      "target": "[data-sds-transition=\"loading\"]",
+      "on": "show an existing loading indicator once",
+      "tokens": "semantic.loading",
+      "avoid": "No simulated progress or continuous loop."
+    }
+  }
+}

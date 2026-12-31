@@ -233,5 +233,15 @@
   "navCounts": "通知と承認箱の件数",
   "navSample": "サンプルデータ",
   "navSize": "文字サイズ",
-  "navPage": "現在の画面"
+  "navPage": "現在の画面",
+  "motion": "モーション比較",
+  "motionHint": "同じ送金で動きの有無を比較します。",
+  "motionOff": "動きなし",
+  "motionOn": "SDS の動き",
+  "motionReduced": "視差効果を減らす設定が有効です。",
+  "motionExpand": "詳細を展開",
+  "motionOverlay": "承認の詳細",
+  "motionOverlayRule": "元の情報をすぐに表示し、動きの終了まで操作を待たせません。",
+  "motionExpandRule": "ボタンの下に展開し、フォーカスは移動しません。",
+  "motionStatusRule": "サーバーで確定した場合のみ完了を示します。経過時間から結果を推測しません。"
 }

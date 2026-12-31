@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "release": "0.6.0-rc.1",
+  "release": "0.6.0-rc.2",
   "name": "Seallar Design System",
   "packageName": "@seallar/design-system",
   "product": "OnSeallar",
@@ -66,7 +66,9 @@
     "motion": {
       "module": "kit/motion.mjs",
       "types": "kit/motion.d.mts",
-      "css": "kit/motion.css"
+      "css": "kit/motion.css",
+      "tokens": "tokens/motion.tokens.json",
+      "contract": "kit/motion.contract.json"
     },
     "navigation": {
       "module": "kit/navigation.mjs",

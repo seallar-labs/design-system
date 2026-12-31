@@ -233,5 +233,15 @@
   "navCounts": "알림과 결재함 개수",
   "navSample": "가상 데이터",
   "navSize": "글자 크기",
-  "navPage": "현재 화면"
+  "navPage": "현재 화면",
+  "motion": "모션 비교",
+  "motionHint": "같은 송금에서 전환을 켜고 꺼 보세요.",
+  "motionOff": "전환 없음",
+  "motionOn": "SDS 적용",
+  "motionReduced": "동작 줄이기 설정이 켜져 있어요.",
+  "motionExpand": "상세 펼치기",
+  "motionOverlay": "승인 상세",
+  "motionOverlayRule": "원문은 즉시 보여 주세요. 애니메이션이 끝날 때까지 조작을 막지 마세요.",
+  "motionExpandRule": "누른 항목 아래에서만 펼쳐요. 초점을 옮기지 마세요.",
+  "motionStatusRule": "서버에서 확정한 경우에만 완료를 표시해요. 기다린 시간으로 결과를 추정하지 마세요."
 }
