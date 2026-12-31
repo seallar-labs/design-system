@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "release": "0.2.0",
+  "release": "0.3.0",
   "name": "Seallar Design System",
   "packageName": "@seallar/design-system",
   "product": "OnSeallar",
@@ -58,6 +58,7 @@
   },
   "kit": {
     "module": "kit/preview.mjs",
+    "composition": "kit/composition.css",
     "navigation": {
       "module": "kit/navigation.mjs",
       "types": "kit/navigation.d.mts",

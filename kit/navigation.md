@@ -1,6 +1,6 @@
 # Bottom tabs and count badges
 
-Local candidate based on OnSeallar UI 0d1d653. See LICENSE and NOTICES.txt. Load one SDS palette on the document or a scoped ancestor, then load `@seallar/design-system/kit/navigation.css`. The optional module has no runtime dependencies. The gallery is available at `dist/index.html#navigation` after running `node scripts/build-site.mjs` in the source tree.
+Available since SDS 0.3.0. See LICENSE and NOTICES.txt. Load one SDS palette on the document or a scoped ancestor, then load `@seallar/design-system/kit/navigation.css`. The optional module has no runtime dependencies. The gallery is available at `dist/index.html#navigation` after running `node scripts/build-site.mjs` in the source tree.
 
 ```html
 <nav class="sds-bottom-tabs" aria-label="Main" data-layout="auto">

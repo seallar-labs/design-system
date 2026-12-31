@@ -1,6 +1,6 @@
 # SDS 배지 비교
 
-SDS 0.2.0에서 `node scripts/build-site.mjs`를 실행한 뒤 `dist/index.html#badges`를 연다. 릴리스의 미리보기 ZIP에서도 압축을 풀고 `index.html`의 컴포넌트 화면에서 배지 비교로 이동할 수 있다.
+SDS 0.3.0에서 `node scripts/build-site.mjs`를 실행한 뒤 `dist/index.html#badges`를 연다. 릴리스의 미리보기 ZIP에서도 압축을 풀고 `index.html`의 컴포넌트 화면에서 배지 비교로 이동할 수 있다.
 
 [390px 라이트](./badges-light-ko.png) · [390px 다크](./badges-dark-ko.png)
 
