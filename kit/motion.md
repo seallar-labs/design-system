@@ -47,7 +47,7 @@ Import `@seallar/design-system/kit/controls.css` after your base styles. Add `da
 
 Use a native button with `data-sds-button` set to `primary`, `secondary`, `quiet`, `danger` or `dangerQuiet`. The host supplies type, accessible name, disabled state and callbacks. Use `data-sds-amount` on the host's formatted amount. Keep body text out of fixed-width runs reserved for addresses and identifiers.
 
-## Financial transitions · 0.6 candidate
+## Financial transitions
 
 Open the local gallery at `#motion`. Select the same sample with transitions off and on. Expand details, close the dialog with Escape and switch outcomes. The sample never signs or submits.
 
