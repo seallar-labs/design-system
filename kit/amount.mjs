@@ -11,7 +11,7 @@ export function createAmount(h) {
         // Never de-emphasize the only significant digits in a sub-unit amount.
         "data-sds-fraction": /[1-9]/.test(whole) ? "secondary" : "primary",
       }, value.slice(at)) : null);
-    return h("bdi", { dir: "ltr", "data-sds-amount": "", className },
+    return h("bdi", { dir: "ltr", "data-sds-amount": "", "data-sds-financial-value": "amount", className },
       number, unit ? " " : null, unit ? h("span", { "data-sds-unit": "", className: unitClassName }, unit) : null);
   };
 }

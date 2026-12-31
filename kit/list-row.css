@@ -1,0 +1,71 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+[data-sds-list-row] {
+  position: relative;
+  isolation: isolate;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-sds-row-actions] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  min-inline-size: 0;
+}
+button[data-sds-row-action] {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  border: 0;
+  border-radius: var(--radius, var(--omw-ui-radius-control));
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-weight: var(--sds-weight-action);
+  line-height: var(--sds-line-action);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+button[data-sds-row-action="primary"] {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sds-gap-tight);
+  text-align: start;
+  color: var(--link);
+}
+[data-sds-row-action="primary"] > svg { flex: none; }
+[data-sds-row-action="primary"]:dir(rtl) > svg { transform: scaleX(-1); }
+button[data-sds-row-action="primary"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--omw-ui-radius-card, var(--radius));
+}
+/* A filter establishes a containing block and would collapse the expanded
+   hit area on pointerdown. Tint the full target through the same controller. */
+button[data-sds-row-action="primary"][data-sds-press="down"][data-sds-response="flat"] {
+  filter: none;
+}
+button[data-sds-row-action="secondary"] {
+  position: relative;
+  z-index: 1;
+  color: var(--sub);
+  font-weight: var(--sds-weight-label);
+  text-align: end;
+}
+button[data-sds-row-action]:disabled { color: var(--sub); cursor: not-allowed; }
+@media (hover: hover) {
+  button[data-sds-row-action="primary"]:enabled:hover::after {
+    background: color-mix(in srgb, var(--link) 6%, transparent);
+  }
+  button[data-sds-row-action="secondary"]:enabled:hover { color: var(--link); background: var(--muted); }
+}
+button[data-sds-row-action="primary"][data-sds-press="down"]:enabled::after {
+  background: color-mix(in srgb, var(--link) 10%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-sds-interactive] button[data-sds-row-action="primary"]::after {
+    transition: background-color var(--sds-motion-press-duration) var(--sds-motion-press-easing);
+  }
+}

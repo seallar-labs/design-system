@@ -1,0 +1,28 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+[data-sds-financial-pair] {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  max-inline-size: 100%;
+  gap: var(--sds-gap-tight) var(--space-2);
+}
+[data-sds-financial-value],
+[data-sds-financial-network] {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  unicode-bidi: isolate;
+}
+[data-sds-financial-value="atomic"] {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: var(--sds-weight-medium);
+  letter-spacing: normal;
+}
+[data-sds-financial-network],
+[data-sds-financial-value="unavailable"] {
+  color: var(--sub);
+  font-weight: var(--sds-weight-label);
+}
+[data-sds-financial-network] {
+  font-size: var(--sds-size-note);
+  line-height: var(--sds-line-label);
+}

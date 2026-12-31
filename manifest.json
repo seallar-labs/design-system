@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "release": "0.6.0",
+  "release": "0.7.0-rc.1",
   "name": "Seallar Design System",
   "packageName": "@seallar/design-system",
   "product": "OnSeallar",
@@ -59,6 +59,24 @@
   "kit": {
     "module": "kit/preview.mjs",
     "composition": "kit/composition.css",
+    "patterns": {
+      "module": "kit/patterns.mjs",
+      "types": "kit/patterns.d.mts",
+      "css": "kit/patterns.css",
+      "guide": "kit/patterns.md"
+    },
+    "listRow": {
+      "module": "kit/list-row.mjs",
+      "types": "kit/list-row.d.mts",
+      "css": "kit/list-row.css",
+      "guide": "kit/list-row.md"
+    },
+    "financialValue": {
+      "module": "kit/financial-value.mjs",
+      "types": "kit/financial-value.d.mts",
+      "css": "kit/financial-value.css",
+      "guide": "kit/financial-value.md"
+    },
     "amount": {
       "module": "kit/amount.mjs",
       "types": "kit/amount.d.mts",

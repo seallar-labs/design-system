@@ -1,5 +1,7 @@
 # Seallar Design System
 
+Local 0.7.0-rc.1 candidate · [Disclosure, Notice, StateBlock](kit/patterns.md) · [ListRow](kit/list-row.md) · [FinancialValue](kit/financial-value.md)
+
 **SDS 0.6.0** · [Exact amounts](https://github.com/seallar-labs/design-system/blob/v0.6.0/kit/amount.md) · [Workspace header](https://github.com/seallar-labs/design-system/blob/v0.6.0/kit/navigation.md)
 
 [Address and asset identity](https://github.com/seallar-labs/design-system/blob/v0.6.0/kit/identity.md) · [Shared controls](https://github.com/seallar-labs/design-system/blob/v0.6.0/kit/controls.md) · [Touch and motion](https://github.com/seallar-labs/design-system/blob/v0.6.0/kit/motion.md)

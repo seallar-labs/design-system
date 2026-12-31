@@ -1,0 +1,125 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+/* Native details retains the summary hit target even in a multi-line grid. */
+:where([data-sds-disclosure]) > summary {
+  display: block;
+  align-content: center;
+  box-sizing: border-box;
+  min-block-size: max(44px, var(--omw-ui-control-height, 44px));
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  list-style: none;
+}
+[data-sds-disclosure] > summary::-webkit-details-marker { display: none; }
+details[data-sds-disclosure="chevron"] > summary {
+  position: relative;
+  padding-inline-end: var(--space-6);
+}
+[data-sds-disclosure="chevron"] > summary::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: var(--space-2);
+  inset-block-start: 50%;
+  box-sizing: border-box;
+  inline-size: var(--space-2);
+  block-size: var(--space-2);
+  border: solid currentColor;
+  border-width: 0 1.75px 1.75px 0;
+  transform: translateY(-72%) rotate(45deg);
+  pointer-events: none;
+}
+[data-sds-disclosure="chevron"][open] > summary::after {
+  transform: translateY(-28%) rotate(225deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-sds-disclosure="chevron"] > summary::after {
+    transition: transform var(--sds-motion-expand-duration, var(--motion-feedback)) var(--sds-motion-expand-easing, ease-out);
+  }
+}
+
+/* Preserve contrast for long explanations. Apply the semantic accent to the mark. */
+.sds-notice[data-sds-notice] {
+  --notice-mark: var(--info, var(--link));
+  --notice-surface: var(--info-bg, var(--soft));
+  color: var(--ink);
+  font-size: var(--sds-size-body);
+  line-height: var(--sds-line-body);
+  border: 0;
+}
+.sds-notice[data-tone="neutral"] { --notice-mark: var(--sub); --notice-surface: var(--surface-2); }
+.sds-notice[data-tone="pending"] { --notice-mark: var(--pending, var(--link)); --notice-surface: var(--pending-bg, var(--soft)); }
+.sds-notice[data-tone="success"] { --notice-mark: var(--positive); --notice-surface: var(--positive-bg); }
+.sds-notice[data-tone="warning"] { --notice-mark: var(--warning); --notice-surface: var(--warning-bg); }
+.sds-notice[data-tone="danger"] { --notice-mark: var(--negative); --notice-surface: var(--negative-bg); }
+.sds-notice[data-sds-notice] > svg { color: var(--notice-mark); }
+.sds-notice[data-sds-notice="soft"] {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--notice-surface);
+}
+.sds-notice[data-sds-notice] > div { flex: 1 1 auto; }
+.sds-notice[data-sds-notice] > div > p { color: inherit; }
+
+/* Status and action are siblings. Never announce the retry button as an alert. */
+div[data-sds-state-block] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-3);
+  min-inline-size: 0;
+  padding: var(--space-6) var(--space-3);
+  color: var(--ink);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+[data-sds-state-mark] {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 50%;
+  background: var(--muted);
+  color: var(--sub);
+}
+[data-sds-state-block="error"] > [data-sds-state-mark] {
+  color: var(--negative);
+  background: var(--negative-bg);
+}
+[data-sds-state-block="loading"] > [data-sds-state-mark] {
+  color: var(--link);
+  background: var(--soft);
+}
+[data-sds-state-mark] > svg { width: var(--space-6); height: var(--space-6); }
+[data-sds-state-block] > [data-sds-state-copy] {
+  max-inline-size: 34ch;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  text-wrap: pretty;
+  word-break: keep-all;
+  font-size: var(--sds-size-reading);
+  line-height: var(--sds-line-reading);
+  font-weight: var(--sds-weight-medium);
+}
+[data-sds-state-action] { min-inline-size: 0; max-inline-size: 100%; }
+[data-sds-state-action] > button[data-sds-button] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sds-gap-inline);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius);
+  white-space: normal;
+  max-inline-size: 100%;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+[data-sds-state-action] > button[data-sds-button="quiet"] {
+  font-size: var(--sds-size-body);
+  font-weight: var(--sds-weight-action);
+  background: var(--soft);
+  color: var(--link);
+}
+[data-sds-state-action] > button > svg { flex: none; }
