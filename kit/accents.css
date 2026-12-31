@@ -1,0 +1,92 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+[data-sds-number] {
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+  direction: ltr;
+}
+[data-sds-number] > [data-sds-digit] { display: inline-block; }
+[data-sds-burst], [data-sds-dissolve] { position: relative; }
+[data-sds-spray] {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+  border-radius: inherit;
+  color: var(--link);
+}
+[data-sds-spray] > i {
+  position: absolute;
+  inset-block-start: 50%;
+  opacity: 0;
+  width: 4px;
+  height: 7px;
+  border-radius: 1px;
+  background: currentColor;
+}
+[data-sds-spray="burst"] > i {
+  inset-inline-start: 50%;
+  --flight: var(--sds-motion-burst-distance);
+  --x: calc(var(--flight) * var(--sx));
+  --peak: calc(var(--flight) * (-.54 - .45 * var(--sy)));
+  --floor: var(--flight);
+}
+[data-sds-spray="burst"] > [data-sds-land] { --floor: -28px; }
+[data-sds-spray="burst"] > i:nth-child(3n) { color: var(--pending, var(--link)); width: 3px; }
+[data-sds-spray="burst"] > i:nth-child(3n + 1) { transform: skew(12deg); color: var(--positive, var(--link)); }
+[data-sds-spray="burst"] > i:nth-child(5n) { color: var(--warning, var(--link)); }
+[data-sds-spray="burst"] > i:nth-child(even) { height: 4px; border-radius: 50%; }
+[data-sds-spray="dissolve"] {
+  inset-inline: var(--sds-dust-start, .75em) 46px;
+  max-width: 6em;
+  color: var(--sub);
+}
+[data-sds-spray="dissolve"] > i {
+  --drift: var(--sds-motion-dissolve-distance);
+  --y: calc((var(--sy) - .5) * 1em);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-sds-playing="number"] > [data-sds-digit] {
+    animation: sds-number var(--sds-motion-number-duration) var(--sds-motion-number-easing) both;
+  }
+  [data-sds-spray="burst"] > i {
+    animation: sds-burst var(--sds-motion-burst-duration) var(--sds-motion-burst-easing) both;
+    animation-delay: calc(var(--sy) * var(--sds-motion-burst-duration) * .13);
+  }
+  [data-sds-spray="dissolve"] > i {
+    animation: sds-dissolve var(--sds-motion-dissolve-duration) var(--sds-motion-dissolve-easing) both;
+    animation-delay: calc((var(--sx) + 2.5) * var(--sds-motion-dissolve-duration) * .055);
+  }
+  @keyframes sds-number {
+    from { transform: perspective(5em) translateY(var(--sds-motion-number-distance)) rotateX(-58deg); filter: blur(var(--sds-motion-distance-haze)); opacity: .62; }
+    32% { transform: perspective(5em) translateY(calc(-.45 * var(--sds-motion-number-distance))) rotateX(22deg); filter: blur(calc(var(--sds-motion-distance-haze) / 2)); opacity: .87; }
+    to { transform: perspective(5em) translateY(0) rotateX(0); filter: blur(0); opacity: 1; }
+  }
+  @keyframes sds-burst {
+    0% { opacity: 0; translate: 0 0; rotate: 0deg; }
+    9% { opacity: 1; }
+    36% {
+      translate: calc(var(--x) * .65) var(--peak);
+      rotate: var(--spin);
+      animation-timing-function: ease-in;
+    }
+    79% { translate: var(--x) var(--floor); rotate: calc(var(--spin) * 2); }
+    87% { opacity: 1; }
+    to { opacity: 0; translate: var(--x) var(--floor); rotate: calc(var(--spin) * 2); }
+  }
+  @keyframes sds-dissolve {
+    from { opacity: 0; translate: 0 var(--y); scale: 1; }
+    18% { opacity: .9; }
+    to {
+      opacity: 0;
+      translate: calc(var(--drift) * var(--sx)) calc(var(--y) * 2 - var(--drift));
+      scale: .2;
+    }
+  }
+}
+[data-sds-motion="off"] :is([data-sds-spray] > i, [data-sds-playing] > [data-sds-digit]) {
+  animation: none;
+}

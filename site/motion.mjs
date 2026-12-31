@@ -1,4 +1,4 @@
-/* global badgeMark, mountMotion, mountMotionCard, mountFeedbackExample */
+/* global badgeMark, mountMotion, mountMotionCard, mountFeedbackExample, mountCollection */
 export function motionLab(ctx) {
   const { main, $, all, state, t, data, setTheme, tab, icon, escape: esc } = ctx;
   const lab = (state.motionLab ??= { mode: "on", outcome: "pending" });
@@ -30,6 +30,7 @@ export function motionLab(ctx) {
     <div class="lab-head"><div><h1>${t.motion}</h1><p>${t.motionHint}</p></div>
       ${ctx.modeTabs()}
     </div>
+    <button class="mx-link" type="button" aria-controls="mx-grid"></button>
     <div class="ml-grid">
       <div class="ml-preview">
         <div class="lab-switch" role="group" aria-label="${t.motion}">
@@ -71,7 +72,9 @@ export function motionLab(ctx) {
         ${patterns.map(([key, name, rule]) => `<section><h3>${name}</h3><p>${rule}</p><code>--sds-motion-${key}-duration</code>${key === "status" ? "<code>--sds-motion-confirmed-duration</code>" : ""}</section>`).join("")}
       </div>
     </div>
+    <div class="mx-collection"></div>
   </div>`;
+  const collection = $(".mx-collection");
   const stage = $(".ml-sample");
   const demo = $(".ml-demo");
   const sheet = $(".ml-sheet");
@@ -90,7 +93,7 @@ export function motionLab(ctx) {
     }
   }
   function compare() {
-    for (const host of [stage, demo, workbench]) {
+    for (const host of [stage, demo, workbench, collection]) {
       if (lab.mode === "off") host.dataset.sdsMotion = "off";
       else delete host.dataset.sdsMotion;
     }
@@ -104,7 +107,7 @@ export function motionLab(ctx) {
   }
   connect("[data-mode]", (option) => {
     state.mode = option.dataset.mode;
-    for (const host of [stage, demo, workbench]) setTheme(host, state.mode);
+    for (const host of [stage, demo, workbench, collection]) setTheme(host, state.mode);
   });
   connect("[data-compare-motion]", (option) => {
     lab.mode = option.dataset.compareMotion;
@@ -128,9 +131,11 @@ export function motionLab(ctx) {
   open.onclick = () => { sheet.showModal(); sheet.scrollTop = 0; };
   for (const button of all("button", sheet)) button.onclick = () => sheet.close();
   sheet.onclose = () => { if (open.isConnected) open.focus({ preventScroll: true }); };
-  for (const host of [stage, demo, workbench]) setTheme(host, state.mode);
+  for (const host of [stage, demo, workbench, collection]) setTheme(host, state.mode);
   compare();
   showState(false);
+  const releaseCollection = mountCollection(collection, $(".mx-link"), state.lang, t.replay);
+  const stopCollection = mountMotion(collection);
   const stop = mountMotion(stage);
   const stopWorkbench = mountMotion(workbench);
   const stopDemo = mountMotion(demo);
@@ -138,6 +143,8 @@ export function motionLab(ctx) {
   return () => {
     sheet.onclose = null;
     if (sheet.open) sheet.close();
+    releaseCollection();
+    stopCollection();
     releaseWorkbench();
     stopWorkbench();
     releaseCard();

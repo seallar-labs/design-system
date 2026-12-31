@@ -1,0 +1,50 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+/* Mount on an SDS surface. Expose the real text once, even when paused. */
+[data-sds-shimmer="surface"] {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  [data-sds-lines]:not([data-sds-motion="off"], [data-sds-motion="off"] *) > * {
+    animation: sds-line-rise var(--sds-motion-reveal-duration) var(--sds-motion-reveal-easing) backwards;
+  }
+  [data-sds-lines] > :nth-child(2) {
+    animation-delay: var(--sds-motion-duration-press);
+  }
+  @keyframes sds-line-rise {
+    from { translate: 0 var(--sds-motion-reveal-distance); opacity: 0; }
+    68% { opacity: 1; }
+    to { translate: 0 0; opacity: 1; }
+  }
+  /* Retain the higher-contrast base at both ends of each sweep. */
+  @supports (background-clip:text) {
+    [data-sds-shimmer="text"][aria-busy="true"]:not([data-sds-motion="off"], [data-sds-motion="off"] *) {
+      background: linear-gradient(112deg, var(--sub, CanvasText) 32%, var(--ink, CanvasText) 43%, var(--link, CanvasText) 50%, var(--ink, CanvasText) 57%, var(--sub, CanvasText) 68%) 100% 50% / 320% 100%;
+      background-clip: text;
+      color: transparent;
+      animation: sds-ink-sweep calc(3 * var(--sds-motion-shine-duration)) var(--sds-motion-shine-easing) infinite;
+    }
+  }
+  @keyframes sds-ink-sweep { to { background-position: 0% 50%; } }
+  [data-sds-shimmer="surface"][aria-busy="true"]:not([data-sds-motion="off"], [data-sds-motion="off"] *)::before {
+    content: "";
+    inset: -45%;
+    pointer-events: none;
+    position: absolute;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 28% 23% at 26% 21%, color-mix(in srgb, var(--fill) 50%, transparent), transparent),
+      radial-gradient(ellipse 24% 32% at 13% 36%, color-mix(in srgb, var(--link, CanvasText) 35%, transparent), transparent);
+    animation: sds-halo calc(4 * var(--sds-motion-halo-duration)) var(--sds-motion-halo-easing) infinite alternate;
+  }
+  @keyframes sds-halo {
+    from { transform: translate(-7%,2%) rotate(-18deg); }
+    43% { transform: translate(21%,-5%) rotate(48deg); }
+    to { transform: translate(-3%,-5%) rotate(175deg); }
+  }
+  [data-sds-shimmer][data-sds-paused="true"][aria-busy="true"],
+  [data-sds-shimmer][data-sds-paused="true"][aria-busy="true"]::before {
+    animation-play-state: paused;
+  }
+}

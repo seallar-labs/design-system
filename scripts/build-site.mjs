@@ -51,12 +51,19 @@ ${read("site/foundation.css")}
 ${read("site/patterns.css")}
 ${read("site/badges.css")}
 ${read("site/motion.css")}
-${read(kit.motion.exampleCSS)}`;
+${read(kit.motion.exampleCSS)}
+${Object.values(kit.motion.extensions).map(({ css }) => read(css)).join("\n")}
+${read("site/accents.css")}
+${read("site/collection.css")}`;
 const modules = [
   kit.module,
   kit.navigation.module,
   kit.motion.module,
   kit.motion.example,
+  kit.motion.extensions.accents.module,
+  "site/accents.mjs",
+  "site/lift.mjs",
+  "site/collection.mjs",
   kit.reveal.module,
   kit.reveal.example,
   "site/navigation.mjs",

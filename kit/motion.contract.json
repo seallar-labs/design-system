@@ -106,6 +106,66 @@
       "on": "Reflect the native checked state on a noninteractive SVG check with pathLength 1.",
       "tokens": "semantic.check",
       "avoid": "No synthetic consent or success semantics. Keep the native input."
+    },
+    "number": {
+      "target": "[data-sds-number]",
+      "on": "Nonessential counter pop. Expose the exact new count immediately.",
+      "tokens": "semantic.number",
+      "avoid": "No balances, quoted amounts or authorization data."
+    },
+    "burst": {
+      "target": "[data-sds-burst]",
+      "on": "Explicit onboarding celebration.",
+      "tokens": "semantic.burst",
+      "avoid": "Never use for payments, signing or settlement."
+    },
+    "avatar": {
+      "target": "[data-sds-avatars]",
+      "on": "Lift a labelled member and immediate neighbours on pointer, keyboard or tap.",
+      "tokens": "semantic.avatar",
+      "avoid": "Keep every person separately reachable."
+    },
+    "stack": {
+      "target": "[data-sds-stack]",
+      "on": "Spread decorative sample panels on hover, focus or activation.",
+      "tokens": "semantic.stack",
+      "avoid": "Do not stack approvals or required details."
+    },
+    "dissolve": {
+      "target": "[data-sds-dissolve]",
+      "on": "Immediately clear a search field and disperse abstract particles.",
+      "tokens": "semantic.dissolve",
+      "avoid": "No original text in a second node. Not for financial fields."
+    },
+    "reveal": {
+      "target": "[data-sds-lines]",
+      "on": "Stagger two lines of optional copy once.",
+      "tokens": "semantic.reveal",
+      "avoid": "No hidden decisions, errors or financial values."
+    },
+    "shine": {
+      "target": "[data-sds-shimmer=\"text\"][aria-busy=\"true\"]",
+      "on": "Highlight live loading text. Three beats per pass; allow pause.",
+      "tokens": "semantic.shine",
+      "avoid": "No hidden text, fake progress or completed states."
+    },
+    "halo": {
+      "target": "[data-sds-shimmer=\"surface\"][aria-busy=\"true\"]",
+      "on": "Four beats trace an edge on an empty loading surface. Allow pause.",
+      "tokens": "semantic.halo",
+      "avoid": "No concealed actions, financial data or implied progress."
+    },
+    "learn": {
+      "target": "[data-sds-learn]",
+      "on": "Shift a disclosure arrow on hover, focus and activation.",
+      "tokens": "semantic.learn",
+      "avoid": "Use a real keyboard and touch action with visible content."
+    },
+    "favorite": {
+      "target": "[data-sds-pop]",
+      "on": "Decorate a reversible user preference after activation.",
+      "tokens": "semantic.favorite",
+      "avoid": "Never stand in for authorization or confirmation."
     }
   }
 }

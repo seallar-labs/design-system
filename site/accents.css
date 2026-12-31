@@ -1,0 +1,82 @@
+/* Sample layout only. The kit primitives own the animation. */
+.mx-views {
+  display: grid;
+  justify-items: center;
+  row-gap: .55rem;
+  text-align: center;
+  color: var(--sub);
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+.mx-views strong {
+  display: block;
+  color: var(--ink);
+  line-height: 1.18;
+  font-size: 2rem;
+  letter-spacing: -.025em;
+  font-weight: var(--sds-weight-amount,750);
+}
+.mx-stage[data-sds-burst] .mx-action { position: relative; z-index: 1; background: var(--fill); color: var(--on-fill); }
+.mx-search {
+  --sds-dust-start: 2.25em;
+  display: flex;
+  align-items: center;
+  width: min(96%, 18rem);
+  box-sizing: border-box;
+  padding-inline-start: .625em;
+  gap: .5em;
+  min-width: 0;
+  background: var(--paper);
+  border-radius: 16px;
+  color: var(--sub);
+  box-shadow: inset 0 0 0 1px var(--sub);
+}
+.mx-search > input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0;
+  margin: 0;
+  border-radius: 5px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  appearance: none;
+}
+.mx-search input::placeholder { color: var(--sub); opacity: 1; }
+.mx-search input::-webkit-search-cancel-button { appearance: none; }
+/* Keep the text cursor visible and frame the whole search control, once. */
+.mx-search:has(input:focus-visible) {
+  box-shadow: none;
+  outline: 2px solid var(--link);
+  outline-offset: -2px;
+}
+.mx-search:has(input:focus-visible) input { outline: none; }
+[data-sds-pointer] .mx-search:has(input:focus-visible) { outline-color: var(--ink); }
+.mx-search button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--sub);
+  background: none;
+}
+.mx-search svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@media (forced-colors: active) {
+  .mx-search { border: 1px solid CanvasText; }
+}

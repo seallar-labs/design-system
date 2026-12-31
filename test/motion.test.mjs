@@ -77,3 +77,41 @@ test("Shared motion source, compiled CSS and host contract stay together", async
   assert.doesNotMatch(discrete.replace(checkCue, ""), /animation-delay|infinite|height:|width:|perspective|filter:/);
   assert.match(discrete, /data-sds-motion="off"/);
 });
+
+test("Optional motion styles are local, declared and use defined timing properties", () => {
+  const { motion } = JSON.parse(read("manifest.json")).kit;
+  const base = read(motion.css);
+  for (const asset of Object.values(motion.extensions)) {
+    const css = read(asset.css);
+    assert.doesNotMatch(css, /@import|url\(|@font-face/i);
+    assert.match(css, /prefers-reduced-motion:\s*no-preference/);
+    assert.match(css, /data-sds-motion/);
+    for (const [, token] of css.matchAll(/var\((--sds-motion-[a-z-]+)/g))
+      assert(base.includes(token + ":"), token);
+    if (asset.module) {
+      const api = read(asset.types);
+      for (const [, name] of read(asset.module).matchAll(/export function (\w+)/g))
+        assert(api.includes("declare function " + name + "("), name);
+    }
+  }
+});
+
+test("Search clear is synchronous, isolated and emits nothing on repeated clear or read-only fields", async () => {
+  const { clearSearch, popSummary } = await import("@seallar/design-system/kit/accents.mjs");
+  const changes = [];
+  const input = {
+    value: "Sample", ownerDocument: { defaultView: { Event } },
+    matches: s => s === 'input[type="search"]:enabled',
+    closest: () => null, focus() {},
+    dispatchEvent(e) { changes.push([this.value, e.type, e.bubbles]); },
+  };
+  clearSearch(input);
+  clearSearch(input);
+  assert.deepEqual(changes, [["", "input", true]]);
+  input.readOnly = true;
+  input.value = "locked";
+  clearSearch(input);
+  assert.equal(input.value, "locked");
+  for (const count of [-1, 1.01, Infinity, "123", Number.MAX_SAFE_INTEGER + 1])
+    assert.throws(() => popSummary({}, count), RangeError);
+});

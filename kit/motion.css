@@ -112,6 +112,33 @@
   --sds-motion-toast-scale: var(--sds-motion-scale-notice);
   --sds-motion-check-duration: var(--sds-motion-duration-disclose);
   --sds-motion-check-easing: var(--sds-motion-easing-arrive);
+  --sds-motion-number-duration: var(--sds-motion-duration-mark);
+  --sds-motion-number-easing: var(--sds-motion-easing-float);
+  --sds-motion-number-distance: var(--sds-motion-distance-toast);
+  --sds-motion-burst-duration: var(--sds-motion-duration-bloom);
+  --sds-motion-burst-easing: var(--sds-motion-easing-settle);
+  --sds-motion-burst-distance: var(--sds-motion-distance-rise);
+  --sds-motion-avatar-duration: var(--sds-motion-duration-entrance);
+  --sds-motion-avatar-easing: var(--sds-motion-easing-float);
+  --sds-motion-avatar-distance: var(--sds-motion-distance-small);
+  --sds-motion-stack-duration: var(--sds-motion-duration-float);
+  --sds-motion-stack-easing: var(--sds-motion-easing-bloom);
+  --sds-motion-stack-distance: var(--sds-motion-distance-rise);
+  --sds-motion-dissolve-duration: var(--sds-motion-duration-entrance);
+  --sds-motion-dissolve-easing: var(--sds-motion-easing-leave);
+  --sds-motion-dissolve-distance: var(--sds-motion-distance-small);
+  --sds-motion-reveal-duration: var(--sds-motion-duration-entrance);
+  --sds-motion-reveal-easing: var(--sds-motion-easing-reveal);
+  --sds-motion-reveal-distance: var(--sds-motion-distance-toast);
+  --sds-motion-shine-duration: var(--sds-motion-duration-bloom);
+  --sds-motion-shine-easing: var(--sds-motion-easing-settle);
+  --sds-motion-halo-duration: var(--sds-motion-duration-bloom);
+  --sds-motion-halo-easing: var(--sds-motion-easing-arrive);
+  --sds-motion-learn-duration: var(--sds-motion-duration-focus);
+  --sds-motion-learn-easing: var(--sds-motion-easing-respond);
+  --sds-motion-learn-distance: var(--sds-motion-distance-near);
+  --sds-motion-favorite-duration: var(--sds-motion-duration-settle);
+  --sds-motion-favorite-easing: var(--sds-motion-easing-leave);
 }
 /* motion.tokens.json end */
 /* Pointer-originated focus is still real focus. Leave text fields, selection,
@@ -325,8 +352,24 @@ input[type=checkbox]:checked + [data-sds-check] path { stroke-dashoffset: 0; }
   [data-sds-interactive] [data-sds-ink]:not([data-sds-motion="off"] *) {
     transition: clip-path var(--motion-confirm,var(--sds-motion-release-duration)) var(--sds-settle,cubic-bezier(.24,.85,.25,1.19));
   }
+  /* Leave the full favorite button hittable throughout both spring phases. */
+  [data-sds-interactive] button[data-sds-pop][data-sds-press][data-sds-response="icon"] {
+    --sds-depth: 1;
+    --sds-crest: 1;
+  }
+  [data-sds-interactive] button[data-sds-pop][data-sds-response="icon"] > svg {
+    --sds-depth: var(--sds-motion-icon-scale);
+    --sds-crest: var(--sds-motion-icon-crest);
+    pointer-events: none;
+  }
+  [data-sds-interactive] [data-sds-pop][data-sds-response="icon"][data-sds-press="down"] > svg {
+    animation: sds-fluid-press var(--sds-motion-press-duration) var(--sds-motion-press-easing) both;
+  }
+  [data-sds-interactive] [data-sds-pop][data-sds-response="icon"][aria-pressed="false"][data-sds-press="release"] > svg {
+    animation: sds-fluid-return var(--sds-motion-release-duration) var(--sds-motion-release-easing) both;
+  }
   [data-sds-interactive] [data-sds-pop][aria-pressed="true"][data-sds-press="release"] > svg {
-    animation: sds-pop var(--motion-confirm,var(--sds-motion-release-duration)) ease-out;
+    animation: sds-pop var(--sds-motion-favorite-duration) var(--sds-motion-favorite-easing);
   }
   [data-sds-interactive] dialog[data-sds-sheet][open]:not([data-sds-motion="off"] *) {
     animation: sds-sheet-arrive var(--motion-confirm,var(--sds-motion-release-duration)) var(--sds-settle,cubic-bezier(.24,.85,.25,1.12));
@@ -346,7 +389,7 @@ input[type=checkbox]:checked + [data-sds-check] path { stroke-dashoffset: 0; }
     inset: calc(50% - 2px);
     border-radius: 50%;
     box-shadow: 0 -16px, 15px -5px, 9px 13px, -9px 13px, -15px -5px;
-    animation: sds-spark var(--motion-confirm,var(--sds-motion-release-duration)) ease-out both;
+    animation: sds-spark var(--sds-motion-favorite-duration) var(--sds-motion-favorite-easing) both;
   }
   @keyframes sds-spark {
     from { scale: .45; opacity: 0; }

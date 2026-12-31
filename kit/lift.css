@@ -1,0 +1,142 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+/* Independent targets stay still. Move only their decorative children. */
+[data-sds-avatars] {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding-inline: 4px;
+  row-gap: 12px;
+  isolation: isolate;
+}
+[data-sds-avatars] > button, button[data-sds-stack] {
+  display: grid;
+  place-items: center;
+  position: relative;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  overflow: visible;
+}
+[data-sds-avatars] > button {
+  width: 44px;
+  border-radius: 50%;
+  grid-template-columns: 44px;
+}
+[data-sds-avatars] > button > span, button[data-sds-stack] > span {
+  display: block;
+  pointer-events: none;
+  grid-area: 1 / 1;
+  overflow: hidden;
+  background: var(--paper, Canvas);
+}
+[data-sds-avatars] > button > span {
+  position: relative;
+  overflow: visible;
+  width: 52px;
+  height: 52px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid var(--paper, Canvas);
+}
+[data-sds-avatars] > button > span > :is(img,svg), button[data-sds-stack] > span > :is(img,svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+[data-sds-avatars] > button > span > :is(img,svg) { border-radius: inherit; }
+[data-sds-avatars] > button:is([aria-pressed=true],:focus-visible) { z-index: 1; }
+[data-sds-avatars] > button[aria-pressed=true] > span::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: 5px;
+  inset-block-end: 2px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--link, LinkText);
+  border: 2px solid var(--paper, Canvas);
+}
+button[data-sds-stack] {
+  width: min(100%, 216px);
+  height: 116px;
+  grid-template-columns: 100%;
+  border-radius: 20px;
+  isolation: isolate;
+}
+button[data-sds-stack] > span {
+  width: min(39%, 82px);
+  aspect-ratio: 1;
+  border-radius: 20%;
+  box-shadow: 0 6px 14px -7px color-mix(in srgb, var(--ink, CanvasText) 42%, transparent);
+}
+button[data-sds-stack] > span:first-child { --sds-side: -1; }
+button[data-sds-stack] > span:nth-child(2) { --sds-side: 1; }
+button[data-sds-stack] > span:nth-child(3) { z-index: 1; }
+button[data-sds-stack] > span:nth-child(-n+2) {
+  transform: translateX(calc(var(--sds-side) * var(--sds-spread, 10%))) rotate(calc(var(--sds-side) * var(--sds-turn, 6deg)));
+}
+button[data-sds-stack][aria-pressed=true] {
+  --sds-spread: min(69%, var(--sds-motion-stack-distance));
+  --sds-turn: 12deg;
+}
+button[data-sds-learn] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 999px;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 10px 20px;
+  color: var(--ink, CanvasText);
+  background: var(--paper, Canvas);
+  font: inherit;
+  font-weight: var(--sds-weight-action, 600);
+  overflow-wrap: anywhere;
+  border: 1px solid var(--line, ButtonBorder);
+  cursor: pointer;
+}
+button[data-sds-learn] > svg { flex: none; width: 18px; height: 18px; }
+button[data-sds-learn][aria-expanded=true] > svg { transform: rotate(90deg); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-sds-avatars]:not([data-sds-motion=off] *) > button > span {
+    transform: translateY(calc(-1 * var(--sds-motion-avatar-distance) * var(--sds-lift, 0)));
+    transition: transform var(--sds-motion-avatar-duration) var(--sds-motion-avatar-easing);
+  }
+  /* Neighbours lift half as far, without taking the active item's pointer events. */
+  [data-sds-avatars] > :where(button:has(+ button:is([aria-pressed=true],:focus-visible)), button:is([aria-pressed=true],:focus-visible) + button) {
+    --sds-lift: .46;
+  }
+  [data-sds-avatars] > button:is([aria-pressed=true],:focus-visible) { --sds-lift: 1; }
+  button[data-sds-stack]:not([data-sds-motion=off] *) > span {
+    transition: transform var(--sds-motion-stack-duration) var(--sds-motion-stack-easing);
+  }
+  button[data-sds-stack]:enabled:focus-visible:not([data-sds-motion=off] *) {
+    --sds-spread: min(69%, var(--sds-motion-stack-distance));
+    --sds-turn: 12deg;
+  }
+  button[data-sds-learn]:not([data-sds-motion=off] *) > svg {
+    transition: transform var(--sds-motion-learn-duration) var(--sds-motion-learn-easing);
+  }
+  button[data-sds-learn]:enabled:focus-visible[aria-expanded=false]:not([data-sds-motion=off] *) > svg {
+    transform: translateX(var(--sds-motion-learn-distance)) scaleX(1.25);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-sds-avatars] > :where(button:has(+ button:enabled:hover), button:enabled:hover + button) { --sds-lift: .46; }
+  [data-sds-avatars] > button:enabled:hover { --sds-lift: 1; z-index: 2; }
+  button[data-sds-stack]:enabled:hover:not([data-sds-motion=off] *) {
+    --sds-spread: min(69%, var(--sds-motion-stack-distance));
+    --sds-turn: 12deg;
+  }
+  button[data-sds-learn]:enabled:hover[aria-expanded=false]:not([data-sds-motion=off] *) > svg {
+    transform: translateX(var(--sds-motion-learn-distance)) scaleX(1.25);
+  }
+}
+@media (forced-colors: active) {
+  [data-sds-avatars] > button[aria-pressed=true] > span { border-color: Highlight; }
+  button[data-sds-stack] > span { outline: 1px solid CanvasText; }
+}

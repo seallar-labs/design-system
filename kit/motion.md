@@ -77,3 +77,23 @@ The motion gallery uses the same controller, token aliases and local palette as 
 Enter, Space, pointer activation, return focus and cancellation must never wait for a transition. Use the gallery's local notification example to compare the same actions with motion on and off. The example has no messaging or storage backend.
 
 The optional fixture is available as mountFeedbackExample(section, lang) from kit/feedback-example.mjs with kit/feedback-example.css. Use a single .ml-workbench section per document in a gallery or isolated Preview, within a motion root. Dispose the mount on unmount or language change. It has no transport, storage, or product actions. For full-row display preferences, render CheckMark from createControls immediately after the native checkbox. Import both controls.css and motion.css.
+
+## Optional motion library
+
+The #motion gallery includes a jump to ten optional examples. The same mode, motion and palette controls drive the whole page. The gallery runs on local examples only. For a product, mount motion on the owning surface once, supply the SDS theme and import only the extension styles you use. The contract in kit/motion.contract.json maps each selector to its semantic token. Edit tokens/motion.tokens.json and run npm run sync:motion to update the derived properties.
+
+| Style or module | API | Appropriate use |
+| --- | --- | --- |
+| accents.css + accents.mjs | popSummary(node, count) | A plain node containing a nonnegative whole count. The accessible value changes immediately. Only changed digits move. Keep balances, financial totals and decision counts static. |
+| accents.css + accents.mjs | celebrateSetup(canvas) | A decorative layer inside a positioned onboarding step after the host finishes setup. Never attach to a transaction result. |
+| accents.css + accents.mjs | clearSearch(input) | An editable, uncontrolled search input inside a data-sds-dissolve wrapper. Clear immediately, restore focus and emit one bubbling input event. Particles have fixed geometry and contain no query text. |
+| lift.css | data-sds-avatars | Group labelled toggle buttons. Each button contains a decorative span with a portrait. Set aria-pressed on the selected member. Keep imagery separate from role and permission indicators. |
+| lift.css | button[data-sds-stack] | Three decorative spans, front cover last. Let the host toggle aria-pressed on activation. Keep important documents and their actions reachable individually. |
+| lift.css | button[data-sds-learn] | Visible text plus decorative SVG. Use aria-expanded, aria-controls and an actual disclosure. Support the same action on tap, keyboard and pointer. |
+| reading.css | data-sds-lines | Put one or two nonessential block children inside the wrapper. They rise on insertion. Keep all actionable and financial text outside. |
+| reading.css | data-sds-shimmer="text" or "surface" | Apply aria-busy="true" only during an actual operation. Expose readable status text. Keep a pause control outside the busy element and set data-sds-paused="true" on that element to stop movement. End by clearing busy on every success, empty response, error and cancellation. |
+| motion.css | button[data-sds-pop][data-sds-effect="icon"] | Use a labelled reversible toggle with aria-pressed and a single decorative SVG. Only the inner glyph contracts. Preserve the full focus and pointer target during release. |
+
+The gallery deliberately waits for “Show result” to resolve the synthetic loading state. Production lifetimes belong to the host. The theme cannot authorize motion, change a result or supply CSS. The user’s reduced-motion choice always takes precedence. No SDK, new dependency or remote catalog is required.
+
+Run the optional offline browser check after building the site. Point NODE_PATH to an existing Playwright installation and run `node scripts/check-motion.mjs` and `node scripts/check-motion.mjs --webkit`. The tests cover host motion off, reduced motion, touch and keyboard selection, stable favorite hit targets, five locales, 200% text and 2× CSS zoom.
