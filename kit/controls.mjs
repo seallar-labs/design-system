@@ -1,4 +1,6 @@
 /*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+import { createChronology } from "./chronology.mjs";
+
 // The controlled string belongs to the form. Format calendar fields in UTC
 // solely for display, without passing a calendar date through the device zone.
 function datePresentation(type, value, zone, step, locale) {
@@ -42,6 +44,7 @@ function datePresentation(type, value, zone, step, locale) {
 // Bind once at module scope with React 19's createElement. No bundled runtime,
 // input mirror, data fetching, focus policy or automatic form submission.
 export function createControls(h) {
+  const { AlternateTime } = createChronology(h);
   const native = (tag, kind) => function Field(props) {
     return h(tag, { ...props, "data-sds-field": kind });
   };
@@ -92,9 +95,10 @@ export function createControls(h) {
       }, h("span", { "aria-hidden": true }, closeIcon)));
   }
   // Exactly one native input owns the picker, keyboard, ref, name and validity.
-  function DateTimeField({ locale, zone, caption, icon, endIcon, emptyLabel, ...input }) {
+  function DateTimeField({ locale, zone, alternate, caption, icon, endIcon, emptyLabel, ...input }) {
     const { type, value, step } = input;
     const display = datePresentation(type, value, zone, step, locale);
+    const instant = display?.clock && alternate ? new Date(display.dateTime) : null;
     const empty = value === "" && !input.disabled && !input.readOnly && emptyLabel;
     return h("span", { "data-sds-date-field": type },
       caption && h("span", { "data-sds-date-title": "" }, caption,
@@ -107,7 +111,11 @@ export function createControls(h) {
             h("span", null, display.date),
             display.clock && h("strong", { dir: "ltr" }, display.clock))
             : h("span", { "data-sds-date-empty": "" }, emptyLabel),
-          !input.disabled && !input.readOnly && endIcon) : null));
+          !input.disabled && !input.readOnly && endIcon) : null),
+      instant && h(AlternateTime, {
+        ...alternate, locale, at: +instant, precision: display.clock.length === 5 ? "minute" : "second",
+        sourceOffsetMinutes: zone === "kst" ? 540 : -instant.getTimezoneOffset(),
+      }));
   }
   function SearchField(props) {
     return h("input", { autoComplete: "off", spellCheck: false, ...props, type: "search", "data-sds-field": "search" });

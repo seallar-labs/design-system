@@ -1,5 +1,6 @@
 /*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
 import type { ComponentPropsWithRef as Props, ReactElement, ReactNode, createElement } from "react";
+import type { AlternateZone } from "./chronology.mjs";
 type Control<T> = (props: T) => ReactElement;
 export type DateTimeFieldProps = Omit<Props<"input">,
   "type" | "value" | "defaultValue" | "children"> & {
@@ -11,7 +12,7 @@ export type DateTimeFieldProps = Omit<Props<"input">,
     endIcon?: ReactNode;
   } & (
     | { type: "date" | "month"; zone?: never }
-    | { type: "datetime-local"; zone: "local" | "kst" }
+    | { type: "datetime-local"; zone: "local" | "kst"; alternate?: AlternateZone }
   );
 export declare function createControls(h: typeof createElement): {
   Input: Control<Props<"input">>;

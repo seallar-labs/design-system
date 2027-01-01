@@ -50,3 +50,31 @@ test("parallel observations keep confirmed execution and unresolved ledger separ
   assert.equal(view.props["data-state"], undefined);
   assert(!JSON.stringify(view).includes("aria-current"));
 });
+
+test("a second reading changes only the local calendar and offset, never the source instant", () => {
+  const { AlternateTime } = createChronology(
+    (tag, props, ...children) => ({ tag, props, children: children.flat() })
+  );
+  const base = {
+    at: Date.parse("2027-01-01T00:01:07+09:00"), label: "Local", locale: "ko",
+    timeZone: "America/Los_Angeles", sourceOffsetMinutes: 540,
+  };
+  const alternate = timeZone => AlternateTime({ ...base, timeZone });
+  assert.match(text(alternate("America/Los_Angeles")), /2026.*12.*31.*07:01:07 GMT-8/);
+  assert.match(text(alternate("Asia/Kathmandu")), /20:46:07 GMT\+5:45/);
+  assert.match(text(alternate("Pacific/Kiritimati")), /2027.*05:01:07 GMT\+14/);
+  assert.equal(alternate("Asia/Seoul"), null);
+  assert.equal(alternate("Asia/Tokyo"), null);
+  assert.equal(alternate("Missing/TimeZone"), null);
+  assert.equal(alternate(null), null);
+  const spring = at => text(AlternateTime({ ...base, at: Date.parse(at), timeZone: "America/New_York" }));
+  assert.match(spring("2026-03-08T06:59:59Z"), /01:59:59 GMT-5/);
+  assert.match(spring("2026-03-08T07:00:00Z"), /03:00:00 GMT-4/);
+  const minute = AlternateTime({ ...base, precision: "minute" });
+  assert.match(text(minute), /07:01 GMT-8/);
+  assert.equal(minute.children[2].props.dateTime, new Date(base.at).toISOString());
+  for (const timeZone of Intl.supportedValuesOf("timeZone")) {
+    const node = AlternateTime({ ...base, timeZone, sourceOffsetMinutes: 1 });
+    assert.equal(node.children[2].props.dateTime, new Date(base.at).toISOString(), timeZone);
+  }
+});

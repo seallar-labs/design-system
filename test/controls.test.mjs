@@ -150,3 +150,17 @@ test("calendar scopes do not invent a day, an instant, or a value on incomplete 
   assert.equal(field.props.value, "");
   assert.equal(empty.children[1].tag, "span");
 });
+
+test("only a complete wall-time picker can show a second, read-only clock", () => {
+  const alternate = { timeZone: "Asia/Kathmandu", label: "Local" };
+  const options = { type: "datetime-local", zone: "kst", locale: "en", alternate, value: "2027-01-01T00:01:07" };
+  const [title, field, reading] = controls.DateTimeField(options).children;
+  assert.equal(title, undefined);
+  assert.equal(field.children[0].props.value, options.value);
+  assert.equal(field.children[0].props.alternate, undefined);
+  assert.equal(reading.props.at, Date.parse("2026-12-31T15:01:07Z"));
+  assert.equal(reading.props.precision, "second");
+  assert.equal(reading.tag(reading.props).children[2].tag, "time");
+  for (const override of [{ value: "" }, { type: "date", value: "2027-01-01" }, { type: "month", value: "2027-01" }])
+    assert.equal(controls.DateTimeField({ ...options, ...override }).children[2], null);
+});
