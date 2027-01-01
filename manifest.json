@@ -1,6 +1,6 @@
 {
   "version": "1.2",
-  "release": "0.8.0",
+  "release": "0.9.0-rc.1",
   "name": "Seallar Design System",
   "packageName": "@seallar/design-system",
   "product": "OnSeallar",
@@ -85,7 +85,14 @@
     "identity": {
       "module": "kit/identity.mjs",
       "types": "kit/identity.d.mts",
-      "css": "kit/identity.css"
+      "css": "kit/identity.css",
+      "guide": "kit/identity.md"
+    },
+    "toast": {
+      "module": "kit/toast.mjs",
+      "types": "kit/toast.d.mts",
+      "css": "kit/toast.css",
+      "guide": "kit/toast.md"
     },
     "controls": "kit/controls.css",
     "reactControls": {

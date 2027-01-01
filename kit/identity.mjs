@@ -113,6 +113,31 @@ export function createIdentity(h) {
     return CopyIdentifierButton({ ...props, targetId: addressId });
   }
 
+  // A single native focus target. Never attach an action to a choice or comparison.
+  function WalletAddress({
+    value, family, compact, id, highlight, as, className, copyMode = "icon",
+    label, copied, onCopy, feedback, field,
+  }) {
+    const interactive = (copyMode === "icon" || copyMode === "tap") &&
+      typeof onCopy === "function" && id && label;
+    const text = AddressText({ value, family, compact, highlight, as, id, className: interactive ? undefined : className });
+    if (!interactive) return text;
+    const props = { className, "data-sds-wallet-address": copyMode };
+    if (copyMode === "tap") {
+      return h("span", props,
+        h("button", {
+          type: "button", "data-sds-copy": copied ? "copied" : "", "data-sds-copy-tap": "",
+          "aria-label": label, "aria-describedby": id, "aria-controls": id,
+          onClick: () => onCopy(value),
+        }, text), feedback);
+    }
+    const flags = field && Object.fromEntries(Object.entries(field).filter(([key, flag]) =>
+      /^data-(?!sds-)[a-z0-9-]+$/.test(key) && typeof flag === "boolean"));
+    return h("label", props,
+      flags ? h("bdi", { dir: "ltr", ...flags }, text) : text,
+      CopyAddressButton({ value, addressId: id, label, copied, onCopy }), feedback);
+  }
+
   // Host maps trusted chain and contract metadata to the closed set below.
   // Never resolve artwork from remote URLs, arbitrary markup or token symbols.
   function AssetMark({ asset, network, size = "regular" }) {
@@ -137,5 +162,5 @@ export function createIdentity(h) {
           fill: net === "ethereum" ? "#263454" : net === "base" ? "#124eff" : net === "base-sepolia" ? "#6540b8" : net === "solana" ? "#21203c" : "#465164" }),
         net === "ethereum" ? diamond : net === "base" || net === "base-sepolia" ? base : net === "solana" ? stripes : unknown));
   }
-  return { AddressText, CopyAddressButton, CopyIdentifierButton, AssetMark };
+  return { AddressText, WalletAddress, CopyAddressButton, CopyIdentifierButton, AssetMark };
 }

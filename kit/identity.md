@@ -21,6 +21,18 @@ Only show a copy action where the host permits it. Report success after the exac
 
 The asset artwork is drawn locally. Use trusted chain identity and token contracts, or a known native asset, to select the artwork. Pass unknown for unresolved assets. Always display asset, network and testnet context as text. No remote images, symbol lookup, wallet reads or transaction actions are included. The marks do not imply endorsement.
 
+### WalletAddress copy modes
+
+Use WalletAddress from createIdentity for a complete public address. Pass one original value, a unique id, a localized label and an onCopy(value) callback. The host owns clipboard policy, errors and confirmation. Use feedback for an inline manual-copy fallback. Preserve keyboard focus. Do not place interactive modes inside buttons, links, radio labels or other actions.
+
+| copyMode | Use | Feedback |
+| --- | --- | --- |
+| icon (default) | Standalone and approval details | The address and adjacent button operate the same control. Set copied after success. |
+| tap | Dense rows with amounts or actions beside them | The complete address is the button. Call showToast from kit/toast.mjs after a successful write. |
+| none | Comparisons, choices, enclosing actions | Plain AddressText with no button or callback. |
+
+Without a label, id or callback the component stays read-only. The optional field supports boolean data attributes for a host wrapper in icon mode. Screens must not interpret copied as verified.
+
 ### Displaying differences and copy feedback
 
 Use `lookalikeDifferences(directory)` before searching a single authorized directory. Pass the result of `.get(address.toLowerCase())` as `highlight` to AddressText. Positions are offsets in the original 42-character string including the prefix. For a group of three or more, all entries highlight each varying position. For an explicit pair, pass the offsets computed from the two disclosed addresses. Explain the variation with text too. Do not compare across tenants or reveal a hidden address.

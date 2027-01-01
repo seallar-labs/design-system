@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createIdentity, similarAddresses, lookalikeDifferences, copyFeedbackMs } from "@seallar/design-system/kit/identity.mjs";
 
-const { AddressText, CopyAddressButton, CopyIdentifierButton, AssetMark } = createIdentity(
+const { WalletAddress, AddressText, CopyAddressButton, CopyIdentifierButton, AssetMark } = createIdentity(
   (tag, props, ...children) => ({ tag, props, children })
 );
 const text = node => typeof node === "string" ? node : node.children.map(text).join("");
@@ -91,4 +91,34 @@ test("public hash copy uses the exact value, never the visible label", () => {
   assert.deepEqual(writes, []);
   button.props.onClick();
   assert.deepEqual(writes, [value]);
+});
+
+test("WalletAddress keeps one copy target, or none in a selection or comparison", () => {
+  const writes = [];
+  for (const [family, value] of [["evm", "0x" + "aB".repeat(20)], ["solana", "Ab1".repeat(14)]]) {
+    const props = { family, value, id: "source", label: "Copy", onCopy: v => writes.push(v) };
+    const normal = WalletAddress(props);
+    assert.equal(normal.tag, "label");
+    assert.equal(text(normal.children[0]), value);
+    const small = WalletAddress({ ...props, copyMode: "tap" });
+    const button = small.children[0];
+    assert.equal(text(button), value);
+    assert.equal(button.children.length, 1);
+    assert.equal(button.children[0].tag, "code");
+    for (const action of [normal.children[1], button]) {
+      assert.equal(action.tag, "button");
+      assert.equal(action.props.type, "button");
+      assert.equal(action.props["aria-label"], "Copy");
+      assert.equal(action.props["aria-describedby"], "source");
+      action.props.onClick();
+      assert.equal(writes.pop(), value);
+    }
+    for (const options of [{ copyMode: "none" }, { copyMode: "other" }, { label: "" }, { onCopy: undefined }]) {
+      const readOnly = WalletAddress({ ...props, ...options });
+      assert.equal(readOnly.tag, "code");
+      assert.equal(text(readOnly), value);
+      assert.equal(readOnly.props.onClick, undefined);
+    }
+  }
+  assert.deepEqual(writes, []);
 });

@@ -1,0 +1,27 @@
+/*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+[data-sds-toast="notice"] {
+  position: fixed;
+  inset: auto 0 max(calc(var(--sds-toast-offset, 0px) + var(--space-4, 16px)), calc(env(safe-area-inset-bottom, 0px) + var(--space-4, 16px)));
+  margin: 0 auto;
+  z-index: 100;
+  inline-size: fit-content;
+  max-inline-size: min(30rem, calc(100% - 2 * var(--space-4, 16px)));
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--space-6, 24px);
+  padding: var(--space-3, 12px) var(--space-5, 20px);
+  background: var(--ink, CanvasText);
+  color: var(--paper, Canvas);
+  font-family: inherit;
+  font-size: var(--sds-size-body, 1rem);
+  line-height: var(--sds-line-label, 1.35);
+  font-weight: var(--sds-weight-label, 600);
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  user-select: none;
+}
+[data-sds-toast="notice"]::backdrop { pointer-events: none; background: transparent; }
+@media (forced-colors: active) {
+  [data-sds-toast="notice"] { border: 1px solid CanvasText; color: CanvasText; background: Canvas; }
+}
