@@ -1,8 +1,21 @@
 /*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
 import type { ComponentPropsWithRef as Props, ReactElement, ReactNode, createElement } from "react";
 type Control<T> = (props: T) => ReactElement;
+export type DateTimeFieldProps = Omit<Props<"input">,
+  "type" | "value" | "defaultValue" | "children"> & {
+    value: string;
+    locale: string;
+    caption?: ReactNode;
+    emptyLabel?: string;
+    icon?: ReactNode;
+    endIcon?: ReactNode;
+  } & (
+    | { type: "date" | "month"; zone?: never }
+    | { type: "datetime-local"; zone: "local" | "kst" }
+  );
 export declare function createControls(h: typeof createElement): {
   Input: Control<Props<"input">>;
+  DateTimeField: Control<DateTimeFieldProps>;
   Select: Control<Props<"select">>;
   TextArea: Control<Props<"textarea">>;
   SearchField: Control<Omit<Props<"input">, "type">>;

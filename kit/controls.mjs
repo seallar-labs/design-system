@@ -1,4 +1,44 @@
 /*! Seallar Design System · OnSeallar white-label terms. See LICENSE and NOTICES.txt. */
+// The controlled string belongs to the form. Format calendar fields in UTC
+// solely for display, without passing a calendar date through the device zone.
+function datePresentation(type, value, zone, step, locale) {
+  const month = type === "month";
+  const timed = type === "datetime-local";
+  const syntax = month ? /^\d{4}-\d{2}$/ : timed
+    ? /^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d{1,3})?)?$/
+    : /^\d{4}-\d{2}-\d{2}$/;
+  if (!value || !syntax.test(value) || value.startsWith("0000")) return;
+  const day = month ? value + "-01" : value.slice(0, 10);
+  const calendar = new Date(day + "T00:00:00Z");
+  if (!Number.isFinite(+calendar) || calendar.toISOString().slice(0, 10) !== day) return;
+  let dateTime = value, offset, clock;
+  if (timed) {
+    if (zone !== "kst" && zone !== "local") return;
+    clock = value.slice(11);
+    if (clock.length === 5 && Number(step) > 0 && Number(step) < 60) clock += ":00";
+    if (zone === "kst") {
+      // Fixed UTC+09 business wall time, even when the reviewer is abroad.
+      dateTime = value + "+09:00";
+      offset = "GMT+9";
+    } else {
+      const instant = new Date(value);
+      // A skipped local hour must never be silently displayed as a later one.
+      if (!Number.isFinite(+instant) || instant.getFullYear() !== calendar.getUTCFullYear() ||
+          instant.getMonth() !== calendar.getUTCMonth() || instant.getDate() !== calendar.getUTCDate() ||
+          instant.getHours() !== Number(clock.slice(0, 2)) ||
+          instant.getMinutes() !== Number(clock.slice(3, 5))) return;
+      dateTime = instant.toISOString();
+      offset = new Intl.DateTimeFormat("en-GB", { timeZoneName: "shortOffset" })
+        .formatToParts(instant).find(part => part.type === "timeZoneName")?.value;
+    }
+  }
+  const date = new Intl.DateTimeFormat(locale, {
+    timeZone: "UTC", calendar: "gregory", year: "numeric", month: "short",
+    day: month ? undefined : "numeric", weekday: timed ? "short" : undefined,
+  }).format(calendar);
+  return { dateTime, date, clock, offset };
+}
+
 // Bind once at module scope with React 19's createElement. No bundled runtime,
 // input mirror, data fetching, focus policy or automatic form submission.
 export function createControls(h) {
@@ -51,6 +91,24 @@ export function createControls(h) {
         "aria-label": closeLabel, disabled: busy, onClick: onClose,
       }, h("span", { "aria-hidden": true }, closeIcon)));
   }
+  // Exactly one native input owns the picker, keyboard, ref, name and validity.
+  function DateTimeField({ locale, zone, caption, icon, endIcon, emptyLabel, ...input }) {
+    const { type, value, step } = input;
+    const display = datePresentation(type, value, zone, step, locale);
+    const empty = value === "" && !input.disabled && !input.readOnly && emptyLabel;
+    return h("span", { "data-sds-date-field": type },
+      caption && h("span", { "data-sds-date-title": "" }, caption,
+        display?.offset && h("bdi", { dir: "ltr" }, display.offset)),
+      h("span", { "data-sds-date-picker": "" },
+        h("input", { ...input, "data-sds-field": "input" }),
+        (display || empty) ? h("span", { "data-sds-date-display": "", "aria-hidden": true },
+          icon,
+          display ? h("time", { dateTime: display.dateTime },
+            h("span", null, display.date),
+            display.clock && h("strong", { dir: "ltr" }, display.clock))
+            : h("span", { "data-sds-date-empty": "" }, emptyLabel),
+          !input.disabled && !input.readOnly && endIcon) : null));
+  }
   function SearchField(props) {
     return h("input", { autoComplete: "off", spellCheck: false, ...props, type: "search", "data-sds-field": "search" });
   }
@@ -79,6 +137,6 @@ export function createControls(h) {
   return {
     Input: native("input", "input"), Select: native("select", "select"),
     TextArea: native("textarea", "textarea"), SearchField, SearchIcon, Pagination,
-    Field, ChoiceRow, SheetHeader, CheckMark, SheetBody: part("body"), SheetFooter: part("footer"),
+    Field, DateTimeField, ChoiceRow, SheetHeader, CheckMark, SheetBody: part("body"), SheetFooter: part("footer"),
   };
 }

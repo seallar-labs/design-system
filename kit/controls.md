@@ -6,7 +6,7 @@
 import { createElement } from "react";
 import { createControls } from "@seallar/design-system/kit/controls.mjs";
 
-export const { Input, SearchField, Select, TextArea, SearchIcon, Field, ChoiceRow, SheetHeader,
+export const { Input, DateTimeField, SearchField, Select, TextArea, SearchIcon, Field, ChoiceRow, SheetHeader,
   SheetBody, SheetFooter, Pagination } = createControls(createElement);
 ```
 
@@ -44,3 +44,18 @@ const id = useId();
 `SheetHeader`의 `headingId`는 네이티브 dialog의 aria-labelledby와 같다. 제목, 선택적 주제와 상태 아이콘, 닫기 버튼의 번역과 아이콘을 전달한다. `focusHeading`은 제목을 프로그래밍 방식으로 포커스할 수 있게 한다. 초점을 옮기지 않는다. `busy`는 닫기 버튼을 잠근다. 호스트가 Escape나 요청 취소를 별도로 제어한다.
 
 `data-sds-sheet="modal"`은 가운데, `"plain"`과 `"adaptive"`는 폭 600px 이하에서 아래쪽에 배치한다. `plain`은 대화상자 자체가 하단 안전 여백을 사용하고 `adaptive`에서는 본문과 고정 동작 영역을 분리한다. 두 방식을 섞지 않는다.
+
+## DateTimeField
+
+```tsx
+<label>
+  <DateTimeField type="datetime-local" zone="local" locale={lang}
+    caption={t("accessUntil")} icon={clockIcon} endIcon={chevron}
+    emptyLabel={t("choose")} name="expires" required
+    value={expires} onChange={event => setExpires(event.currentTarget.value)} />
+</label>
+```
+
+- `date`와 `month`는 달력상의 날짜·월이다. 시간대로 변환하지 않는다. `datetime-local`은 기기 기준 `zone="local"` 또는 고정 한국 시각 `zone="kst"`을 명시한다. 호스트는 연결된 라벨에 시간 기준을 명시한다. `caption`은 선택한 시각의 GMT 오프셋을 함께 보여 준다.
+- 실제 입력은 하나다. 문자열 `value`와 `ref`, 이름, 필수 여부, 범위, `step`, 오류 연결을 그대로 넘긴다. 초 단위 업무에는 `step={1}`을 쓴다. 달력 아이콘은 SDS 레지스트리의 `calendar`, 시각은 `clock`을 쓴다. 아이콘 슬롯에는 장식만 넣는다.
+- 표시용 날짜를 제출하지 않는다. 빈 값은 선택 안내만 보이고, 불완전한 값이나 사라진 현지 시각은 대체 시각을 만들지 않는다. 초점·고대비 환경에서는 브라우저 편집기를 쓴다. 범위·일광절약시간 중복·권한·제출 판단은 호스트에 둔다.

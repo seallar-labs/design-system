@@ -116,6 +116,104 @@ button[data-sds-button]:disabled {
 @media (min-width: 851px) and (pointer: fine) {
   [data-sds-field] { font-size: var(--sds-size-body); }
 }
+/* Native date, month and wall-time input. One real control covers the whole
+   row at rest. Editing and high contrast always expose the native segments. */
+[data-sds-date-field], [data-sds-date-picker] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+[data-sds-date-picker] { position: relative; }
+[data-sds-date-title], [data-sds-date-display] time {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  justify-content: space-between;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+[data-sds-date-title] bdi {
+  color: var(--sub);
+  font-size: var(--sds-size-note);
+  font-weight: var(--sds-weight-label);
+}
+[data-sds-date-picker] > input[data-sds-field] {
+  box-sizing: border-box;
+  margin: 0;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  inline-size: 100%;
+  min-block-size: max(48px, var(--omw-ui-control-height, 44px));
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+  padding-inline: var(--space-2);
+}
+[data-sds-date-picker] > input::-webkit-date-and-time-value { text-align: start; }
+@supports (-webkit-touch-callout: none) {
+  [data-sds-date-picker] > input[data-sds-field] {
+    -webkit-appearance: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+[data-sds-date-display] { display: none; }
+@supports selector(input:has(+ span)) {
+  @media (forced-colors: none) and (prefers-contrast: no-preference) {
+    [data-sds-date-picker] > input:not(:focus):has(+ [data-sds-date-display]) {
+      position: absolute;
+      inset: 0;
+      block-size: 100%;
+      padding: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+    [data-sds-date-picker] > input:disabled:has(+ [data-sds-date-display]) { cursor: not-allowed; }
+    [data-sds-date-picker] > input:not(:focus) + [data-sds-date-display] {
+      pointer-events: none;
+      display: flex;
+      box-sizing: border-box;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      min-block-size: max(48px, var(--omw-ui-control-height, 44px));
+      background: var(--surface-2, var(--muted));
+      border-radius: var(--omw-ui-radius-control, var(--radius));
+      color: var(--sub);
+      line-height: var(--sds-line-label);
+      font-size: var(--sds-size-body);
+    }
+    [data-sds-date-display] > :is(time, [data-sds-date-empty]) {
+      flex: 1;
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+    }
+    [data-sds-date-display] > svg { flex: none; }
+    [data-sds-date-display] time {
+      font-variant-numeric: tabular-nums;
+      font-weight: var(--sds-weight-emphasis);
+      color: var(--ink);
+    }
+    [data-sds-date-display] time > span {
+      word-break: keep-all;
+      line-break: strict;
+      text-wrap: balance;
+    }
+    [data-sds-date-display] time > strong {
+      color: var(--link);
+      font-weight: var(--sds-weight-emphasis);
+    }
+    [data-sds-date-picker] > input:disabled + [data-sds-date-display] :is(time, strong) {
+      color: var(--sub);
+    }
+    [data-sds-date-picker] > input:is([aria-invalid="true"], :user-invalid) + [data-sds-date-display] {
+      outline: 1px solid var(--negative);
+      outline-offset: -1px;
+    }
+  }
+}
 [data-sds-pager] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -108,3 +108,45 @@ test("dialog presentation does not steal focus, unlock or submit a busy review",
   assert.equal(close.props.onClick, args.onClose);
   assert.equal(controls.SheetHeader({ ...args, focusHeading: false }).children[0].props.tabIndex, undefined);
 });
+
+const calendarRow = props => controls.DateTimeField({ locale: "ko", ...props }).children[1];
+test("DateTimeField keeps one native field, wall time, seconds and registration", () => {
+  const input = {
+    type: "datetime-local", name: "submittedAt", value: "2027-01-01T00:01:07",
+    min: "2027-01-01T00:00:01", max: "2027-01-01T00:02", step: 1, required: true,
+    ref: {}, onChange() {}, "aria-invalid": true, "aria-describedby": "help",
+  };
+  const [editor, preview] = calendarRow({ ...input, zone: "kst", icon: "clock" }).children;
+  assert.equal(editor.tag, "input");
+  assert.deepEqual(editor.props, { ...input, "data-sds-field": "input" });
+  assert.equal(preview.props["aria-hidden"], true);
+  const time = preview.children[1];
+  assert.equal(time.props.dateTime, "2027-01-01T00:01:07+09:00");
+  assert.equal(time.children[1].children[0], "00:01:07");
+  const minutes = { ...input, zone: "kst", value: "2027-01-01T00:01" };
+  assert.equal(calendarRow(minutes).children[1].children[1].children[1].children[0], "00:01:00");
+  const local = calendarRow({ ...minutes, zone: "local", step: 60 }).children[1].children[1];
+  assert.equal(local.props.dateTime, new Date(minutes.value).toISOString());
+  assert.equal(local.children[1].children[0], "00:01");
+});
+test("calendar scopes do not invent a day, an instant, or a value on incomplete input", () => {
+  for (const locale of ["ko", "en", "ja", "zh-CN", "zh-TW"]) {
+    for (const [type, value] of [["month", "2027-01"], ["date", "2028-02-29"]]) {
+      const time = calendarRow({ locale, type, value }).children[1].children[1];
+      assert.equal(time.props.dateTime, value);
+      assert.equal(time.children[1], undefined);
+      assert.ok(time.children[0].children[0].length > 3);
+    }
+  }
+  for (const [type, value] of [
+    ["date", "2027-02-29"], ["date", "2027-02"], ["month", "2026-13"],
+    ["datetime-local", "2027-01-31T24:00"], ["datetime-local", "2027-01-31T12:30Z"],
+  ]) assert.equal(calendarRow({ type, value, zone: "local" }).children[1], null);
+  const options = { type: "date", value: "", emptyLabel: "Choose" };
+  const [field, empty] = calendarRow(options).children;
+  const disabled = calendarRow({ ...options, disabled: true });
+  assert.equal(disabled.children[0].props.disabled, true);
+  assert.equal(disabled.children[1], null);
+  assert.equal(field.props.value, "");
+  assert.equal(empty.children[1].tag, "span");
+});
